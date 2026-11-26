@@ -316,4 +316,16 @@
     root.querySelector("form").onsubmit = function (e) { e.preventDefault(); ask(input.value); input.value = ""; };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
+  // Animasi perjalanan mahasiswa: hanya di beranda (atau halaman yang punya <div id="mmj-here">)
+  function loadJourney() {
+    var home = /^\/?$/.test(location.pathname) || location.pathname === "/index.php";
+    if (!home && !document.getElementById("mmj-here")) return;
+    if (!me || document.getElementById("mmj-js")) return;
+    var s = document.createElement("script");
+    s.id = "mmj-js"; s.defer = true;
+    s.src = me.src.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "mm-journey.js";
+    document.body.appendChild(s);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadJourney); else loadJourney();
 })();
