@@ -1,75 +1,218 @@
 /*!
- * MM_helper — Help desk FAQ Magister Manajemen UNIKU
- * Pasang: <script src="/mm-helper/mm-helper.js" data-avatar="/mm-helper/mm-helper.jpg" defer></script>
- * Data FAQ diambil dari mm.uniku.ac.id (November 2026). Perbarui array FAQ di bawah bila ada perubahan.
+ * MM_helper — Help desk FAQ Magister Manajemen UNIKU (Bahasa Indonesia & English)
+ * Bahasa mengikuti halaman: /en/... = English, selain itu Bahasa Indonesia.
+ * Jawaban diperbarui otomatis dari halaman website (Beranda, Program, Penerimaan, Alumni) sesuai bahasanya.
+ * Data hasil sinkron tersedia di window.MMHelper.data dan event "mmh:data" (dipakai mm-journey.js).
  */
 (function () {
   "use strict";
   var me = document.currentScript;
-  // Gambar avatar diambil dari folder yang sama dengan script ini (repo GitHub / jsDelivr).
-  var AVATAR = me ? me.src.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "mm-helper-avatar.jpg?v=2" : "mm-helper-avatar.jpg";
+  var DIR = me ? me.src.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") : "";
+  var AVATAR = DIR + "mm-helper-avatar.jpg?v=2";
+  var EN = /^\/en(\/|$)/.test(location.pathname) || (me && me.getAttribute("data-lang") === "en");
+  var LANG = EN ? "en" : "id";
   var WA1 = "6287723555665", WA2 = "6287724383301";
+  function wa(n, label) { return "<a href='https://wa.me/" + n + "' target='_blank' rel='noopener'>" + label + "</a>"; }
 
-  // ---------------- FAQ ----------------
-  // k = kata kunci (tanpa huruf besar), a = jawaban (boleh HTML sederhana)
-  var FAQ = [
-    { id: "biaya", q: "Berapa biaya kuliah?", k: ["biaya", "ukt", "harga", "bayar", "spp", "mahal", "murah", "cicil", "angsur", "uang", "investasi", "tarif"],
-      a: "Biaya kuliah (UKT) MM UNIKU:<ul><li><b>Jalur RPL</b>: ± Rp966 ribu/bulan (± Rp32 ribu/hari)</li><li><b>Jalur Reguler</b>: ± Rp1,15 juta/bulan (± Rp38 ribu/hari)</li></ul>UKT bisa <b>dicicil 3 kali per semester</b>: sebelum FRS, UTS, dan UAS.<br><small>Belum termasuk biaya pendaftaran, matrikulasi, dan wisuda. Rincian lengkap ada di brosur PMB.</small>" },
-    { id: "rpl", q: "Apa itu jalur RPL?", k: ["rpl", "rekognisi", "pembelajaran lampau", "1 tahun", "setahun", "satu tahun", "12 bulan", "pengalaman kerja", "portofolio", "cepat"],
-      a: "<b>RPL (Rekognisi Pembelajaran Lampau)</b> mengakui pengalaman kerja Anda secara akademik.<ul><li>Masa studi: <b>12 bulan (3 semester)</b></li><li>Syarat: pengalaman kerja <b>minimal 5 tahun</b> + portofolio</li><li>UKT: ± Rp966 ribu/bulan</li></ul>Cocok untuk pendidik dan profesional. Tugas akhir bisa mengangkat persoalan nyata di tempat kerja Anda." },
-    { id: "reguler", q: "Apa bedanya Reguler dan RPL?", k: ["reguler", "regular", "beda", "perbedaan", "bandingkan", "jalur", "pilih jalur"],
-      a: "<b>Reguler</b>: untuk lulusan S1 semua bidang, kurikulum lengkap 54 SKS, masa studi mulai 18 bulan, UKT ± Rp1,15 juta/bulan.<br><b>RPL</b>: untuk yang sudah bekerja minimal 5 tahun, masa studi 12 bulan, UKT ± Rp966 ribu/bulan.<br>Keduanya kuliah hybrid (daring & luring) dan bisa memilih konsentrasi SDM, Pemasaran, atau Keuangan." },
-    { id: "syarat", q: "Apa syarat pendaftaran?", k: ["syarat", "persyaratan", "dokumen", "berkas", "ijazah", "transkrip", "foto", "s1", "lulusan", "jurusan", "bidang"],
-      a: "Persyaratan pendaftaran:<ul><li>Lulus S1 dari <b>semua bidang ilmu</b></li><li>Mengisi formulir pendaftaran</li><li>Fotokopi ijazah dan transkrip nilai yang dilegalisir, 2 lembar</li><li>Pas foto 3×4 dan 4×6, masing-masing 4 lembar</li><li>Khusus RPL: portofolio pengalaman kerja</li></ul>" },
-    { id: "daftar", q: "Bagaimana cara mendaftar?", k: ["daftar", "mendaftar", "pendaftaran", "registrasi", "pmb", "cara", "link", "formulir", "online"],
-      a: "Pendaftaran dilakukan di <a href='https://pmb.uniku.ac.id' target='_blank' rel='noopener'>pmb.uniku.ac.id</a>.<br>Layanan pendaftaran: <b>Rabu–Ahad, 08.00–16.00 WIB</b>.<br>Untuk konsultasi jalur Reguler atau RPL, hubungi WhatsApp <a href='https://wa.me/" + WA1 + "' target='_blank' rel='noopener'>0877 2355 5665</a> atau <a href='https://wa.me/" + WA2 + "' target='_blank' rel='noopener'>0877 2438 3301</a>." },
-    { id: "jadwalpmb", q: "Kapan jadwal pendaftaran?", k: ["kapan", "gelombang", "jadwal pendaftaran", "jadwal pmb", "dibuka", "ditutup", "batas", "deadline", "seleksi", "pengumuman", "tes"],
-      a: "Jadwal PMB:<ul><li><b>Gelombang 1</b>: daftar 11 Nov 2026 – 26 Feb 2027, seleksi 27 Feb, pengumuman 2 Mar, registrasi 3 Mar – 9 Apr 2027</li><li><b>Gelombang 2</b>: daftar 1 Mar – 11 Jun 2027, seleksi 12 Jun, pengumuman 15 Jun, registrasi 16 Jun – 31 Jul 2027</li><li><b>Gelombang 3</b>: daftar 13 Jun – 3 Sep 2027, seleksi & pengumuman 4 Sep, registrasi 6 – 10 Sep 2027</li></ul><small>Info PMB: 0812-2888-085</small>" },
-    { id: "jadwalkuliah", q: "Kapan jadwal kuliahnya?", k: ["jadwal kuliah", "hari kuliah", "kuliah hari", "hari apa", "jam berapa", "jadwal", "kuliahnya", "jam kuliah", "akhir pekan", "weekend", "sabtu", "minggu", "jumat", "kerja sambil", "sambil kerja", "bekerja", "hybrid", "daring", "online kuliah", "luring"],
-      a: "Kuliah <b>hybrid di akhir pekan</b>, jadi bisa sambil bekerja:<ul><li>Jumat 14.00–18.30 WIB</li><li>Sabtu & Minggu 08.00–15.30 WIB</li></ul>Presensi, bimbingan, FRS, dan materi kuliah juga bisa diakses daring." },
-    { id: "akreditasi", q: "Apa akreditasinya?", k: ["akreditasi", "terakreditasi", "lamemba", "ban-pt", "banpt", "peringkat", "sinta", "unggul", "baik sekali"],
-      a: "Prodi MM UNIKU terakreditasi <b>Baik Sekali</b> oleh <b>LAMEMBA</b> (No. 2706/DE/A.5/AR.10/VIII/2025), berlaku sampai Agustus 2030.<br>MM juga berada di <b>peringkat 2 SINTA Score</b> prodi di UNIKU." },
-    { id: "konsentrasi", q: "Ada konsentrasi apa saja?", k: ["konsentrasi", "peminatan", "minat", "sdm", "pemasaran", "marketing", "keuangan", "finance", "human"],
-      a: "Ada 3 konsentrasi:<ul><li><b>Manajemen SDM</b>: Manajemen Kinerja, Strategi Perencanaan SDM, Manajemen SDM Kontemporer</li><li><b>Manajemen Pemasaran</b>: Strategi Pemasaran Global, Perilaku Konsumen dan Riset Pasar, Manajemen Pemasaran Kontemporer</li><li><b>Manajemen Keuangan</b>: Manajemen Keuangan Internasional, Manajemen Risiko Keuangan, Manajemen Keuangan Kontemporer</li></ul>" },
-    { id: "kurikulum", q: "Bagaimana kurikulumnya?", k: ["kurikulum", "mata kuliah", "matkul", "sks", "obe", "materi", "pelajaran"],
-      a: "Kurikulum <b>OBE 2024</b>, total <b>54 SKS</b>. Mata kuliah inti:<ul><li>Manajemen Pemasaran Era Digital</li><li>Manajemen Keuangan dan Investasi</li><li>Manajemen Operasi dan Teknologi</li><li>Manajemen Human Capital</li><li>Kewirausahaan dan Inovasi</li><li>Manajemen Strategi dan Kebijakan Bisnis</li><li>Perilaku dan Budaya Organisasi</li><li>Menulis dan Publikasi Karya Ilmiah</li></ul>Pilihan: Kepemimpinan dalam Bisnis, Komunikasi Bisnis, Manajemen Perubahan, Lingkungan Bisnis. Ditambah Metodologi Penelitian, seminar, dan Tugas Akhir (8 SKS)." },
-    { id: "tugasakhir", q: "Apakah wajib tesis?", k: ["tesis", "tugas akhir", "skripsi", "lulus", "publikasi", "jurnal", "prototipe", "karya", "proyek", "prestasi", "non tesis", "non-tesis"],
-      a: "Tidak harus tesis. Ada <b>5 pilihan tugas akhir</b> (Peraturan Rektor No. 1482.1/UNIKU-KNG/PP/2026):<ol><li>Tesis + artikel ke jurnal minimal SINTA 4 / Scopus</li><li>Publikasi ilmiah di jurnal minimal SINTA 2 atau internasional bereputasi (penulis pertama)</li><li>Karya / prototipe</li><li>Proyek pemberdayaan masyarakat</li><li>Prestasi: juara 1–3 lomba akademik nasional/internasional</li></ol>Syarat: minimal 30 SKS dan IPK minimal 3,00. Jalur non-tesis juga perlu nilai Metodologi Penelitian minimal B, minimal semester 2, dan persetujuan Komisi Tugas Akhir." },
-    { id: "lama", q: "Berapa lama kuliahnya?", k: ["lama", "berapa lama", "masa studi", "durasi", "semester", "bulan", "tahun"],
-      a: "Masa studi:<ul><li><b>RPL</b>: 12 bulan (3 semester)</li><li><b>Reguler</b>: mulai 18 bulan</li></ul>" },
-    { id: "gelar", q: "Gelar apa yang didapat?", k: ["gelar", "m.m", "mm itu", "titel", "lulusan menjadi", "profil lulusan", "prospek", "karier", "karir"],
-      a: "Lulusan bergelar <b>M.M. (Magister Manajemen)</b>, disiapkan untuk empat peran: Manajer Profesional, Wirausaha Profesional, Konsultan Bisnis, dan Data Analyst." },
-    { id: "alumni", q: "Bagaimana data alumninya?", k: ["alumni", "lulusan", "ipk", "wisuda", "kerja di mana"],
-      a: "<b>115 lulusan</b> (2020–2026) dengan IPK rata-rata <b>3,69</b>, dan 83% berpredikat Sangat Memuaskan atau Pujian.<br>4 dari 10 alumni adalah pimpinan instansi atau pemilik usaha. Bidang kerja: manajer profesional 57%, pendidik 22%, wirausaha 21%." },
-    { id: "global", q: "Ada kegiatan internasional?", k: ["internasional", "luar negeri", "thailand", "timor", "global", "share learning", "mou", "kerja sama", "kerjasama"],
-      a: "Ada. Setiap mahasiswa mengikuti <b>Share Learning</b>. Pada 28–30 Sep 2026, 24 mahasiswa dan 6 dosen belajar di Shinawatra University dan TGBC, Thailand.<br>MM juga punya mahasiswa internasional dari Timor Leste (sejak 2025), serta kerja sama dengan BKPSDM dan Disdikbud Kuningan." },
-    { id: "fasilitas", q: "Apa saja fasilitasnya?", k: ["fasilitas", "ruang", "perpustakaan", "internet", "wifi", "aplikasi", "presensi", "bimbingan", "frs", "krs", "portal"],
-      a: "Fasilitas:<ul><li>Ruang kuliah nyaman ber-AC, LCD dan proyektor</li><li>Perpustakaan (buku referensi, jurnal, majalah ilmiah)</li><li>Akses internet</li><li>Sistem pembelajaran terintegrasi: presensi daring, bimbingan via aplikasi, FRS/KRS online, materi dan RPS daring</li></ul>" },
-    { id: "kontak", q: "Kontak dan alamat", k: ["kontak", "hubungi", "telepon", "telpon", "nomor", "wa", "whatsapp", "email", "alamat", "lokasi", "kampus", "dimana", "di mana", "instagram", "ig", "sosmed"],
-      a: "Magister Manajemen, Sekolah Pascasarjana UNIKU<br>📍 Kampus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan<br>☎️ (0232) 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WA <a href='https://wa.me/" + WA1 + "' target='_blank' rel='noopener'>0877 2355 5665</a> · <a href='https://wa.me/" + WA2 + "' target='_blank' rel='noopener'>0877 2438 3301</a><br>📷 Instagram & TikTok: pascasarjana_uniku" }
+  // ---------------- TEKS ANTARMUKA ----------------
+  var UI = {
+    id: {
+      bubble: "Ada yang bisa saya bantu? 👋", sub: "Help desk Magister Manajemen UNIKU", ph: "Tulis pertanyaan Anda…",
+      open: "Buka MM_helper", close: "Tutup", send: "Kirim", q: "Pertanyaan",
+      hello: "Halo, saya <b>MM_helper</b> 👋<br>Asisten virtual Prodi Magister Manajemen Universitas Kuningan. Silakan tanya apa saja seputar pendaftaran, biaya, kurikulum, atau jadwal kuliah.",
+      greet: "Halo! Saya <b>MM_helper</b>. Silakan tanya seputar Prodi Magister Manajemen UNIKU, misalnya biaya, jalur RPL, atau jadwal kuliah.",
+      thanks: "Sama-sama! Semoga sukses melanjutkan studi magister. Ada lagi yang ingin ditanyakan? 😊",
+      unknown: "Maaf, saya belum punya jawaban untuk itu. Coba pilih topik di bawah, atau tanyakan langsung ke tim PMB lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."
+    },
+    en: {
+      bubble: "Need any help? 👋", sub: "Master of Management UNIKU help desk", ph: "Type your question…",
+      open: "Open MM_helper", close: "Close", send: "Send", q: "Question",
+      hello: "Hi, I'm <b>MM_helper</b> 👋<br>The virtual assistant of the Master of Management program at Universitas Kuningan. Ask me anything about admission, tuition, curriculum, or class schedules.",
+      greet: "Hi! I'm <b>MM_helper</b>. Ask me about the UNIKU Master of Management program, such as tuition, the RPL pathway, or class schedules.",
+      thanks: "You're welcome! Good luck with your master's studies. Anything else I can help with? 😊",
+      unknown: "Sorry, I don't have an answer for that yet. Pick a topic below, or contact the admissions team on WhatsApp " + wa(WA1, "+62 877 2355 5665") + "."
+    }
+  }[LANG];
+
+  // ---------------- FAQ BAWAAN (dipakai bila sinkron gagal) ----------------
+  // q = label tombol, k = kata kunci, a = jawaban
+  var BASE_FAQ = [
+    { id: "biaya",
+      q: { id: "Berapa biaya kuliah?", en: "How much is the tuition?" },
+      k: { id: ["biaya", "ukt", "harga", "bayar", "spp", "mahal", "murah", "cicil", "angsur", "uang", "investasi", "tarif"],
+           en: ["tuition", "fee", "fees", "cost", "price", "pay", "payment", "installment", "installments", "expensive", "cheap", "money", "how much"] },
+      a: { id: "Biaya kuliah (UKT) MM UNIKU:<ul><li><b>Jalur RPL</b>: ± Rp966 ribu/bulan (± Rp32 ribu/hari)</li><li><b>Jalur Reguler</b>: ± Rp1,15 juta/bulan (± Rp38 ribu/hari)</li></ul>UKT bisa <b>dicicil 3 kali per semester</b>: sebelum FRS, UTS, dan UAS.<br><small>Belum termasuk biaya pendaftaran, matrikulasi, dan wisuda. Rincian lengkap ada di brosur PMB.</small>",
+           en: "Tuition at MM UNIKU:<ul><li><b>RPL pathway</b>: ± IDR 966k/month (± IDR 32k/day)</li><li><b>Regular pathway</b>: ± IDR 1.15 million/month (± IDR 38k/day)</li></ul>Payable in <b>3 installments per semester</b>: before course registration, midterms, and finals.<br><small>Excludes registration, matriculation, and graduation fees. Full details are in the admission brochure.</small>" } },
+    { id: "rpl",
+      q: { id: "Apa itu jalur RPL?", en: "What is the RPL pathway?" },
+      k: { id: ["rpl", "rekognisi", "pembelajaran lampau", "1 tahun", "setahun", "satu tahun", "12 bulan", "pengalaman kerja", "portofolio", "cepat"],
+           en: ["rpl", "recognition", "prior learning", "1 year", "one year", "12 months", "work experience", "portfolio", "fast", "quick"] },
+      a: { id: "<b>RPL (Rekognisi Pembelajaran Lampau)</b> mengakui pengalaman kerja Anda secara akademik.<ul><li>Masa studi: <b>12 bulan (3 semester)</b></li><li>Syarat: pengalaman kerja <b>minimal 5 tahun</b> + portofolio</li><li>UKT: ± Rp966 ribu/bulan</li></ul>",
+           en: "<b>RPL (Recognition of Prior Learning)</b> academically recognizes your work experience.<ul><li>Study period: <b>12 months (3 semesters)</b></li><li>Requirement: <b>at least 5 years</b> of work experience + portfolio</li><li>Tuition: ± IDR 966k/month</li></ul>" } },
+    { id: "reguler",
+      q: { id: "Apa bedanya Reguler dan RPL?", en: "Regular vs RPL?" },
+      k: { id: ["reguler", "regular", "beda", "perbedaan", "bandingkan", "jalur", "pilih jalur"],
+           en: ["regular", "difference", "different", "compare", "versus", "vs", "pathway", "pathways", "which pathway"] },
+      a: { id: "<b>Reguler</b>: untuk lulusan S1 semua bidang, masa studi mulai 18 bulan, UKT ± Rp1,15 juta/bulan.<br><b>RPL</b>: untuk yang sudah bekerja minimal 5 tahun, masa studi 12 bulan, UKT ± Rp966 ribu/bulan.<br>Keduanya kuliah hybrid (daring & luring).",
+           en: "<b>Regular</b>: for bachelor's graduates from any field, from 18 months, tuition ± IDR 1.15 million/month.<br><b>RPL</b>: for those with at least 5 years of work experience, 12 months, tuition ± IDR 966k/month.<br>Both use hybrid classes (online & on campus)." } },
+    { id: "syarat",
+      q: { id: "Apa syarat pendaftaran?", en: "What are the requirements?" },
+      k: { id: ["syarat", "persyaratan", "dokumen", "berkas", "ijazah", "transkrip", "foto", "s1", "lulusan", "jurusan", "bidang"],
+           en: ["requirement", "requirements", "document", "documents", "diploma", "transcript", "photo", "bachelor", "degree", "eligible", "eligibility", "need"] },
+      a: { id: "Persyaratan pendaftaran:<ul><li>Lulus S1 dari semua bidang ilmu</li><li>Mengisi formulir pendaftaran</li><li>Fotokopi ijazah dan transkrip nilai yang dilegalisir, 2 lembar</li><li>Pas foto 3×4 dan 4×6, masing-masing 4 lembar</li><li>Pendaftar RPL: portofolio pengalaman kerja</li></ul>",
+           en: "Admission requirements:<ul><li>Bachelor's degree in any field</li><li>Complete the application form</li><li>Legalized copies of diploma and transcript, 2 copies each</li><li>Passport photos 3×4 and 4×6, 4 of each</li><li>RPL applicants: work experience portfolio</li></ul>" } },
+    { id: "daftar",
+      q: { id: "Bagaimana cara mendaftar?", en: "How do I apply?" },
+      k: { id: ["daftar", "mendaftar", "pendaftaran", "registrasi", "pmb", "cara", "link", "formulir", "online"],
+           en: ["apply", "application", "register", "registration", "enroll", "enrol", "admission", "admissions", "sign up", "link", "form", "how to"] },
+      a: { id: "Pendaftaran dilakukan di <a href='https://pmb.uniku.ac.id' target='_blank' rel='noopener'>pmb.uniku.ac.id</a>.<br>Layanan pendaftaran: <b>Rabu–Ahad, 08.00–16.00 WIB</b>.<br>Konsultasi lewat WhatsApp " + wa(WA1, "0877 2355 5665") + " atau " + wa(WA2, "0877 2438 3301") + ".",
+           en: "Apply online at <a href='https://pmb.uniku.ac.id' target='_blank' rel='noopener'>pmb.uniku.ac.id</a>.<br>Admissions service: <b>Wednesday–Sunday, 08.00–16.00 WIB (UTC+7)</b>.<br>Talk to us on WhatsApp " + wa(WA1, "+62 877 2355 5665") + " or " + wa(WA2, "+62 877 2438 3301") + "." } },
+    { id: "jadwalpmb",
+      q: { id: "Kapan jadwal pendaftaran?", en: "When is the admission schedule?" },
+      k: { id: ["kapan", "gelombang", "jadwal pendaftaran", "jadwal pmb", "dibuka", "ditutup", "batas", "deadline", "seleksi", "pengumuman", "tes"],
+           en: ["when", "wave", "waves", "admission schedule", "deadline", "open", "opens", "close", "closes", "selection", "announcement", "intake", "test", "dates"] },
+      a: { id: "Jadwal PMB:<ul><li><b>Gelombang 1</b>: daftar 11 Nov 2026 – 26 Feb 2027</li><li><b>Gelombang 2</b>: daftar 1 Maret – 11 Juni 2027</li><li><b>Gelombang 3</b>: daftar 13 Juni – 3 September 2027</li></ul>",
+           en: "Admission schedule:<ul><li><b>Wave 1</b>: registration 11 Nov 2026 – 26 Feb 2027</li><li><b>Wave 2</b>: registration 1 March – 11 June 2027</li><li><b>Wave 3</b>: registration 13 June – 3 September 2027</li></ul>" } },
+    { id: "jadwalkuliah",
+      q: { id: "Kapan jadwal kuliahnya?", en: "When are the classes?" },
+      k: { id: ["jadwal kuliah", "hari kuliah", "kuliah hari", "hari apa", "jam berapa", "jadwal", "kuliahnya", "jam kuliah", "akhir pekan", "weekend", "sabtu", "minggu", "jumat", "kerja sambil", "sambil kerja", "bekerja", "hybrid", "daring", "online kuliah", "luring"],
+           en: ["class", "classes", "class schedule", "schedule", "lecture", "lectures", "weekend", "weekends", "friday", "saturday", "sunday", "working", "while working", "hybrid", "online", "on campus", "time", "what time", "days"] },
+      a: { id: "Kuliah <b>hybrid di akhir pekan</b>, jadi bisa sambil bekerja:<ul><li>Jumat 14.00–18.30 WIB</li><li>Sabtu & Minggu 08.00–15.30 WIB</li></ul>",
+           en: "<b>Weekend hybrid classes</b>, so you can keep working:<ul><li>Friday 14.00–18.30 WIB</li><li>Saturday & Sunday 08.00–15.30 WIB</li></ul>" } },
+    { id: "akreditasi",
+      q: { id: "Apa akreditasinya?", en: "Is it accredited?" },
+      k: { id: ["akreditasi", "terakreditasi", "lamemba", "ban-pt", "banpt", "peringkat", "sinta", "unggul", "baik sekali"],
+           en: ["accreditation", "accredited", "lamemba", "ban-pt", "ranking", "ranked", "rank", "sinta", "quality", "excellent"] },
+      a: { id: "Prodi MM UNIKU terakreditasi <b>Baik Sekali</b> oleh <b>LAMEMBA</b> (No. 2706/DE/A.5/AR.10/VIII/2025), berlaku sampai Agustus 2030.",
+           en: "MM UNIKU is accredited <b>Excellent (Baik Sekali)</b> by <b>LAMEMBA</b> (No. 2706/DE/A.5/AR.10/VIII/2025), valid until August 2030." } },
+    { id: "konsentrasi",
+      q: { id: "Ada konsentrasi apa saja?", en: "What concentrations are offered?" },
+      k: { id: ["konsentrasi", "peminatan", "minat", "sdm", "pemasaran", "marketing", "keuangan", "finance", "human"],
+           en: ["concentration", "concentrations", "major", "majors", "specialization", "specialisation", "hr", "human resource", "marketing", "finance", "track"] },
+      a: { id: "Ada 3 konsentrasi: <b>Manajemen SDM</b>, <b>Manajemen Pemasaran</b>, dan <b>Manajemen Keuangan</b>.",
+           en: "There are 3 concentrations: <b>Human Resource Management</b>, <b>Marketing Management</b>, and <b>Financial Management</b>." } },
+    { id: "kurikulum",
+      q: { id: "Bagaimana kurikulumnya?", en: "What is the curriculum?" },
+      k: { id: ["kurikulum", "mata kuliah", "matkul", "sks", "obe", "materi", "pelajaran"],
+           en: ["curriculum", "course", "courses", "subject", "subjects", "credits", "credit", "obe", "module", "modules", "syllabus"] },
+      a: { id: "Kurikulum <b>OBE 2024</b>, total <b>54 SKS</b>, dengan mata kuliah inti, konsentrasi, pilihan, serta riset dan tugas akhir.",
+           en: "The <b>OBE 2024</b> curriculum has <b>54 credits</b>: core courses, a concentration, electives, plus research and a final project." } },
+    { id: "tugasakhir",
+      q: { id: "Apakah wajib tesis?", en: "Is a thesis required?" },
+      k: { id: ["tesis", "tugas akhir", "skripsi", "lulus", "publikasi", "jurnal", "prototipe", "karya", "proyek", "prestasi", "non tesis", "non-tesis"],
+           en: ["thesis", "final project", "dissertation", "graduate", "publication", "journal", "prototype", "creative work", "project", "achievement", "non-thesis", "without a thesis"] },
+      a: { id: "Tidak harus tesis. Ada <b>5 pilihan tugas akhir</b>: tesis, publikasi ilmiah, karya/prototipe, proyek pemberdayaan, atau prestasi.",
+           en: "No, a thesis isn't required. There are <b>5 final project options</b>: thesis, scientific publication, creative work/prototype, empowerment project, or achievement." } },
+    { id: "lama",
+      q: { id: "Berapa lama kuliahnya?", en: "How long does it take?" },
+      k: { id: ["lama", "berapa lama", "masa studi", "durasi", "semester", "bulan", "tahun"],
+           en: ["how long", "long", "duration", "study period", "semester", "semesters", "months", "years", "length"] },
+      a: { id: "Masa studi:<ul><li><b>RPL</b>: 12 bulan (3 semester)</li><li><b>Reguler</b>: mulai 18 bulan</li></ul>",
+           en: "Study period:<ul><li><b>RPL</b>: 12 months (3 semesters)</li><li><b>Regular</b>: from 18 months</li></ul>" } },
+    { id: "gelar",
+      q: { id: "Gelar apa yang didapat?", en: "What degree do I get?" },
+      k: { id: ["gelar", "m.m", "mm itu", "titel", "profil lulusan", "prospek", "karier", "karir"],
+           en: ["degree", "title", "m.m", "graduate profile", "career", "careers", "job", "jobs", "prospect", "prospects"] },
+      a: { id: "Lulusan bergelar <b>M.M. (Magister Manajemen)</b>, disiapkan untuk empat peran: Manajer Profesional, Wirausaha Profesional, Konsultan Bisnis, dan Data Analyst.",
+           en: "Graduates earn the <b>M.M. (Master of Management)</b> degree, prepared for four roles: Professional Manager, Professional Entrepreneur, Business Consultant, and Data Analyst." } },
+    { id: "alumni",
+      q: { id: "Bagaimana data alumninya?", en: "Tell me about the alumni" },
+      k: { id: ["alumni", "lulusan", "ipk", "wisuda", "kerja di mana"],
+           en: ["alumni", "alumnus", "graduates", "gpa", "graduation", "where do graduates work"] },
+      a: { id: "<b>115 lulusan</b> (2020–2026) dengan IPK rata-rata <b>3,69</b>.",
+           en: "<b>115 graduates</b> (2020–2026) with an average GPA of <b>3.69</b>." } },
+    { id: "global",
+      q: { id: "Ada kegiatan internasional?", en: "Any international activities?" },
+      k: { id: ["internasional", "luar negeri", "thailand", "timor", "global", "share learning", "mou", "kerja sama", "kerjasama"],
+           en: ["international", "abroad", "overseas", "thailand", "timor", "global", "share learning", "mou", "partnership", "partnerships", "exchange"] },
+      a: { id: "Ada. Setiap mahasiswa mengikuti <b>Share Learning</b>, termasuk kunjungan ke Shinawatra University dan TGBC, Thailand. MM juga menerima mahasiswa internasional dari Timor Leste.",
+           en: "Yes. Every student joins <b>Share Learning</b>, including visits to Shinawatra University and TGBC in Thailand. MM also has international students from Timor-Leste." } },
+    { id: "fasilitas",
+      q: { id: "Apa saja fasilitasnya?", en: "What facilities are there?" },
+      k: { id: ["fasilitas", "ruang", "perpustakaan", "internet", "wifi", "aplikasi", "presensi", "bimbingan", "frs", "krs", "portal"],
+           en: ["facility", "facilities", "classroom", "classrooms", "library", "internet", "wifi", "app", "attendance", "supervision", "portal", "campus facilities"] },
+      a: { id: "Fasilitas: ruang kuliah ber-AC, LCD dan proyektor, perpustakaan, akses internet, serta sistem pembelajaran terintegrasi (presensi daring, bimbingan via aplikasi, FRS online).",
+           en: "Facilities: air-conditioned classrooms, LCD and projectors, a library, internet access, and an integrated learning system (online attendance, app-based supervision, online course registration)." } },
+    { id: "kontak",
+      q: { id: "Kontak dan alamat", en: "Contact and address" },
+      k: { id: ["kontak", "hubungi", "telepon", "telpon", "nomor", "wa", "whatsapp", "email", "alamat", "lokasi", "kampus", "dimana", "di mana", "instagram", "ig", "sosmed"],
+           en: ["contact", "phone", "call", "number", "whatsapp", "wa", "email", "address", "location", "where", "campus", "instagram", "social media"] },
+      a: { id: "📍 Kampus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan<br>☎️ (0232) 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WA " + wa(WA1, "0877 2355 5665") + " · " + wa(WA2, "0877 2438 3301"),
+           en: "📍 Campus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan, West Java, Indonesia<br>☎️ +62 232 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WhatsApp " + wa(WA1, "+62 877 2355 5665") + " · " + wa(WA2, "+62 877 2438 3301") } },
+    { id: "berita",
+      q: { id: "Berita terbaru", en: "Latest news" },
+      k: { id: ["berita", "kabar", "info terbaru", "terbaru", "news", "kegiatan terbaru"],
+           en: ["news", "latest", "update", "updates", "recent", "events", "announcements"] },
+      a: { id: "Berita terbaru ada di <a href='/berita/' target='_blank' rel='noopener'>mm.uniku.ac.id/berita</a>.",
+           en: "See the latest news at <a href='/en/news/' target='_blank' rel='noopener'>mm.uniku.ac.id/en/news</a>." } }
   ];
-  FAQ.push({ id: "berita", q: "Berita terbaru", k: ["berita", "kabar", "info terbaru", "terbaru", "news", "kegiatan terbaru"],
-    a: "Berita terbaru ada di <a href='https://mm.uniku.ac.id/berita/' target='_blank' rel='noopener'>mm.uniku.ac.id/berita</a>." });
+  var FAQ = BASE_FAQ.map(function (f) { return { id: f.id, q: f.q[LANG], k: f.k[LANG], a: f.a[LANG] }; });
 
   // ---------------- SINKRON OTOMATIS DARI WEBSITE ----------------
-  // Widget membaca halaman mm.uniku.ac.id dan memperbarui jawaban FAQ.
-  // Jika struktur halaman berubah dan data tidak terbaca, jawaban bawaan di atas tetap dipakai.
   var SRC = (me && me.getAttribute("data-source")) || location.origin;
-  var PAGES = { home: "/", program: "/program/", penerimaan: "/penerimaan/" };
-  var CACHE_KEY = "mmh-sync-v1", CACHE_MS = 6 * 3600 * 1000;
-  var WA_LIST = [WA1, WA2];
+  var PAGES = EN
+    ? { home: "/en/", program: "/en/program/", penerimaan: "/en/admission/", alumni: "/en/alumni/" }
+    : { home: "/", program: "/program/", penerimaan: "/penerimaan/", alumni: "/alumni/" };
+  var CACHE_KEY = "mmh-sync-v2-" + LANG, CACHE_MS = 6 * 3600 * 1000;
+
+  // Pola per bahasa. Kalau teks di website berganti struktur, ubah di sini.
+  var PAT = {
+    id: {
+      fee: /Biaya kuliah per bulan\s*RPL\s*Rp\s?([\d.,]+\s?(?:ribu|juta))\s*Reguler\s*Rp\s?([\d.,]+\s?(?:ribu|juta))/i,
+      cicil: /Dapat dicicil[^.]*\./i, note: /Dihitung dari UKT[^]*?brosur PMB\./i,
+      day: /±\s*Rp\s?(\d+)\s?(?:rb|ribu)\s*\/?\s*(?:per\s*)?hari/gi, cur: function (v) { return "Rp" + v; }, dayUnit: " ribu/hari", mon: "/bulan",
+      rpl: /Masa studi:?\s*(\d+ bulan(?: \(\d+ semester\))?)/i, reg: /Masa studi:?\s*(mulai \d+ bulan)/i,
+      syr: /Syarat:?\s*(pengalaman kerja minimal .+?)\s*UKT/i,
+      wave: ["Gelombang", "Pendaftaran", "Seleksi", "Pengumuman", "Registrasi", "Sumber"],
+      req: [/Persyaratan pendaftaran/i, /Fasilitas pendidikan/i], fac: [/Fasilitas pendidikan/i, /Jadwal Pendaftaran/i],
+      fri: /Jumat\s*[\d.]+\s*[–-]\s*[\d.]+\s*WIB/i, sat: /Sabtu\s*&\s*Minggu\s*[\d.]+\s*[–-]\s*[\d.]+\s*WIB/i,
+      serv: /Layanan pendaftaran:?\s*([^0-9]*\d{2}\.\d{2}\s*[–-]\s*\d{2}\.\d{2}\s*WIB(?:\s*\(UTC\+7\))?)/i,
+      akr: /Terakreditasi\s+(.+?)\s*·\s*(LAM\w+|BAN-PT)/i, akrNo: /Akreditasi\s+(?:LAM\w+|BAN-PT)\s+No\.?\s*([^\s,]+),?\s*berlaku s\.?d\.?\s*([A-Za-z]+ \d{4})/i,
+      sinta: /Peringkat\s*(\d+)\s*SINTA/i,
+      addr: /(Kampus[^,]*,\s*Jl\.[^]*?Kuningan)/,
+      core: [/Mata kuliah inti/i, /\S+ konsentrasi\n/i], conc: [/\n\S+ konsentrasi\n/i, /Mata kuliah pilihan/i], elec: [/Mata kuliah pilihan/i, /Riset/i],
+      sks: /(\d+)\s*SKS dengan/i, kur: /Kurikulum (OBE) (\d{4})/i,
+      ta: [/Lulus tidak harus lewat tesis/i, /KULIAH LAPANGAN/i], taReq: /^Syarat/i,
+      news: [/Berita terbaru/i, /Siap melanjutkan/i],
+      grad: /(\d+)\s*Lulusan,?\s*(\d{4}\s*[–-]\s*\d{4})/i, gpa: /(\d+[.,]\d+)\s*IPK rata-rata/i, honor: /(\d+%)\s*Predikat/i,
+      jobs: /(\d+)%\s*Manajer profesional\s*(\d+)%\s*Pendidik\s*(\d+)%\s*Wirausaha/i,
+      lead: /(\d+)\s*alumni kini di posisi pimpinan\s*·\s*(\d+)\s*alumni memiliki usaha sendiri/i
+    },
+    en: {
+      fee: /Monthly tuition\s*RPL\s*IDR\s?([\d.,]+\s?(?:k|million))\s*Regular\s*IDR\s?([\d.,]+\s?(?:k|million))/i,
+      cicil: /Payable in[^.]*\./i, note: /Calculated from tuition[^]*?brochure\./i,
+      day: /±\s*IDR\s?(\d+)\s?k\s*\/?\s*(?:per\s*)?day/gi, cur: function (v) { return "IDR " + v; }, dayUnit: "k/day", mon: "/month",
+      rpl: /Study period:?\s*(\d+ months(?: \(\d+ semesters\))?)/i, reg: /Study period:?\s*(from \d+ months)/i,
+      syr: /Requirement:?\s*(at least .+?)\s*Tuition/i,
+      wave: ["Wave", "Registration", "Selection", "Announcement", "Enrollment", "Source"],
+      req: [/Admission requirements/i, /Learning facilities/i], fac: [/Learning facilities/i, /Admission Schedule/i],
+      fri: /Friday\s*[\d.]+\s*[–-]\s*[\d.]+\s*WIB/i, sat: /Saturday\s*&\s*Sunday\s*[\d.]+\s*[–-]\s*[\d.]+\s*WIB/i,
+      serv: /Admissions service:?\s*([^0-9]*\d{2}\.\d{2}\s*[–-]\s*\d{2}\.\d{2}\s*WIB(?:\s*\(UTC\+7\))?)/i,
+      akr: /Accredited\s+(.+?)\s*·\s*(LAM\w+|BAN-PT)/i, akrNo: /(?:LAM\w+|BAN-PT)\s+Accreditation\s+No\.?\s*([^\s,]+),?\s*valid until\s*([A-Za-z]+ \d{4})/i,
+      sinta: /Ranked\s*(\d+)(?:st|nd|rd|th)?\s*in SINTA/i,
+      addr: /(Campus[^,]*,\s*Jl\.[^]*?Kuningan(?:, West Java, Indonesia)?)/,
+      core: [/Core courses/i, /\S+ concentrations\n/i], conc: [/\n\S+ concentrations\n/i, /Electives/i], elec: [/Electives/i, /Research & final project/i],
+      sks: /(\d+)\s*credits with/i, kur: /(OBE) Curriculum (\d{4})/i,
+      ta: [/Graduate without a thesis/i, /FIELD LECTURES/i], taReq: /^Requirements/i,
+      news: [/Latest news/i, /Ready to pursue/i],
+      grad: /(\d+)\s*Graduates,?\s*(\d{4}\s*[–-]\s*\d{4})/i, gpa: /(\d+[.,]\d+)\s*Average graduate GPA/i, honor: /(\d+%)\s*Graduated/i,
+      jobs: /(\d+)%\s*Professional managers\s*(\d+)%\s*Educators\s*(\d+)%\s*Entrepreneurs/i,
+      lead: /(\d+)\s*alumni now in leadership positions\s*·\s*(\d+)\s*alumni own their own business/i
+    }
+  };
 
   function esc(s) { return String(s).replace(/[<>&"']/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function setA(id, html) { FAQ.forEach(function (f) { if (f.id === id) f.a = html; }); }
-  function lines(t, from, to) {
-    var i = t.indexOf(from); if (i < 0) return [];
-    var j = to ? t.indexOf(to, i + from.length) : -1;
-    return t.slice(i + from.length, j < 0 ? undefined : j).split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+  // Ambil baris di antara dua judul (pakai regex agar tahan perubahan kecil)
+  function between(t, a, b) {
+    t = t || ""; var m = a.exec(t); if (!m) return [];
+    var rest = t.slice(m.index + m[0].length), n = b ? b.exec(rest) : null;
+    return rest.slice(0, n ? n.index : undefined).split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
   }
   function ul(arr) { return "<ul>" + arr.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
-  function waLink(n) { var d = n.replace(/\D/g, "").replace(/^0/, "62"); return "<a href='https://wa.me/" + d + "' target='_blank' rel='noopener'>" + esc(n) + "</a>"; }
+  function waNum(n) { var d = n.replace(/\D/g, ""); return d.charAt(0) === "0" ? "62" + d.slice(1) : d; }
+  function waLink(n) { return wa(waNum(n), esc(n)); }
 
-  // Ubah HTML jadi teks per baris (pakai layout browser agar baris terpisah rapi)
   function pageText(html) {
     var doc = new DOMParser().parseFromString(html, "text/html");
     doc.querySelectorAll("script,style,noscript,img,iframe,video,svg,picture,source,link").forEach(function (e) { e.remove(); });
@@ -83,192 +226,228 @@
   }
 
   // Ambil data penting dari teks halaman. Tiap bagian berdiri sendiri: gagal satu, lainnya tetap jalan.
-  function extract(T) {
-    var d = {}, flat = function (s) { return (s || "").replace(/\s+/g, " "); };
-    var H = flat(T.home), P = flat(T.penerimaan), G = flat(T.program), m;
+  function extract(T, lang) {
+    var p = PAT[lang || LANG], d = {}, m;
+    var flat = function (s) { return (s || "").replace(/\s+/g, " "); };
+    var H = flat(T.home), P = flat(T.penerimaan), G = flat(T.program), A = flat(T.alumni);
     function tryit(fn) { try { fn(); } catch (e) { } }
 
     tryit(function () {
-      m = P.match(/Biaya kuliah per bulan\s*RPL\s*Rp\s?([\d.,]+\s?(?:ribu|juta))\s*Reguler\s*Rp\s?([\d.,]+\s?(?:ribu|juta))/i);
-      if (m) d.biaya = { rpl: m[1], reg: m[2] };
-      m = P.match(/Dapat dicicil[^.]*\./i);
-      if (m && d.biaya) d.biaya.cicil = m[0];
-      m = P.match(/Dihitung dari UKT[^]*?brosur PMB\./i) || P.match(/Belum termasuk[^.]*\./i);
-      if (m && d.biaya) d.biaya.note = m[0];
-      var day = P.match(/±\s*Rp\s?(\d+)\s?(?:rb|ribu)\s*\/?\s*(?:per\s*)?hari/gi);
-      if (day && day.length >= 2 && d.biaya) { d.biaya.dRpl = day[0].match(/\d+/)[0]; d.biaya.dReg = day[1].match(/\d+/)[0]; }
+      m = P.match(p.fee); if (!m) return;
+      d.biaya = { rpl: m[1], reg: m[2] };
+      m = P.match(p.cicil); if (m) d.biaya.cicil = m[0];
+      m = P.match(p.note); if (m) d.biaya.note = m[0];
+      var day = P.match(p.day);
+      if (day && day.length >= 2) { d.biaya.dRpl = day[0].match(/\d+/)[0]; d.biaya.dReg = day[1].match(/\d+/)[0]; }
     });
     tryit(function () {
-      var rpl = P.match(/Masa studi:?\s*(\d+ bulan(?: \(\d+ semester\))?)/i);
-      var reg = P.match(/Masa studi:?\s*(mulai \d+ bulan)/i);
-      var syr = P.match(/Syarat:?\s*(pengalaman kerja minimal .+?)\s*UKT/i);
-      d.studi = { rpl: rpl && rpl[1], reg: reg && reg[1], syaratRpl: syr && syr[1].trim() };
+      var r = P.match(p.rpl), g = P.match(p.reg), s = P.match(p.syr);
+      if (r || g) d.studi = { rpl: r && r[1], reg: g && g[1], syaratRpl: s && s[1].trim() };
     });
     tryit(function () {
-      var g = [], re = /Gelombang\s*(\d+)\s*Pendaftaran\s*(.+?)\s*Seleksi\s*(.+?)\s*Pengumuman\s*(.+?)\s*Registrasi\s*(.+?)(?=\s*Gelombang\s*\d|\s*Sumber|$)/gi;
+      var w = p.wave, g = [];
+      var re = new RegExp(w[0] + "\\s*(\\d+)\\s*" + w[1] + "\\s*(.+?)\\s*" + w[2] + "\\s*(.+?)\\s*" + w[3] + "\\s*(.+?)\\s*" + w[4] + "\\s*(.+?)(?=\\s*" + w[0] + "\\s*\\d|\\s*" + w[5] + "|$)", "gi");
       while ((m = re.exec(P))) g.push({ n: m[1], daftar: m[2], seleksi: m[3], umum: m[4], reg: m[5] });
       if (g.length) d.pmb = g;
-      m = P.match(/Info:?\s*([\d\-]{9,})/); if (m) d.pmbInfo = m[1];
+      m = P.match(/Info:?\s*(\+?[\d][\d\- ]{7,}\d)/); if (m) d.pmbInfo = m[1];
     });
     tryit(function () {
-      var s = lines(T.penerimaan, "Persyaratan pendaftaran", "Fasilitas pendidikan"); if (s.length) d.syarat = s;
-      var f = lines(T.penerimaan, "Fasilitas pendidikan", "Jadwal Pendaftaran"); if (f.length) d.fasilitas = f;
+      var s = between(T.penerimaan, p.req[0], p.req[1]); if (s.length) d.syarat = s;
+      var f = between(T.penerimaan, p.fac[0], p.fac[1]); if (f.length) d.fasilitas = f;
     });
     tryit(function () {
-      var j = H.match(/Jumat\s*[\d.]+\s*[–-]\s*[\d.]+\s*WIB/i), s = H.match(/Sabtu\s*&\s*Minggu\s*[\d.]+\s*[–-]\s*[\d.]+\s*WIB/i);
+      var j = H.match(p.fri), s = H.match(p.sat);
       if (j || s) d.kuliah = [j && j[0], s && s[0]].filter(Boolean);
-      m = H.match(/Layanan pendaftaran:?\s*([^0-9]*\d{2}\.\d{2}\s*[–-]\s*\d{2}\.\d{2}\s*WIB)/i); if (m) d.layanan = m[1];
+      m = H.match(p.serv); if (m) d.layanan = m[1].trim();
     });
     tryit(function () {
-      var a = H.match(/Terakreditasi\s+(.+?)\s*·\s*(LAM\w+|BAN-PT)/i), n = H.match(/Akreditasi\s+(?:LAM\w+|BAN-PT)\s+No\.?\s*([^\s,]+),?\s*berlaku s\.?d\.?\s*([A-Za-z]+ \d{4})/i), r = H.match(/Peringkat\s*(\d+)\s*SINTA Score/i);
+      var a = H.match(p.akr), n = H.match(p.akrNo), r = H.match(p.sinta);
       if (a) d.akr = { nilai: a[1], lembaga: a[2], no: n && n[1], s_d: n && n[2], sinta: r && r[1] };
     });
     tryit(function () {
-      var tel = H.match(/\(0\d{3}\)\s*[\d ]{6,}\d/), mail = H.match(/[\w.\-]+@uniku\.ac\.id/), wa = [], re = /WhatsApp\s*(0[\d ]{9,}\d)/g, seen = {};
+      var tel = H.match(/\(0\d{3}\)\s*[\d ]{6,}\d/), mail = H.match(/[\w.\-]+@uniku\.ac\.id/), wa = [], seen = {}, re = /WhatsApp\s*((?:\+62|0)[\d ]{8,}\d)/g;
       while ((m = re.exec(H))) if (!seen[m[1]]) { seen[m[1]] = 1; wa.push(m[1]); }
-      var addr = H.match(/(Kampus[^,]*,\s*Jl\.[^]*?Kuningan)/);
-      var ig = H.match(/Instagram:?\s*([\w.]+)/i);
-      d.kontak = { tel: tel && tel[0].trim(), mail: mail ? mail[0] : "mm@uniku.ac.id", wa: wa, addr: addr && addr[1], ig: ig && ig[1] };
+      var addr = H.match(p.addr), ig = H.match(/Instagram:?\s*([\w.]+)/i);
+      if (tel || wa.length) d.kontak = { tel: tel && tel[0].trim(), mail: mail ? mail[0] : "mm@uniku.ac.id", wa: wa, addr: addr && addr[1], ig: ig && ig[1] };
     });
     tryit(function () {
-      var inti = lines(T.program, "Mata kuliah inti", "Tiga konsentrasi"); if (inti.length) d.inti = inti;
-      var kon = lines(T.program, "Tiga konsentrasi", "Mata kuliah pilihan"); if (kon.length) d.konsentrasi = kon;
-      var pil = lines(T.program, "Mata kuliah pilihan", "Riset"); if (pil.length) d.pilihan = pil;
-      m = G.match(/(\d+)\s*SKS dengan/); if (m) d.sks = m[1];
-      m = G.match(/Kurikulum (OBE \d{4})/); if (m) d.kur = m[1];
+      var core = between(T.program, p.core[0], p.core[1]); if (core.length) d.inti = core;
+      var kon = between(T.program, p.conc[0], p.conc[1]); if (kon.length) d.konsentrasi = kon;
+      var pil = between(T.program, p.elec[0], p.elec[1]); if (pil.length) d.pilihan = pil;
+      m = G.match(p.sks); if (m) d.sks = m[1];
+      m = G.match(p.kur); if (m) d.kur = m[1] + " " + m[2];
     });
     tryit(function () {
-      var news = [], re = /(\d{1,2} \w{3} \d{4})\s*·\s*([^\n]+)\n([^\n]+)/g, t = lines(T.home, "Berita terbaru", "Siap melanjutkan").join("\n");
+      var L = between(T.program, p.ta[0], p.ta[1]); if (!L.length) return;
+      var items = [], req = "", intro = L[0];
+      for (var i = 1; i < L.length; i++) {
+        if (/^0?\d{1,2}$/.test(L[i]) && L[i + 1]) { items.push({ t: L[i + 1], d: L[i + 2] || "" }); i += 2; }
+        else if (p.taReq.test(L[i])) req = L[i];
+      }
+      if (items.length) d.ta = { intro: intro, items: items, req: req };
+    });
+    tryit(function () {
+      var news = [], re = /(\d{1,2} \w{3,9} \d{4})\s*·\s*([^\n]+)\n([^\n]+)/g, t = between(T.home, p.news[0], p.news[1]).join("\n");
       while ((m = re.exec(t)) && news.length < 3) news.push({ tgl: m[1], judul: m[3] });
       if (news.length) d.berita = news;
+    });
+    tryit(function () {
+      var g = A.match(p.grad), gp = A.match(p.gpa), h = A.match(p.honor), j = P.match(p.jobs), l = P.match(p.lead);
+      if (g || gp) d.alumni = { n: g && g[1], th: g && g[2], ipk: gp && gp[1], pujian: h && h[1], jobs: j && [j[1], j[2], j[3]], lead: l && [l[1], l[2]] };
     });
     return d;
   }
 
   function apply(d) {
     if (!d) return;
-    var b = d.biaya;
-    if (b) setA("biaya", "Biaya kuliah (UKT) MM UNIKU:<ul><li><b>Jalur RPL</b>: ± Rp" + esc(b.rpl) + "/bulan" + (b.dRpl ? " (± Rp" + esc(b.dRpl) + " ribu/hari)" : "") + "</li><li><b>Jalur Reguler</b>: ± Rp" + esc(b.reg) + "/bulan" + (b.dReg ? " (± Rp" + esc(b.dReg) + " ribu/hari)" : "") + "</li></ul>" + (b.cicil ? esc(b.cicil) + "<br>" : "") + (b.note ? "<small>" + esc(b.note) + "</small>" : ""));
-    var s = d.studi;
-    if (s && (s.rpl || s.reg)) {
-      setA("lama", "Masa studi:<ul>" + (s.rpl ? "<li><b>RPL</b>: " + esc(s.rpl) + "</li>" : "") + (s.reg ? "<li><b>Reguler</b>: " + esc(s.reg) + "</li>" : "") + "</ul>");
-      if (b) setA("reguler", "<b>Reguler</b>: untuk lulusan S1 semua bidang, masa studi " + esc(s.reg || "-") + ", UKT ± Rp" + esc(b.reg) + "/bulan.<br><b>RPL</b>: " + esc(s.syaratRpl || "untuk profesional berpengalaman") + ", masa studi " + esc(s.rpl || "-") + ", UKT ± Rp" + esc(b.rpl) + "/bulan.<br>Keduanya kuliah hybrid (daring & luring).");
-      if (b) setA("rpl", "<b>RPL (Rekognisi Pembelajaran Lampau)</b> mengakui pengalaman kerja Anda secara akademik.<ul><li>Masa studi: <b>" + esc(s.rpl || "-") + "</b></li>" + (s.syaratRpl ? "<li>Syarat: " + esc(s.syaratRpl) + "</li>" : "") + "<li>UKT: ± Rp" + esc(b.rpl) + "/bulan</li></ul>");
+    var p = PAT[LANG], id = !EN, b = d.biaya, s = d.studi, k = d.kontak, a = d.akr, al = d.alumni;
+    if (b) setA("biaya", (id ? "Biaya kuliah (UKT) MM UNIKU:" : "Tuition at MM UNIKU:") +
+      "<ul><li><b>" + (id ? "Jalur RPL" : "RPL pathway") + "</b>: ± " + esc(p.cur(b.rpl)) + p.mon + (b.dRpl ? " (± " + esc(p.cur(b.dRpl)) + p.dayUnit + ")" : "") + "</li>" +
+      "<li><b>" + (id ? "Jalur Reguler" : "Regular pathway") + "</b>: ± " + esc(p.cur(b.reg)) + p.mon + (b.dReg ? " (± " + esc(p.cur(b.dReg)) + p.dayUnit + ")" : "") + "</li></ul>" +
+      (b.cicil ? esc(b.cicil) + "<br>" : "") + (b.note ? "<small>" + esc(b.note) + "</small>" : ""));
+    if (s) {
+      setA("lama", (id ? "Masa studi:" : "Study period:") + "<ul>" + (s.rpl ? "<li><b>RPL</b>: " + esc(s.rpl) + "</li>" : "") + (s.reg ? "<li><b>" + (id ? "Reguler" : "Regular") + "</b>: " + esc(s.reg) + "</li>" : "") + "</ul>");
+      if (b) {
+        setA("reguler", id
+          ? "<b>Reguler</b>: untuk lulusan S1 semua bidang, masa studi " + esc(s.reg || "-") + ", UKT ± " + esc(p.cur(b.reg)) + "/bulan.<br><b>RPL</b>: syarat " + esc(s.syaratRpl || "pengalaman kerja") + ", masa studi " + esc(s.rpl || "-") + ", UKT ± " + esc(p.cur(b.rpl)) + "/bulan.<br>Keduanya kuliah hybrid (daring & luring)."
+          : "<b>Regular</b>: for bachelor's graduates from any field, " + esc(s.reg || "-") + ", tuition ± " + esc(p.cur(b.reg)) + "/month.<br><b>RPL</b>: requires " + esc(s.syaratRpl || "work experience") + ", " + esc(s.rpl || "-") + ", tuition ± " + esc(p.cur(b.rpl)) + "/month.<br>Both use hybrid classes (online & on campus).");
+        setA("rpl", (id ? "<b>RPL (Rekognisi Pembelajaran Lampau)</b> mengakui pengalaman kerja Anda secara akademik." : "<b>RPL (Recognition of Prior Learning)</b> academically recognizes your work experience.") +
+          "<ul><li>" + (id ? "Masa studi" : "Study period") + ": <b>" + esc(s.rpl || "-") + "</b></li>" + (s.syaratRpl ? "<li>" + (id ? "Syarat" : "Requirement") + ": " + esc(s.syaratRpl) + "</li>" : "") +
+          "<li>" + (id ? "UKT" : "Tuition") + ": ± " + esc(p.cur(b.rpl)) + p.mon + "</li></ul>");
+      }
     }
-    if (d.pmb) setA("jadwalpmb", "Jadwal PMB:<ul>" + d.pmb.map(function (g) { return "<li><b>Gelombang " + esc(g.n) + "</b>: daftar " + esc(g.daftar) + ", seleksi " + esc(g.seleksi) + ", pengumuman " + esc(g.umum) + ", registrasi " + esc(g.reg) + "</li>"; }).join("") + "</ul>" + (d.pmbInfo ? "<small>Info PMB: " + esc(d.pmbInfo) + "</small>" : ""));
-    if (d.syarat) setA("syarat", "Persyaratan pendaftaran:" + ul(d.syarat));
-    if (d.fasilitas) setA("fasilitas", "Fasilitas:" + ul(d.fasilitas) + "Ditambah sistem pembelajaran terintegrasi: presensi daring, bimbingan via aplikasi, FRS/KRS online, serta materi dan RPS daring.");
-    if (d.kuliah) setA("jadwalkuliah", "Kuliah <b>hybrid di akhir pekan</b>, jadi bisa sambil bekerja:" + ul(d.kuliah));
-    var a = d.akr;
-    if (a) setA("akreditasi", "Prodi MM UNIKU terakreditasi <b>" + esc(a.nilai) + "</b> oleh <b>" + esc(a.lembaga) + "</b>" + (a.no ? " (No. " + esc(a.no) + ")" : "") + (a.s_d ? ", berlaku sampai " + esc(a.s_d) : "") + "." + (a.sinta ? "<br>MM berada di <b>peringkat " + esc(a.sinta) + " SINTA Score</b> prodi di UNIKU." : ""));
-    var k = d.kontak;
-    if (k && (k.tel || k.wa.length)) {
-      if (k.wa.length) WA_LIST = k.wa.map(function (n) { return n.replace(/\D/g, "").replace(/^0/, "62"); });
-      setA("kontak", "Magister Manajemen, Sekolah Pascasarjana UNIKU<br>" + (k.addr ? "📍 " + esc(k.addr) + "<br>" : "") + (k.tel ? "☎️ " + esc(k.tel) + "<br>" : "") + (k.mail ? "✉️ <a href='mailto:" + esc(k.mail) + "'>" + esc(k.mail) + "</a><br>" : "") + (k.wa.length ? "💬 WA " + k.wa.map(waLink).join(" · ") + "<br>" : "") + (k.ig ? "📷 Instagram: " + esc(k.ig) : ""));
-      setA("daftar", "Pendaftaran dilakukan di <a href='https://pmb.uniku.ac.id' target='_blank' rel='noopener'>pmb.uniku.ac.id</a>." + (d.layanan ? "<br>Layanan pendaftaran: <b>" + esc(d.layanan) + "</b>." : "") + (k.wa.length ? "<br>Konsultasi jalur Reguler atau RPL lewat WhatsApp " + k.wa.map(waLink).join(" atau ") + "." : ""));
+    if (d.pmb) setA("jadwalpmb", (id ? "Jadwal PMB:" : "Admission schedule:") + "<ul>" + d.pmb.map(function (g) {
+      return id ? "<li><b>Gelombang " + esc(g.n) + "</b>: daftar " + esc(g.daftar) + ", seleksi " + esc(g.seleksi) + ", pengumuman " + esc(g.umum) + ", registrasi " + esc(g.reg) + "</li>"
+                : "<li><b>Wave " + esc(g.n) + "</b>: registration " + esc(g.daftar) + ", selection " + esc(g.seleksi) + ", announcement " + esc(g.umum) + ", enrollment " + esc(g.reg) + "</li>";
+    }).join("") + "</ul>" + (d.pmbInfo ? "<small>" + (id ? "Info PMB" : "Admissions info") + ": " + esc(d.pmbInfo) + "</small>" : ""));
+    if (d.syarat) setA("syarat", (id ? "Persyaratan pendaftaran:" : "Admission requirements:") + ul(d.syarat));
+    if (d.fasilitas) setA("fasilitas", (id ? "Fasilitas:" : "Facilities:") + ul(d.fasilitas) + (id ? "Ditambah sistem pembelajaran terintegrasi: presensi daring, bimbingan via aplikasi, FRS/KRS online, serta materi dan RPS daring." : "Plus an integrated learning system: online attendance, app-based supervision, online course registration, and digital course materials."));
+    if (d.kuliah) setA("jadwalkuliah", (id ? "Kuliah <b>hybrid di akhir pekan</b>, jadi bisa sambil bekerja:" : "<b>Weekend hybrid classes</b>, so you can keep working:") + ul(d.kuliah));
+    if (a) setA("akreditasi", id
+      ? "Prodi MM UNIKU terakreditasi <b>" + esc(a.nilai) + "</b> oleh <b>" + esc(a.lembaga) + "</b>" + (a.no ? " (No. " + esc(a.no) + ")" : "") + (a.s_d ? ", berlaku sampai " + esc(a.s_d) : "") + "." + (a.sinta ? "<br>MM berada di <b>peringkat " + esc(a.sinta) + " SINTA Score</b> prodi di UNIKU." : "")
+      : "MM UNIKU is accredited <b>" + esc(a.nilai) + "</b> by <b>" + esc(a.lembaga) + "</b>" + (a.no ? " (No. " + esc(a.no) + ")" : "") + (a.s_d ? ", valid until " + esc(a.s_d) : "") + "." + (a.sinta ? "<br>MM is <b>ranked #" + esc(a.sinta) + " by SINTA Score</b> among UNIKU study programs." : ""));
+    if (k) {
+      setA("kontak", (id ? "Magister Manajemen, Sekolah Pascasarjana UNIKU<br>" : "Master of Management, UNIKU Graduate School<br>") +
+        (k.addr ? "📍 " + esc(k.addr) + "<br>" : "") + (k.tel ? "☎️ " + esc(k.tel) + "<br>" : "") +
+        (k.mail ? "✉️ <a href='mailto:" + esc(k.mail) + "'>" + esc(k.mail) + "</a><br>" : "") +
+        (k.wa.length ? "💬 WhatsApp " + k.wa.map(waLink).join(" · ") + "<br>" : "") + (k.ig ? "📷 Instagram: " + esc(k.ig) : ""));
+      setA("daftar", (id ? "Pendaftaran dilakukan di " : "Apply online at ") + "<a href='https://pmb.uniku.ac.id' target='_blank' rel='noopener'>pmb.uniku.ac.id</a>." +
+        (d.layanan ? "<br>" + (id ? "Layanan pendaftaran" : "Admissions service") + ": <b>" + esc(d.layanan) + "</b>." : "") +
+        (k.wa.length ? "<br>" + (id ? "Konsultasi jalur Reguler atau RPL lewat WhatsApp " : "Ask about the Regular or RPL pathway on WhatsApp ") + k.wa.map(waLink).join(id ? " atau " : " or ") + "." : ""));
     }
     if (d.konsentrasi) {
       var items = [], kk = d.konsentrasi;
       for (var i = 0; i < kk.length; i++) { if (kk[i + 1] && kk[i + 1].indexOf("·") > -1) { items.push("<b>" + esc(kk[i]) + "</b>: " + esc(kk[i + 1].replace(/\s*·\s*/g, ", "))); i++; } else items.push(esc(kk[i])); }
-      setA("konsentrasi", "Konsentrasi yang tersedia:<ul><li>" + items.join("</li><li>") + "</li></ul>");
+      setA("konsentrasi", (id ? "Konsentrasi yang tersedia:" : "Available concentrations:") + "<ul><li>" + items.join("</li><li>") + "</li></ul>");
     }
-    if (d.inti) setA("kurikulum", "Kurikulum <b>" + esc(d.kur || "") + "</b>" + (d.sks ? ", total <b>" + esc(d.sks) + " SKS</b>" : "") + ". Mata kuliah inti:" + ul(d.inti) + (d.pilihan ? "Mata kuliah pilihan: " + esc(d.pilihan.join(", ")) + "." : ""));
-    if (d.berita) setA("berita", "Berita terbaru dari MM UNIKU:<ul>" + d.berita.map(function (n) { return "<li><b>" + esc(n.tgl) + "</b>: " + esc(n.judul) + "</li>"; }).join("") + "</ul>Selengkapnya di <a href='https://mm.uniku.ac.id/berita/' target='_blank' rel='noopener'>mm.uniku.ac.id/berita</a>.");
+    if (d.inti) setA("kurikulum", (id ? "Kurikulum <b>" : "The <b>") + esc(d.kur || "") + "</b>" + (id ? "" : " curriculum") + (d.sks ? (id ? ", total <b>" + esc(d.sks) + " SKS</b>" : ", <b>" + esc(d.sks) + " credits</b>") : "") + (id ? ". Mata kuliah inti:" : ". Core courses:") + ul(d.inti) + (d.pilihan ? (id ? "Mata kuliah pilihan: " : "Electives: ") + esc(d.pilihan.join(", ")) + "." : ""));
+    if (d.ta) setA("tugasakhir", (id ? "Tidak harus tesis. " : "A thesis isn't required. ") + esc(d.ta.intro) + "<ol>" + d.ta.items.map(function (x) { return "<li><b>" + esc(x.t) + "</b>: " + esc(x.d) + "</li>"; }).join("") + "</ol>" + (d.ta.req ? "<small>" + esc(d.ta.req) + "</small>" : ""));
+    if (al && al.n) setA("alumni", id
+      ? "<b>" + esc(al.n) + " lulusan</b>" + (al.th ? " (" + esc(al.th) + ")" : "") + (al.ipk ? " dengan IPK rata-rata <b>" + esc(al.ipk) + "</b>" : "") + (al.pujian ? ", dan " + esc(al.pujian) + " berpredikat Sangat Memuaskan atau Pujian" : "") + "." +
+        (al.jobs ? "<br>Bidang kerja: manajer profesional " + esc(al.jobs[0]) + "%, pendidik " + esc(al.jobs[1]) + "%, wirausaha " + esc(al.jobs[2]) + "%." : "") +
+        (al.lead ? "<br>" + esc(al.lead[0]) + " alumni kini di posisi pimpinan dan " + esc(al.lead[1]) + " alumni memiliki usaha sendiri." : "")
+      : "<b>" + esc(al.n) + " graduates</b>" + (al.th ? " (" + esc(al.th) + ")" : "") + (al.ipk ? " with an average GPA of <b>" + esc(al.ipk.replace(",", ".")) + "</b>" : "") + (al.pujian ? ", and " + esc(al.pujian) + " graduated Very Satisfactory or With Honors" : "") + "." +
+        (al.jobs ? "<br>Careers: professional managers " + esc(al.jobs[0]) + "%, educators " + esc(al.jobs[1]) + "%, entrepreneurs " + esc(al.jobs[2]) + "%." : "") +
+        (al.lead ? "<br>" + esc(al.lead[0]) + " alumni now hold leadership positions and " + esc(al.lead[1]) + " own their own business." : ""));
+    if (d.berita) setA("berita", (id ? "Berita terbaru dari MM UNIKU:" : "Latest news from MM UNIKU:") + "<ul>" + d.berita.map(function (n) { return "<li><b>" + esc(n.tgl) + "</b>: " + esc(n.judul) + "</li>"; }).join("") + "</ul>" +
+      (id ? "Selengkapnya di <a href='/berita/' target='_blank' rel='noopener'>mm.uniku.ac.id/berita</a>." : "More at <a href='/en/news/' target='_blank' rel='noopener'>mm.uniku.ac.id/en/news</a>."));
+  }
+
+  var API = window.MMHelper = { lang: LANG, data: null, faq: FAQ, extract: extract, apply: apply, pageText: pageText };
+  function publish(d) {
+    API.data = d;
+    try { document.dispatchEvent(new CustomEvent("mmh:data", { detail: d })); } catch (e) { }
   }
 
   function sync() {
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) { }
-    if (cached && cached.d) apply(cached.d);
+    if (cached && cached.d) { apply(cached.d); publish(cached.d); }
     if (cached && Date.now() - cached.t < CACHE_MS) return Promise.resolve(cached.d);
-    var keys = Object.keys(PAGES), T = {};
-    return Promise.all(keys.map(function (k) {
+    var T = {};
+    return Promise.all(Object.keys(PAGES).map(function (k) {
       return fetch(SRC + PAGES[k], { credentials: "omit" }).then(function (r) { if (!r.ok) throw 0; return r.text(); })
         .then(function (h) { T[k] = pageText(h); }).catch(function () { T[k] = ""; });
     })).then(function () {
       var d = extract(T);
       if (Object.keys(d).length) {
-        apply(d);
+        apply(d); publish(d);
         try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) { }
       }
       return d;
     });
   }
-  window.MMHelper = { sync: function () { try { localStorage.removeItem(CACHE_KEY); } catch (e) { } return sync(); }, extract: extract, apply: apply, pageText: pageText, faq: FAQ };
+  API.sync = function () { try { localStorage.removeItem(CACHE_KEY); } catch (e) { } return sync(); };
 
   var CHIPS = ["biaya", "rpl", "syarat", "jadwalkuliah", "jadwalpmb", "tugasakhir"];
-  var GREETS = ["halo", "hai", "hi", "hello", "assalamualaikum", "pagi", "siang", "sore", "malam", "permisi"];
-  var THANKS = ["terima kasih", "makasih", "thanks", "trims", "thx", "nuhun"];
+  var GREETS = EN ? ["hi", "hello", "hey", "good morning", "good afternoon", "good evening"] : ["halo", "hai", "hi", "hello", "assalamualaikum", "pagi", "siang", "sore", "malam", "permisi"];
+  var THANKS = EN ? ["thanks", "thank you", "thx", "cheers"] : ["terima kasih", "makasih", "thanks", "trims", "thx", "nuhun"];
 
-  function norm(s) { return " " + s.toLowerCase().replace(/[^a-z0-9.\- ]+/g, " ").replace(/\s+/g, " ").trim() + " "; }
-  function has(t, w) { return t.indexOf(" " + w + " ") > -1 || t.indexOf(" " + w + "nya ") > -1; }
+  function norm(s) { return " " + s.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9.\- ]+/g, " ").replace(/\s+/g, " ").trim() + " "; }
+  function has(t, w) { return t.indexOf(" " + w + " ") > -1 || (!EN && t.indexOf(" " + w + "nya ") > -1) || (EN && t.indexOf(" " + w + "s ") > -1); }
   function answer(text) {
-    var t = norm(text);
-    var best = null, bestScore = 0;
+    var t = norm(text), best = null, bestScore = 0;
     FAQ.forEach(function (f) {
       var s = 0;
       f.k.forEach(function (w) { if (has(t, w)) s += w.split(" ").length * 2 + (w.length > 5 ? 1 : 0); });
       if (s > bestScore) { bestScore = s; best = f; }
     });
-    if (best) return { html: best.a };
-    if (THANKS.some(function (w) { return has(t, w); })) return { html: "Sama-sama! Semoga sukses melanjutkan studi magister. Ada lagi yang ingin ditanyakan? 😊" };
-    if (GREETS.some(function (w) { return has(t, w); })) return { html: "Halo! Saya <b>MM_helper</b>. Silakan tanya seputar Prodi Magister Manajemen UNIKU, misalnya biaya, jalur RPL, atau jadwal kuliah.", chips: true };
-    return { html: "Maaf, saya belum punya jawaban untuk itu. Coba pilih topik di bawah, atau tanyakan langsung ke tim PMB lewat WhatsApp <a href='https://wa.me/" + WA1 + "' target='_blank' rel='noopener'>0877 2355 5665</a>.", chips: true };
+    if (best && bestScore > 0) return { html: best.a };
+    if (THANKS.some(function (w) { return has(t, w); })) return { html: UI.thanks };
+    if (GREETS.some(function (w) { return has(t, w); })) return { html: UI.greet, chips: true };
+    return { html: UI.unknown, chips: true };
   }
 
-  // ---------------- UI ----------------
-  var css = "\
-#mmh,#mmh *{box-sizing:border-box;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}\
-#mmh{--c:#0b4f8a;--c2:#0e6bb8;--bg:#fff;--fg:#1d2733;--mut:#eef3f8;position:fixed;right:20px;bottom:20px;z-index:2147483000;color:var(--fg);line-height:normal;text-align:left}\
-.mmh-face{position:relative;overflow:hidden;border-radius:50%;background:#f4f4f4}\
-.mmh-face img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;margin:0;transform-origin:50% 50%;animation:mmhBreath 4.5s ease-in-out infinite}\
-.mmh-talk img{animation:mmhNod 1s ease-in-out infinite}\
-@keyframes mmhBreath{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.018) rotate(.4deg)}}\
-@keyframes mmhNod{0%,100%{transform:scale(1.01) rotate(-.6deg)}50%{transform:scale(1.02) rotate(.8deg) translateY(-1px)}}\
-.mmh-launch{display:flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;padding:0;margin:0;box-shadow:none}\
-.mmh-launch .mmh-face{width:92px;height:92px;border:3px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:mmhFloat 3.2s ease-in-out infinite}\
-.mmh-launch .mmh-dot{position:absolute;right:6px;top:6px;width:15px;height:15px;border-radius:50%;background:#22c55e;border:2px solid #fff}\
-.mmh-bubble{background:#fff;color:var(--fg);padding:9px 13px;border-radius:14px 14px 4px 14px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.18);max-width:200px;animation:mmhPop .5s ease-out both}\
-@keyframes mmhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}\
-@keyframes mmhPop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}\
-.mmh-panel{position:absolute;right:0;bottom:0;width:370px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 40px);background:var(--bg);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;animation:mmhPop .3s ease-out}\
-#mmh.open .mmh-panel{display:flex}#mmh.open .mmh-launch{display:none}\
-.mmh-head{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;padding:14px;display:flex;align-items:center;gap:12px}\
-.mmh-head .mmh-face{width:60px;height:60px;border:2px solid rgba(255,255,255,.8);flex:none}\
-.mmh-head b{display:block;font-size:16px;color:#fff}.mmh-head small{opacity:.85;font-size:12px;color:#fff}\
-.mmh-x{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;width:32px;height:32px;padding:0;border-radius:50%;font-size:18px;cursor:pointer}\
-.mmh-log{flex:1;overflow-y:auto;padding:14px;background:#f7f9fc;display:flex;flex-direction:column;gap:10px}\
-.mmh-m{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;animation:mmhPop .25s ease-out}\
-.mmh-m ul,.mmh-m ol{margin:6px 0;padding-left:18px}.mmh-m li{margin:2px 0}.mmh-m a{color:var(--c2)}\
-.mmh-bot{background:#fff;border:1px solid #e3e9f0;border-bottom-left-radius:4px;align-self:flex-start;color:var(--fg)}\
-.mmh-me{background:var(--c);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}\
-.mmh-typing span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#9aa8b8;animation:mmhDot 1s infinite}\
-.mmh-typing span:nth-child(2){animation-delay:.15s}.mmh-typing span:nth-child(3){animation-delay:.3s}\
-@keyframes mmhDot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}\
-.mmh-chips{display:flex;flex-wrap:wrap;gap:6px}\
-.mmh-chip{border:1px solid var(--c2);color:var(--c2);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;margin:0;line-height:1.3}\
-.mmh-chip:hover{background:var(--c2);color:#fff}\
-.mmh-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e3e9f0;background:#fff;margin:0}\
-.mmh-form input{flex:1;border:1px solid #cfd8e3;border-radius:999px;padding:10px 14px;font-size:14px;outline:none;color:var(--fg);background:#fff;margin:0;height:auto}\
-.mmh-form input:focus{border-color:var(--c2)}\
-.mmh-form button{background:var(--c);color:#fff;border:0;border-radius:50%;width:42px;height:42px;padding:0;cursor:pointer;font-size:17px;flex:none}\
-@media (max-width:480px){#mmh{right:12px;bottom:12px}#mmh.open{right:0;bottom:0;left:0;top:0}.mmh-panel{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0}.mmh-bubble{display:none}}\
-@media (prefers-reduced-motion:reduce){#mmh *{animation:none!important}}";
+  // ---------------- TAMPILAN ----------------
+  var css = "#mmh,#mmh *{box-sizing:border-box;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}" +
+"#mmh{--c:#0b4f8a;--c2:#0e6bb8;--bg:#fff;--fg:#1d2733;position:fixed;right:20px;bottom:20px;z-index:2147483000;color:var(--fg);line-height:normal;text-align:left}" +
+".mmh-face{position:relative;overflow:hidden;border-radius:50%;background:#f4f4f4}" +
+".mmh-face img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;margin:0;transform-origin:50% 50%;animation:mmhBreath 4.5s ease-in-out infinite}" +
+".mmh-talk img{animation:mmhNod 1s ease-in-out infinite}" +
+"@keyframes mmhBreath{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.018) rotate(.4deg)}}" +
+"@keyframes mmhNod{0%,100%{transform:scale(1.01) rotate(-.6deg)}50%{transform:scale(1.02) rotate(.8deg) translateY(-1px)}}" +
+".mmh-launch{display:flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;padding:0;margin:0;box-shadow:none}" +
+".mmh-launch .mmh-face{width:92px;height:92px;border:3px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:mmhFloat 3.2s ease-in-out infinite}" +
+".mmh-launch .mmh-dot{position:absolute;right:6px;top:6px;width:15px;height:15px;border-radius:50%;background:#22c55e;border:2px solid #fff}" +
+".mmh-bubble{background:#fff;color:var(--fg);padding:9px 13px;border-radius:14px 14px 4px 14px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.18);max-width:200px;animation:mmhPop .5s ease-out both}" +
+"@keyframes mmhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}" +
+"@keyframes mmhPop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}" +
+".mmh-panel{position:absolute;right:0;bottom:0;width:370px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 40px);background:var(--bg);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;animation:mmhPop .3s ease-out}" +
+"#mmh.open .mmh-panel{display:flex}#mmh.open .mmh-launch{display:none}" +
+".mmh-head{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;padding:14px;display:flex;align-items:center;gap:12px}" +
+".mmh-head .mmh-face{width:60px;height:60px;border:2px solid rgba(255,255,255,.8);flex:none}" +
+".mmh-head b{display:block;font-size:16px;color:#fff}.mmh-head small{opacity:.85;font-size:12px;color:#fff}" +
+".mmh-x{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;width:32px;height:32px;padding:0;border-radius:50%;font-size:18px;cursor:pointer}" +
+".mmh-log{flex:1;overflow-y:auto;padding:14px;background:#f7f9fc;display:flex;flex-direction:column;gap:10px}" +
+".mmh-m{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;animation:mmhPop .25s ease-out}" +
+".mmh-m ul,.mmh-m ol{margin:6px 0;padding-left:18px}.mmh-m li{margin:2px 0}.mmh-m a{color:var(--c2)}" +
+".mmh-bot{background:#fff;border:1px solid #e3e9f0;border-bottom-left-radius:4px;align-self:flex-start;color:var(--fg)}" +
+".mmh-me{background:var(--c);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}" +
+".mmh-typing span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#9aa8b8;animation:mmhDot 1s infinite}" +
+".mmh-typing span:nth-child(2){animation-delay:.15s}.mmh-typing span:nth-child(3){animation-delay:.3s}" +
+"@keyframes mmhDot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}" +
+".mmh-chips{display:flex;flex-wrap:wrap;gap:6px}" +
+".mmh-chip{border:1px solid var(--c2);color:var(--c2);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;margin:0;line-height:1.3}" +
+".mmh-chip:hover{background:var(--c2);color:#fff}" +
+".mmh-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e3e9f0;background:#fff;margin:0}" +
+".mmh-form input{flex:1;border:1px solid #cfd8e3;border-radius:999px;padding:10px 14px;font-size:14px;outline:none;color:var(--fg);background:#fff;margin:0;height:auto}" +
+".mmh-form input:focus{border-color:var(--c2)}" +
+".mmh-form button{background:var(--c);color:#fff;border:0;border-radius:50%;width:42px;height:42px;padding:0;cursor:pointer;font-size:17px;flex:none}" +
+"@media (max-width:480px){#mmh{right:12px;bottom:12px}#mmh.open{right:0;bottom:0;left:0;top:0}.mmh-panel{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0}.mmh-bubble{display:none}.mmh-launch .mmh-face{width:76px;height:76px}}" +
+"@media (prefers-reduced-motion:reduce){#mmh *{animation:none!important}}";
 
-  function face() {
-    return "<div class='mmh-face'><img src='" + AVATAR + "' alt='MM_helper'></div>";
-  }
+  function face() { return "<div class='mmh-face'><img src='" + AVATAR + "' alt='MM_helper'></div>"; }
 
   function init() {
     if (document.getElementById("mmh")) return;
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-    var root = document.createElement("div"); root.id = "mmh";
+    var root = document.createElement("div"); root.id = "mmh"; root.lang = LANG;
     root.innerHTML =
-      "<button type='button' class='mmh-launch' aria-label='Buka MM_helper'><span class='mmh-bubble'>Ada yang bisa saya bantu? 👋</span><span style='position:relative'>" + face() + "<i class='mmh-dot'></i></span></button>" +
+      "<button type='button' class='mmh-launch' aria-label='" + UI.open + "'><span class='mmh-bubble'>" + UI.bubble + "</span><span style='position:relative'>" + face() + "<i class='mmh-dot'></i></span></button>" +
       "<div class='mmh-panel' role='dialog' aria-label='MM_helper'>" +
-      "<div class='mmh-head'>" + face() + "<div><b>MM_helper</b><small>Help desk Magister Manajemen UNIKU</small></div><button type='button' class='mmh-x' aria-label='Tutup'>×</button></div>" +
+      "<div class='mmh-head'>" + face() + "<div><b>MM_helper</b><small>" + UI.sub + "</small></div><button type='button' class='mmh-x' aria-label='" + UI.close + "'>×</button></div>" +
       "<div class='mmh-log' aria-live='polite'></div>" +
-      "<form class='mmh-form'><input placeholder='Tulis pertanyaan Anda…' aria-label='Pertanyaan'><button aria-label='Kirim'>➤</button></form></div>";
+      "<form class='mmh-form'><input placeholder='" + UI.ph + "' aria-label='" + UI.q + "'><button aria-label='" + UI.send + "'>➤</button></form></div>";
     document.body.appendChild(root);
     try { sync(); } catch (e) { }
 
@@ -285,7 +464,7 @@
       CHIPS.forEach(function (id) {
         var f = FAQ.filter(function (x) { return x.id === id; })[0];
         var b = document.createElement("button"); b.type = "button"; b.className = "mmh-chip"; b.textContent = f.q;
-        b.onclick = function () { ask(f.q); };
+        b.onclick = function () { ask(f.q, f); };
         c.appendChild(b);
       });
       log.appendChild(c); log.scrollTop = log.scrollHeight;
@@ -302,29 +481,29 @@
         bot.t = setTimeout(function () { talk(false); }, Math.min(2600, 600 + res.html.length * 4));
       }, 700);
     }
-    function ask(q) {
+    function ask(q, f) {
       if (!q.trim()) return;
-      if (busy) { setTimeout(function () { ask(q); }, 400); return; }
-      add(q.replace(/[<>&]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]; }), "me");
-      bot(answer(q));
+      if (busy) { setTimeout(function () { ask(q, f); }, 400); return; }
+      add(esc(q), "me");
+      bot(f ? { html: f.a } : answer(q));
     }
     root.querySelector(".mmh-launch").onclick = function () {
       root.classList.add("open"); input.focus();
-      if (!started) { started = true; bot({ html: "Halo, saya <b>MM_helper</b> 👋<br>Asisten virtual Prodi Magister Manajemen Universitas Kuningan. Silakan tanya apa saja seputar pendaftaran, biaya, kurikulum, atau jadwal kuliah.", chips: true }); }
+      if (!started) { started = true; bot({ html: UI.hello, chips: true }); }
     };
     root.querySelector(".mmh-x").onclick = function () { root.classList.remove("open"); };
     root.querySelector("form").onsubmit = function (e) { e.preventDefault(); ask(input.value); input.value = ""; };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
-  // Animasi perjalanan mahasiswa: hanya di beranda (atau halaman yang punya <div id="mmj-here">)
+  // Animasi perjalanan mahasiswa: hanya di beranda ID/EN (atau halaman yang punya <div id="mmj-here">)
   function loadJourney() {
-    var home = /^\/?$/.test(location.pathname) || location.pathname === "/index.php";
+    var home = /^\/(en\/?)?$/.test(location.pathname) || location.pathname === "/index.php";
     if (!home && !document.getElementById("mmj-here")) return;
     if (!me || document.getElementById("mmj-js")) return;
     var s = document.createElement("script");
     s.id = "mmj-js"; s.defer = true;
-    s.src = me.src.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "mm-journey.js";
+    s.src = DIR + "mm-journey.js";
     document.body.appendChild(s);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadJourney); else loadJourney();
