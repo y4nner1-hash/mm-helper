@@ -121,14 +121,14 @@
 ".mmj-h{font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 6px;color:var(--ink)}" +
 ".mmj-sub{margin:0 0 28px;color:#5b5446;font-size:16px;line-height:1.6}" +
 ".mmj-stage{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}" +
-".mmj-frame{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--soft);box-shadow:0 18px 40px rgba(35,30,21,.14);border:3px solid #fff;outline:1px solid #eadfc4}" +
-".mmj-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}" +
+".mmj-frame{position:relative;height:0;padding-top:75%;border-radius:24px;overflow:hidden;background:var(--soft);box-shadow:0 18px 40px rgba(35,30,21,.14);border:3px solid #fff;outline:1px solid #eadfc4}" +
+".mmj-slide{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;transition:opacity .8s ease}" +
 ".mmj-slide img{width:100%;height:100%;object-fit:contain;display:block;margin:0;max-width:none;background:#fff;transform:scale(1.04)}" +
 ".mmj-slide.on{opacity:1}" +
 ".mmj-slide.on img{animation:mmjZoom 5.6s ease-out forwards}" +
 "@keyframes mmjZoom{from{transform:scale(1.04) translateY(4px)}to{transform:scale(1.12) translateY(-6px)}}" +
 ".mmj-badge{position:absolute;left:16px;top:16px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;z-index:3;letter-spacing:.04em}" +
-".mmj-conf{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}" +
+".mmj-conf{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:2;overflow:hidden}" +
 ".mmj-conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;opacity:0;animation:mmjFall 2.8s linear infinite}" +
 "@keyframes mmjFall{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translateY(340px) rotate(540deg)}}" +
 ".mmj-text{min-height:260px}" +
@@ -205,7 +205,7 @@
       line.appendChild(li); return li;
     });
 
-    var cur = 0, paused = false, visible = false, checkTimers = [], lastNow = 0, elapsed = 0;
+    var cur = 0, paused = false, visibleFn = function () { return true; }, checkTimers = [], lastNow = 0, elapsed = 0;
 
     function render(i) {
       var s = STEPS[i];
@@ -235,7 +235,8 @@
     function loop(now) {
       requestAnimationFrame(loop);
       var dt = lastNow ? now - lastNow : 0; lastNow = now;
-      if (!paused && visible) elapsed += dt;
+      if (dt > 1000) dt = 0; // abaikan jeda panjang (tab tersembunyi)
+      if (!paused && visibleFn()) elapsed += dt;
       if (elapsed >= STEP_MS) go(cur + 1);
       var frac = Math.min((cur + Math.min(elapsed / STEP_MS, 1)) / (STEPS.length - 1), 1);
       fill.style.width = (frac * 100) + "%";
@@ -257,10 +258,13 @@
     });
 
     go(0);
+    // "Terlihat" = sebagian seksi ada di layar DAN tab sedang aktif. Dihitung ulang tiap frame,
+    // jadi animasi lanjut lagi setelah pengunjung kembali dari aplikasi/tab lain.
+    var onScreen = true;
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting && !document.hidden; }, { threshold: 0.35 }).observe(root);
-    } else visible = true;
-    document.addEventListener("visibilitychange", function () { if (document.hidden) visible = false; });
+      new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; }, { threshold: 0, rootMargin: "-15% 0px -15% 0px" }).observe(root);
+    }
+    visibleFn = function () { return onScreen && !document.hidden; };
     requestAnimationFrame(loop);
     return root;
   }
