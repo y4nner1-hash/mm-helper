@@ -40,6 +40,7 @@
   var css = "" +
 "#mmj{--ink:#231E15;--navy:#1D2733;--gold:#C9A23F;--gold2:#8A6A1F;--soft:#FBF6EA;padding:64px 24px 40px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink)}" +
 "#mmj *{box-sizing:border-box}" +
+"#mmj ul,#mmj ol{list-style:none!important;margin-left:0}#mmj li{list-style:none!important;padding-left:0}#mmj li::before,#mmj li::marker{content:none!important;display:none!important}" +
 ".mmj-in{max-width:1120px;margin:0 auto}" +
 ".mmj-eb{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}" +
 ".mmj-h{font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 6px;color:var(--ink)}" +
