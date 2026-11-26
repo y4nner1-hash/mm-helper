@@ -270,18 +270,32 @@
   }
 
   // Posisi: setelah seksi "Kenapa MM UNIKU" / "Why MM UNIKU", sebelum "Investasi Pendidikan" / "Your education investment"
+  var DBG = window.__mmdbg = window.__mmdbg || {};
+  DBG.journeyRan = true;
   function place(root) {
-    var secs = [].slice.call(document.querySelectorAll("section"));
-    var find = function (re) { return secs.filter(function (s) { return s !== root && re.test(s.innerText || ""); })[0]; };
-    var after = find(/^\s*(KENAPA|WHY) MM UNIKU/i);
-    if (after) { after.parentNode.insertBefore(root, after.nextSibling); return true; }
-    var before = find(/^\s*(INVESTASI PENDIDIKAN|YOUR EDUCATION INVESTMENT)/i);
-    if (before) { before.parentNode.insertBefore(root, before); return true; }
     var target = document.getElementById("mmj-here");
-    if (target) { target.appendChild(root); return true; }
+    if (target) { target.appendChild(root); DBG.placedBy = "mmj-here"; return true; }
+    var secs = [].slice.call(document.querySelectorAll("section"));
+    DBG.sections = secs.length;
+    // textContent tidak bergantung pada tata letak/terlihat atau tidaknya elemen
+    var txt = function (s) { return (s.textContent || "").replace(/\s+/g, " ").trim(); };
+    var find = function (re) { return secs.filter(function (s) { return s !== root && !root.contains(s) && re.test(txt(s)); })[0]; };
+    var after = find(/^(KENAPA|WHY) MM UNIKU/i);
+    if (after) { after.parentNode.insertBefore(root, after.nextSibling); DBG.placedBy = "after-why"; return true; }
+    var before = find(/^(INVESTASI PENDIDIKAN|YOUR EDUCATION INVESTMENT)/i);
+    if (before) { before.parentNode.insertBefore(root, before); DBG.placedBy = "before-investment"; return true; }
+    DBG.firstSections = secs.slice(0, 8).map(function (s) { return txt(s).slice(0, 24); });
     return false;
   }
 
-  function init() { var r = build(); if (!place(r)) r.remove(); }
+  function init() {
+    var r = build(), tries = 0;
+    (function attempt() {
+      tries++; DBG.placeTries = tries;
+      if (place(r)) { DBG.placed = true; return; }
+      if (tries < 40) setTimeout(attempt, 250); // tunggu sampai ±10 detik bila tema memuat seksi belakangan
+      else { DBG.placed = false; r.remove(); }
+    })();
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

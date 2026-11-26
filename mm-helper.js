@@ -497,14 +497,31 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
   // Animasi perjalanan mahasiswa: hanya di beranda ID/EN (atau halaman yang punya <div id="mmj-here">)
+  var DBG = window.__mmdbg = window.__mmdbg || {};
+  DBG.helper = DIR.replace(/^.*@([0-9a-f]{7}).*$/, "$1"); DBG.path = location.pathname; DBG.lang = LANG;
   function loadJourney() {
-    var home = /^\/(en\/?)?$/.test(location.pathname) || location.pathname === "/index.php";
+    var home = /^\/(en\/?)?$/.test(location.pathname) || /^\/(en\/)?index\.php$/.test(location.pathname);
+    DBG.home = home;
     if (!home && !document.getElementById("mmj-here")) return;
     if (!me || document.getElementById("mmj-js")) return;
     var s = document.createElement("script");
-    s.id = "mmj-js"; s.defer = true;
+    s.id = "mmj-js";
     s.src = DIR + "mm-journey.js";
-    document.body.appendChild(s);
+    s.onload = function () { DBG.journeyLoaded = true; };
+    s.onerror = function () { DBG.journeyLoaded = false; DBG.journeyError = true; };
+    (document.head || document.body).appendChild(s);
+    DBG.journeyRequested = true;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadJourney); else loadJourney();
+
+  // Mode diagnosis: buka halaman dengan ?mmdebug=1 untuk melihat status widget di layar
+  if (/[?&]mmdebug=1/.test(location.search)) setTimeout(function () {
+    var b = document.createElement("pre");
+    DBG.vw = innerWidth + "x" + innerHeight; DBG.ua = navigator.userAgent.slice(0, 90);
+    DBG.mmh = !!document.getElementById("mmh"); DBG.mmj = !!document.getElementById("mmj");
+    b.textContent = JSON.stringify(DBG, null, 1);
+    b.style.cssText = "position:fixed;left:8px;top:8px;right:8px;z-index:2147483647;background:#111;color:#0f0;font:12px/1.4 monospace;padding:10px;border-radius:8px;max-height:60vh;overflow:auto;white-space:pre-wrap;margin:0";
+    b.onclick = function () { b.remove(); };
+    document.body.appendChild(b);
+  }, 8000);
 })();
