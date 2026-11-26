@@ -6,8 +6,8 @@
 (function () {
   "use strict";
   var me = document.currentScript;
-  var AVATAR = (me && me.getAttribute("data-avatar")) ||
-    (me ? me.src.replace(/[^\/]*$/, "") + "mm-helper.jpg" : "mm-helper.jpg");
+  // Gambar avatar diambil dari folder yang sama dengan script ini (repo GitHub / jsDelivr).
+  var AVATAR = me ? me.src.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "mm-helper-avatar.jpg?v=2" : "mm-helper-avatar.jpg";
   var WA1 = "6287723555665", WA2 = "6287724383301";
 
   // ---------------- FAQ ----------------
@@ -221,26 +221,20 @@
 #mmh,#mmh *{box-sizing:border-box;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}\
 #mmh{--c:#0b4f8a;--c2:#0e6bb8;--bg:#fff;--fg:#1d2733;--mut:#eef3f8;position:fixed;right:20px;bottom:20px;z-index:2147483000;color:var(--fg);line-height:normal;text-align:left}\
 .mmh-face{position:relative;overflow:hidden;border-radius:50%;background:#f4f4f4}\
-.mmh-face img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;margin:0;transform-origin:50% 90%;animation:mmhBreath 4.5s ease-in-out infinite}\
-.mmh-lid{position:absolute;top:43.6%;width:11%;height:5.2%;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#eab196,#d99a7e);transform:scaleY(0);transform-origin:50% 0;animation:mmhBlink 5.2s infinite;filter:blur(.4px)}\
-.mmh-lid.l{left:31.5%}.mmh-lid.r{left:54.4%}\
-.mmh-mouth{position:absolute;left:44.2%;top:70.6%;width:11.6%;height:3.6%;border-radius:0 0 50% 50%/0 0 100% 100%;background:#5a2a24;opacity:0;transform:scaleY(.2);transform-origin:50% 0}\
-.mmh-talk .mmh-mouth{opacity:.85;animation:mmhTalk .26s ease-in-out infinite alternate}\
+.mmh-face img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;margin:0;transform-origin:50% 50%;animation:mmhBreath 4.5s ease-in-out infinite}\
 .mmh-talk img{animation:mmhNod 1s ease-in-out infinite}\
 @keyframes mmhBreath{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.018) rotate(.4deg)}}\
 @keyframes mmhNod{0%,100%{transform:scale(1.01) rotate(-.6deg)}50%{transform:scale(1.02) rotate(.8deg) translateY(-1px)}}\
-@keyframes mmhBlink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}\
-@keyframes mmhTalk{from{transform:scaleY(.15)}to{transform:scaleY(1)}}\
 .mmh-launch{display:flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;padding:0;margin:0;box-shadow:none}\
-.mmh-launch .mmh-face{width:76px;height:76px;border:3px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:mmhFloat 3.2s ease-in-out infinite}\
-.mmh-launch .mmh-dot{position:absolute;right:4px;bottom:4px;width:15px;height:15px;border-radius:50%;background:#22c55e;border:2px solid #fff}\
+.mmh-launch .mmh-face{width:92px;height:92px;border:3px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:mmhFloat 3.2s ease-in-out infinite}\
+.mmh-launch .mmh-dot{position:absolute;right:6px;top:6px;width:15px;height:15px;border-radius:50%;background:#22c55e;border:2px solid #fff}\
 .mmh-bubble{background:#fff;color:var(--fg);padding:9px 13px;border-radius:14px 14px 4px 14px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.18);max-width:200px;animation:mmhPop .5s ease-out both}\
 @keyframes mmhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}\
 @keyframes mmhPop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}\
 .mmh-panel{position:absolute;right:0;bottom:0;width:370px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 40px);background:var(--bg);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;animation:mmhPop .3s ease-out}\
 #mmh.open .mmh-panel{display:flex}#mmh.open .mmh-launch{display:none}\
 .mmh-head{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;padding:14px;display:flex;align-items:center;gap:12px}\
-.mmh-head .mmh-face{width:58px;height:58px;border:2px solid rgba(255,255,255,.8);flex:none}\
+.mmh-head .mmh-face{width:60px;height:60px;border:2px solid rgba(255,255,255,.8);flex:none}\
 .mmh-head b{display:block;font-size:16px;color:#fff}.mmh-head small{opacity:.85;font-size:12px;color:#fff}\
 .mmh-x{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;width:32px;height:32px;padding:0;border-radius:50%;font-size:18px;cursor:pointer}\
 .mmh-log{flex:1;overflow-y:auto;padding:14px;background:#f7f9fc;display:flex;flex-direction:column;gap:10px}\
@@ -262,7 +256,7 @@
 @media (prefers-reduced-motion:reduce){#mmh *{animation:none!important}}";
 
   function face() {
-    return "<div class='mmh-face'><img src='" + AVATAR + "' alt='MM_helper'><i class='mmh-lid l'></i><i class='mmh-lid r'></i><i class='mmh-mouth'></i></div>";
+    return "<div class='mmh-face'><img src='" + AVATAR + "' alt='MM_helper'></div>";
   }
 
   function init() {
