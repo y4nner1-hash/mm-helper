@@ -19,7 +19,7 @@
     id: {
       bubble: "Ada yang bisa saya bantu? 👋", sub: "Help desk Magister Manajemen UNIKU", ph: "Tulis pertanyaan Anda…",
       open: "Buka MM_helper", close: "Tutup", send: "Kirim", q: "Pertanyaan",
-      hello: "Halo, saya <b>MM_helper</b> 👋<br>Asisten virtual Prodi Magister Manajemen Universitas Kuningan. Silakan tanya apa saja tentang isi website ini: pendaftaran, biaya, kurikulum, tugas akhir, dosen, kerja sama, alumni, hingga berita terbaru.",
+      hello: "Halo 👋 Pilih topik di bawah, atau ketik pertanyaan apa saja tentang MM UNIKU.",
       greet: "Halo! Saya <b>MM_helper</b>. Silakan tanya seputar Prodi Magister Manajemen UNIKU, misalnya biaya, jalur RPL, atau jadwal kuliah.",
       thanks: "Sama-sama! Semoga sukses melanjutkan studi magister. Ada lagi yang ingin ditanyakan? 😊",
       unknown: "Maaf, saya belum menemukan jawabannya di website. Coba pilih topik di bawah, atau tanyakan langsung ke tim PMB lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."
@@ -27,7 +27,7 @@
     en: {
       bubble: "Need any help? 👋", sub: "Master of Management UNIKU help desk", ph: "Type your question…",
       open: "Open MM_helper", close: "Close", send: "Send", q: "Question",
-      hello: "Hi, I'm <b>MM_helper</b> 👋<br>The virtual assistant of the Master of Management program at Universitas Kuningan. Ask me anything on this website: admission, tuition, curriculum, final projects, lecturers, partnerships, alumni, or the latest news.",
+      hello: "Hi 👋 Pick a topic below, or type any question about MM UNIKU.",
       greet: "Hi! I'm <b>MM_helper</b>. Ask me about the UNIKU Master of Management program, such as tuition, the RPL pathway, or class schedules.",
       thanks: "You're welcome! Good luck with your master's studies. Anything else I can help with? 😊",
       unknown: "Sorry, I couldn't find that on our website. Pick a topic below, or contact the admissions team on WhatsApp " + wa(WA1, "+62 877 2355 5665") + "."
@@ -152,11 +152,11 @@
       a: { id: "Kepala Program Studi Magister Manajemen: <b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b><br>Prodi berada di bawah Sekolah Pascasarjana Universitas Kuningan, dengan Direktur Dr. Yeyen Suryani, S.Pd., M.Pd. dan Wakil Direktur Dr. Rina Masruroh, S.E., M.E.Sy.<br><a href='/struktural/' target='_blank' rel='noopener'>Lihat struktural</a>",
            en: "Head of the Master of Management program: <b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b><br>The program is part of the Graduate School of Universitas Kuningan, led by Director Dr. Yeyen Suryani, S.Pd., M.Pd. and Vice Director Dr. Rina Masruroh, S.E., M.E.Sy.<br><a href='/struktural/' target='_blank' rel='noopener'>See the structure (Indonesian)</a>" } },
     { id: "dosen",
-      q: { id: "Bagaimana dengan dosennya?", en: "Tell me about the lecturers" },
-      k: { id: ["dosen", "pengajar", "tenaga pengajar", "pembimbing", "reviewer", "kompetensi dosen", "rapat dosen", "buku", "guru besar", "profesor", "doktor", "publikasi dosen"],
-           en: ["lecturer", "lecturers", "faculty", "teacher", "teachers", "professor", "professors", "supervisor", "reviewer", "book"] },
-      a: { id: "MM diajar oleh <b>7 dosen tetap, semuanya bergelar doktor</b>, termasuk <b>2 Guru Besar</b>: Prof. Dr. H. Dikdik Harjadi, M.Si. (Manajemen Pemasaran) dan Prof. Dr. H. Iskandar, M.M. (Kewirausahaan). Tercatat 206 publikasi dosen (data akreditasi 2025). Dosen terus mengasah kapabilitas dan kompetensi demi pembelajaran yang memuaskan mahasiswa. Beberapa kiprahnya:<ul><li>Dr. Dede Djuniardi mendampingi 60 pelaku UKM di Hong Kong Business Collaboration Mission 2026</li><li>Dosen menjadi reviewer jurnal, antara lain Inkubis dan Trikonomika (SINTA 2)</li><li>Buku karya mahasiswa bersama dosen: <i>Manajemen Strategi</i> dan <i>Memimpin di Bumi Sendiri</i></li></ul><a href='/program/#tim-dosen' target='_blank' rel='noopener'>Selengkapnya di halaman Program</a>",
-           en: "MM is taught by <b>7 full-time lecturers, all holding doctorates</b>, including <b>2 professors</b>: Prof. Dr. H. Dikdik Harjadi, M.Si. (Marketing Management) and Prof. Dr. H. Iskandar, M.M. (Entrepreneurship). They recorded 206 publications (2025 accreditation data). Lecturers keep sharpening their capabilities and competencies so students get the best learning experience. Highlights:<ul><li>Dr. Dede Djuniardi mentored 60 SMEs at the Hong Kong Business Collaboration Mission 2026</li><li>Lecturers review for journals such as Inkubis and Trikonomika (SINTA 2)</li><li>Books written by students with lecturers: <i>Manajemen Strategi</i> and <i>Memimpin di Bumi Sendiri</i></li></ul><a href='/en/program/#tim-dosen' target='_blank' rel='noopener'>More on the Program page</a>" } },
+      q: { id: "Siapa saja dosennya?", en: "Who are the lecturers?" },
+      k: { id: ["dosen", "pengajar", "tenaga pengajar", "pembimbing", "reviewer", "kompetensi dosen", "rapat dosen", "buku", "guru besar", "profesor", "doktor", "publikasi dosen", "dikdik", "iskandar", "herma", "lili", "dede", "djuniardi", "yanneri", "rina", "masruroh", "kunci bersama"],
+           en: ["lecturer", "lecturers", "faculty", "teacher", "teachers", "professor", "professors", "supervisor", "reviewer", "book", "dikdik", "iskandar", "herma", "lili", "dede", "yanneri", "rina", "masruroh"] },
+      a: { id: "MM diajar <b>7 dosen tetap, semuanya doktor</b>, termasuk <b>2 Guru Besar</b>:<ul><li><b>Prof. Dr. H. Dikdik Harjadi, M.Si.</b>: Manajemen Pemasaran</li><li><b>Prof. Dr. H. Iskandar, M.M.</b>: Kewirausahaan</li><li><b>Dr. Herma Wiharno, M.Si.</b>: Manajemen Keuangan</li><li><b>Dr. Hj. Lili Karmela Fitriani</b>: Pemasaran & Operasional</li><li><b>Dr. Dede Djuniardi, M.M.</b>: Keuangan & Strategi; mendampingi UKM di Hong Kong 2026</li><li><b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b> (Kaprodi): Kepemimpinan, Inovasi & Kreativitas</li><li><b>Dr. Rina Masruroh, S.E., M.E.Sy.</b> (Wakil Direktur SPs): Manajemen SDM & Kewirausahaan, S3 UPI, Tenaga Ahli KUNCI BERSAMA</li></ul>Tercatat 206 publikasi dosen (data akreditasi 2025). <a href='/program/#tim-dosen' target='_blank' rel='noopener'>Lihat Tim Dosen</a>",
+           en: "MM is taught by <b>7 full-time lecturers, all with doctorates</b>, including <b>2 professors</b>:<ul><li><b>Prof. Dr. H. Dikdik Harjadi, M.Si.</b>: Marketing Management</li><li><b>Prof. Dr. H. Iskandar, M.M.</b>: Entrepreneurship</li><li><b>Dr. Herma Wiharno, M.Si.</b>: Financial Management</li><li><b>Dr. Hj. Lili Karmela Fitriani</b>: Marketing & Operations</li><li><b>Dr. Dede Djuniardi, M.M.</b>: Finance & Strategy; mentored SMEs in Hong Kong in 2026</li><li><b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b> (Head of Program): Leadership, Innovation & Creativity</li><li><b>Dr. Rina Masruroh, S.E., M.E.Sy.</b> (Deputy Director, Graduate School): HR Management & Entrepreneurship, doctorate from UPI, Expert Advisor to KUNCI BERSAMA</li></ul>Lecturers recorded 206 publications (2025 accreditation data). <a href='/en/program/#tim-dosen' target='_blank' rel='noopener'>Meet the faculty</a>" } },
     { id: "kerjasama",
       q: { id: "Dengan siapa saja kerja samanya?", en: "Who are your partners?" },
       k: { id: ["kerja sama", "kerjasama", "mitra", "mou", "moa", "perjanjian", "disdikbud", "bkpsdm", "shinawatra", "tgbc", "somalia", "aims", "turki", "turkiye", "ankara"],
@@ -199,6 +199,21 @@
            en: ["profile video", "about", "overview", "introduction"] },
       a: { id: "Ada. Video profil Sekolah Pascasarjana UNIKU (4 menit) memperlihatkan suasana kampus, ruang kuliah, dosen, dan program RPL. <a href='/' target='_blank' rel='noopener'>Tonton di Beranda</a>",
            en: "Yes. The 4-minute UNIKU Graduate School profile video shows the campus, classrooms, lecturers, and the RPL program. <a href='/en/' target='_blank' rel='noopener'>Watch it on the home page</a>" } },
+    { id: "galeri",
+      q: { id: "Ada galeri foto?", en: "Is there a photo gallery?" },
+      k: { id: ["galeri", "gallery", "foto", "dokumentasi"], en: ["gallery", "photo", "photos", "pictures"] },
+      a: { id: "Ada. Galeri berisi dokumentasi wisuda, guest lecture, share learning Thailand, workshop kurikulum dan penulisan jurnal, serta kegiatan mahasiswa. <a href='/gallery/' target='_blank' rel='noopener'>Buka galeri</a>",
+           en: "Yes. The gallery shows graduations, guest lectures, Share Learning in Thailand, curriculum and journal-writing workshops, and student activities. <a href='/gallery/' target='_blank' rel='noopener'>Open the gallery (Indonesian)</a>" } },
+    { id: "matrikulasi",
+      q: { id: "Apa itu matrikulasi?", en: "What is matriculation?" },
+      k: { id: ["matrikulasi", "orientasi", "mahasiswa baru", "maba", "awal kuliah"], en: ["matriculation", "orientation", "new students", "first week"] },
+      a: { id: "Matrikulasi adalah pembekalan awal mahasiswa baru Sekolah Pascasarjana. Pada 19–20 September 2026, Magister Manajemen menyambut <b>20 mahasiswa baru</b> lewat matrikulasi. <a href='/berita/?baca=351' target='_blank' rel='noopener'>Baca beritanya</a>",
+           en: "Matriculation is the opening program for new Graduate School students. On 19–20 September 2026, the Master of Management welcomed <b>20 new students</b>. <a href='/en/news/?baca=351' target='_blank' rel='noopener'>Read the story</a>" } },
+    { id: "prodisps",
+      q: { id: "Prodi apa saja di Sekolah Pascasarjana?", en: "Which programs does the Graduate School offer?" },
+      k: { id: ["magister hukum", "hukum", "prodi lain", "program studi lain", "sekolah pascasarjana", "sps", "pascasarjana", "pendidikan dasar"], en: ["law", "master of law", "other programs", "graduate school", "postgraduate"] },
+      a: { id: "Sekolah Pascasarjana UNIKU menaungi Magister Manajemen, Magister Pendidikan Dasar, dan sejak November 2026 juga <b>Magister Hukum</b> (Keputusan Mendiktisaintek No. 1387/B/O/2026). <a href='/berita/?baca=361' target='_blank' rel='noopener'>Baca beritanya</a>",
+           en: "The UNIKU Graduate School runs the Master of Management, the Master of Primary Education, and since November 2026 also a <b>Master of Law</b> (Ministerial Decree No. 1387/B/O/2026). <a href='/en/news/?baca=361' target='_blank' rel='noopener'>Read the story</a>" } },
     { id: "berita",
       q: { id: "Berita terbaru", en: "Latest news" },
       k: { id: ["berita", "kabar", "info terbaru", "terbaru", "news", "kegiatan terbaru"],
@@ -441,7 +456,10 @@
   }
   API.sync = function () { try { localStorage.removeItem(CACHE_KEY); } catch (e) { } return sync(); };
 
-  var CHIPS = ["biaya", "rpl", "syarat", "jadwalkuliah", "jadwalpmb", "tugasakhir", "kerjasama", "berita"];
+  var CHIPS = ["biaya", "rpl", "syarat", "jadwalpmb", "jadwalkuliah", "kurikulum", "tugasakhir", "dosen", "alumni", "kerjasama", "berita", "kontak"];
+  var CHIP_LABEL = EN
+    ? { biaya: "💰 Tuition", rpl: "⚡ RPL, 1 year", syarat: "📋 Requirements", jadwalpmb: "📅 Admission dates", jadwalkuliah: "🕒 Class schedule", kurikulum: "📚 Curriculum", tugasakhir: "🎓 Final project", dosen: "👩‍🏫 Lecturers", alumni: "📈 Alumni", kerjasama: "🌏 Partnerships", berita: "📰 Latest news", kontak: "📞 Contact" }
+    : { biaya: "💰 Biaya kuliah", rpl: "⚡ RPL 1 tahun", syarat: "📋 Syarat daftar", jadwalpmb: "📅 Jadwal PMB", jadwalkuliah: "🕒 Jadwal kuliah", kurikulum: "📚 Kurikulum", tugasakhir: "🎓 Tugas akhir", dosen: "👩‍🏫 Dosen", alumni: "📈 Alumni", kerjasama: "🌏 Kerja sama", berita: "📰 Berita terbaru", kontak: "📞 Kontak" };
   var GREETS = EN ? ["hi", "hello", "hey", "good morning", "good afternoon", "good evening"] : ["halo", "hai", "hi", "hello", "assalamualaikum", "pagi", "siang", "sore", "malam", "permisi"];
   var THANKS = EN ? ["thanks", "thank you", "thx", "cheers"] : ["terima kasih", "makasih", "thanks", "trims", "thx", "nuhun"];
 
@@ -537,6 +555,7 @@
 ".mmh-chips{display:flex;flex-wrap:wrap;gap:6px}" +
 ".mmh-chip{border:1px solid var(--c2);color:var(--c2);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;margin:0;line-height:1.3}" +
 ".mmh-chip:hover{background:var(--c2);color:#fff}" +
+".mmh-menu{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mmh-menu .mmh-chip{text-align:left;border-radius:12px;padding:8px 10px;font-weight:600}" +
 ".mmh-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e3e9f0;background:#fff;margin:0}" +
 ".mmh-form input{flex:1;border:1px solid #cfd8e3;border-radius:999px;padding:10px 14px;font-size:14px;outline:none;color:var(--fg);background:#fff;margin:0;height:auto}" +
 ".mmh-form input:focus{border-color:var(--c2)}" +
@@ -567,11 +586,13 @@
       var d = document.createElement("div"); d.className = "mmh-m mmh-" + who; d.innerHTML = html;
       log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
     }
-    function chips() {
+    function chips(menu) {
       var c = document.createElement("div"); c.className = "mmh-chips";
+      if (menu) c.className += " mmh-menu";
       CHIPS.forEach(function (id) {
         var f = FAQ.filter(function (x) { return x.id === id; })[0];
-        var b = document.createElement("button"); b.type = "button"; b.className = "mmh-chip"; b.textContent = f.q;
+        if (!f) return;
+        var b = document.createElement("button"); b.type = "button"; b.className = "mmh-chip"; b.textContent = CHIP_LABEL[id] || f.q;
         b.onclick = function () { ask(f.q, f); };
         c.appendChild(b);
       });
@@ -601,7 +622,7 @@
     }
     root.querySelector(".mmh-launch").onclick = function () {
       root.classList.add("open"); input.focus();
-      if (!started) { started = true; bot({ html: UI.hello, chips: true }); }
+      if (!started) { started = true; add(UI.hello, "bot"); chips(true); log.scrollTop = 0; }
     };
     root.querySelector(".mmh-x").onclick = function () { root.classList.remove("open"); };
     root.querySelector("form").onsubmit = function (e) { e.preventDefault(); ask(input.value); input.value = ""; };
