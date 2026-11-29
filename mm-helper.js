@@ -147,7 +147,7 @@
            en: "<b>Vision</b>: to produce Master of Management graduates who are adaptive and innovative in modern management science, supporting sustainable development and international competitiveness by 2035.<br>The <b>mission</b> covers adaptive and innovative education, applied research, community service, and national and international partnerships.<br><a href='/visi-misi/' target='_blank' rel='noopener'>Read the full vision and mission (Indonesian)</a>" } },
     { id: "pimpinan",
       q: { id: "Siapa pimpinan prodi?", en: "Who leads the program?" },
-      k: { id: ["kaprodi", "ketua prodi", "kepala prodi", "kepala program studi", "pimpinan", "struktural", "pengelola", "direktur", "rektor", "siapa"],
+      k: { id: ["kaprodi", "ketua prodi", "kepala prodi", "kepala program studi", "pimpinan", "struktural", "pengelola", "direktur", "rektor", "wakil direktur"],
            en: ["head of program", "program head", "director", "rector", "leadership", "who leads", "management team", "structure"] },
       a: { id: "Kepala Program Studi Magister Manajemen: <b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b><br>Prodi berada di bawah Sekolah Pascasarjana Universitas Kuningan, dengan Direktur Dr. Yeyen Suryani, S.Pd., M.Pd. dan Wakil Direktur Dr. Rina Masruroh, S.E., M.E.Sy.<br><a href='/struktural/' target='_blank' rel='noopener'>Lihat struktural</a>",
            en: "Head of the Master of Management program: <b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b><br>The program is part of the Graduate School of Universitas Kuningan, led by Director Dr. Yeyen Suryani, S.Pd., M.Pd. and Vice Director Dr. Rina Masruroh, S.E., M.E.Sy.<br><a href='/struktural/' target='_blank' rel='noopener'>See the structure (Indonesian)</a>" } },
