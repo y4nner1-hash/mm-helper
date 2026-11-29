@@ -19,18 +19,18 @@
     id: {
       bubble: "Ada yang bisa saya bantu? 👋", sub: "Help desk Magister Manajemen UNIKU", ph: "Tulis pertanyaan Anda…",
       open: "Buka MM_helper", close: "Tutup", send: "Kirim", q: "Pertanyaan",
-      hello: "Halo, saya <b>MM_helper</b> 👋<br>Asisten virtual Prodi Magister Manajemen Universitas Kuningan. Silakan tanya apa saja seputar pendaftaran, biaya, kurikulum, atau jadwal kuliah.",
+      hello: "Halo, saya <b>MM_helper</b> 👋<br>Asisten virtual Prodi Magister Manajemen Universitas Kuningan. Silakan tanya apa saja tentang isi website ini: pendaftaran, biaya, kurikulum, tugas akhir, dosen, kerja sama, alumni, hingga berita terbaru.",
       greet: "Halo! Saya <b>MM_helper</b>. Silakan tanya seputar Prodi Magister Manajemen UNIKU, misalnya biaya, jalur RPL, atau jadwal kuliah.",
       thanks: "Sama-sama! Semoga sukses melanjutkan studi magister. Ada lagi yang ingin ditanyakan? 😊",
-      unknown: "Maaf, saya belum punya jawaban untuk itu. Coba pilih topik di bawah, atau tanyakan langsung ke tim PMB lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."
+      unknown: "Maaf, saya belum menemukan jawabannya di website. Coba pilih topik di bawah, atau tanyakan langsung ke tim PMB lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."
     },
     en: {
       bubble: "Need any help? 👋", sub: "Master of Management UNIKU help desk", ph: "Type your question…",
       open: "Open MM_helper", close: "Close", send: "Send", q: "Question",
-      hello: "Hi, I'm <b>MM_helper</b> 👋<br>The virtual assistant of the Master of Management program at Universitas Kuningan. Ask me anything about admission, tuition, curriculum, or class schedules.",
+      hello: "Hi, I'm <b>MM_helper</b> 👋<br>The virtual assistant of the Master of Management program at Universitas Kuningan. Ask me anything on this website: admission, tuition, curriculum, final projects, lecturers, partnerships, alumni, or the latest news.",
       greet: "Hi! I'm <b>MM_helper</b>. Ask me about the UNIKU Master of Management program, such as tuition, the RPL pathway, or class schedules.",
       thanks: "You're welcome! Good luck with your master's studies. Anything else I can help with? 😊",
-      unknown: "Sorry, I don't have an answer for that yet. Pick a topic below, or contact the admissions team on WhatsApp " + wa(WA1, "+62 877 2355 5665") + "."
+      unknown: "Sorry, I couldn't find that on our website. Pick a topic below, or contact the admissions team on WhatsApp " + wa(WA1, "+62 877 2355 5665") + "."
     }
   }[LANG];
 
@@ -123,10 +123,10 @@
            en: "<b>115 graduates</b> (2020–2026) with an average GPA of <b>3.69</b>." } },
     { id: "global",
       q: { id: "Ada kegiatan internasional?", en: "Any international activities?" },
-      k: { id: ["internasional", "luar negeri", "thailand", "timor", "global", "share learning", "mou", "kerja sama", "kerjasama"],
-           en: ["international", "abroad", "overseas", "thailand", "timor", "global", "share learning", "mou", "partnership", "partnerships", "exchange"] },
-      a: { id: "Ada. Setiap mahasiswa mengikuti <b>Share Learning</b>, termasuk kunjungan ke Shinawatra University dan TGBC, Thailand. MM juga menerima mahasiswa internasional dari Timor Leste.",
-           en: "Yes. Every student joins <b>Share Learning</b>, including visits to Shinawatra University and TGBC in Thailand. MM also has international students from Timor-Leste." } },
+      k: { id: ["internasional", "luar negeri", "thailand", "timor", "global", "share learning", "workshop", "seminar internasional"],
+           en: ["international", "abroad", "overseas", "thailand", "timor", "global", "share learning", "workshop", "exchange"] },
+      a: { id: "Ada. Setiap mahasiswa mengikuti <b>Share Learning</b>; pada 28–30 September 2026, 24 mahasiswa dan 6 dosen SPs belajar di Shinawatra University dan TGBC, Thailand. Pada November 2026 digelar International Workshop dan PkM Internasional bersama TGBC. MM juga menerima mahasiswa internasional dari Timor Leste.",
+           en: "Yes. Every student joins <b>Share Learning</b>; on 28–30 September 2026, 24 students and 6 lecturers studied at Shinawatra University and TGBC in Thailand. In November 2026 an International Workshop and international community service were held with TGBC. MM also has international students from Timor-Leste." } },
     { id: "fasilitas",
       q: { id: "Apa saja fasilitasnya?", en: "What facilities are there?" },
       k: { id: ["fasilitas", "ruang", "perpustakaan", "internet", "wifi", "aplikasi", "presensi", "bimbingan", "frs", "krs", "portal"],
@@ -137,8 +137,68 @@
       q: { id: "Kontak dan alamat", en: "Contact and address" },
       k: { id: ["kontak", "hubungi", "telepon", "telpon", "nomor", "wa", "whatsapp", "email", "alamat", "lokasi", "kampus", "dimana", "di mana", "instagram", "ig", "sosmed"],
            en: ["contact", "phone", "call", "number", "whatsapp", "wa", "email", "address", "location", "where", "campus", "instagram", "social media"] },
-      a: { id: "📍 Kampus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan<br>☎️ (0232) 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WA " + wa(WA1, "0877 2355 5665") + " · " + wa(WA2, "0877 2438 3301"),
+      a: { id: "📍 Kampus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan<br>☎️ (0232) 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WA " + wa(WA1, "0877 2355 5665") + " · " + wa(WA2, "0877 2438 3301") + "<br>📱 Instagram & TikTok: pascasarjana_uniku · Facebook: Pascasarjana UNIKU",
            en: "📍 Campus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan, West Java, Indonesia<br>☎️ +62 232 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WhatsApp " + wa(WA1, "+62 877 2355 5665") + " · " + wa(WA2, "+62 877 2438 3301") } },
+    { id: "visimisi",
+      q: { id: "Apa visi dan misi MM?", en: "What are the vision and mission?" },
+      k: { id: ["visi", "misi", "tujuan prodi", "visi misi", "2035", "cita-cita"],
+           en: ["vision", "mission", "goals", "objectives", "2035"] },
+      a: { id: "<b>Visi</b>: menghasilkan lulusan Magister Manajemen yang adaptif dan inovatif dalam pengembangan ilmu manajemen modern untuk mendukung pembangunan berkelanjutan dan berdaya saing internasional pada tahun 2035.<br><b>Misi</b> mencakup pendidikan yang adaptif dan inovatif, penelitian aplikatif, pengabdian kepada masyarakat, serta kerja sama nasional dan internasional.<br><a href='/visi-misi/' target='_blank' rel='noopener'>Baca visi, misi, dan tujuan lengkap</a>",
+           en: "<b>Vision</b>: to produce Master of Management graduates who are adaptive and innovative in modern management science, supporting sustainable development and international competitiveness by 2035.<br>The <b>mission</b> covers adaptive and innovative education, applied research, community service, and national and international partnerships.<br><a href='/visi-misi/' target='_blank' rel='noopener'>Read the full vision and mission (Indonesian)</a>" } },
+    { id: "pimpinan",
+      q: { id: "Siapa pimpinan prodi?", en: "Who leads the program?" },
+      k: { id: ["kaprodi", "ketua prodi", "kepala prodi", "kepala program studi", "pimpinan", "struktural", "pengelola", "direktur", "rektor", "siapa"],
+           en: ["head of program", "program head", "director", "rector", "leadership", "who leads", "management team", "structure"] },
+      a: { id: "Kepala Program Studi Magister Manajemen: <b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b><br>Prodi berada di bawah Sekolah Pascasarjana Universitas Kuningan.<br><a href='/struktural/' target='_blank' rel='noopener'>Lihat struktural</a>",
+           en: "Head of the Master of Management program: <b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b><br>The program is part of the Graduate School of Universitas Kuningan.<br><a href='/struktural/' target='_blank' rel='noopener'>See the structure (Indonesian)</a>" } },
+    { id: "dosen",
+      q: { id: "Bagaimana dengan dosennya?", en: "Tell me about the lecturers" },
+      k: { id: ["dosen", "pengajar", "tenaga pengajar", "pembimbing", "reviewer", "kompetensi dosen", "rapat dosen", "buku"],
+           en: ["lecturer", "lecturers", "faculty", "teacher", "teachers", "professor", "professors", "supervisor", "reviewer", "book"] },
+      a: { id: "Dosen MM terus mengasah kapabilitas dan kompetensi demi pembelajaran yang memuaskan mahasiswa. Beberapa kiprahnya:<ul><li>Dr. Dede Djuniardi mendampingi 60 pelaku UKM di Hong Kong Business Collaboration Mission 2026</li><li>Dosen menjadi reviewer jurnal, antara lain Inkubis dan Trikonomika (SINTA 2)</li><li>Buku karya mahasiswa bersama dosen: <i>Manajemen Strategi</i> dan <i>Memimpin di Bumi Sendiri</i></li></ul><a href='/program/#dosen' target='_blank' rel='noopener'>Selengkapnya di halaman Program</a>",
+           en: "MM lecturers keep sharpening their capabilities and competencies so students get the best learning experience. Highlights:<ul><li>Dr. Dede Djuniardi mentored 60 SMEs at the Hong Kong Business Collaboration Mission 2026</li><li>Lecturers review for journals such as Inkubis and Trikonomika (SINTA 2)</li><li>Books written by students with lecturers: <i>Manajemen Strategi</i> and <i>Memimpin di Bumi Sendiri</i></li></ul><a href='/en/program/#dosen' target='_blank' rel='noopener'>More on the Program page</a>" } },
+    { id: "kerjasama",
+      q: { id: "Dengan siapa saja kerja samanya?", en: "Who are your partners?" },
+      k: { id: ["kerja sama", "kerjasama", "mitra", "mou", "moa", "perjanjian", "disdikbud", "bkpsdm", "shinawatra", "tgbc", "somalia", "aims", "turki", "turkiye", "ankara"],
+           en: ["partner", "partners", "partnership", "partnerships", "cooperation", "collaboration", "mou", "moa", "agreement", "shinawatra", "tgbc", "somalia", "turkey", "ankara"] },
+      a: { id: "Mitra kerja sama MM dan Sekolah Pascasarjana UNIKU antara lain:<ul><li><b>Thailand</b>: Shinawatra University (MoU) dan TGBC, berlanjut dengan Share Learning, International Workshop, dan PkM Internasional</li><li><b>Timor Leste</b>: Instituto Profissional São João Batista (mahasiswa internasional)</li><li><b>Pemerintah daerah</b>: BKPSDM dan Disdikbud Kabupaten Kuningan, termasuk akses magister lewat jalur RPL</li></ul><a href='/program/#kiprah' target='_blank' rel='noopener'>Lihat Kiprah & Kerja Sama</a>",
+           en: "Partners of MM and the UNIKU Graduate School include:<ul><li><b>Thailand</b>: Shinawatra University (MoU) and TGBC, with Share Learning, an International Workshop, and international community service</li><li><b>Timor-Leste</b>: Instituto Profissional São João Batista (international students)</li><li><b>Local government</b>: BKPSDM and the Education Office of Kuningan Regency, including master's access via RPL</li></ul><a href='/en/program/#kiprah' target='_blank' rel='noopener'>See Global Engagement & Partnerships</a>" } },
+    { id: "kuliahlapangan",
+      q: { id: "Apa itu kuliah lapangan?", en: "What are field lectures?" },
+      k: { id: ["kuliah lapangan", "lapangan", "kunjungan", "praktik", "praktek", "studi lapangan", "putr", "kajene", "minara", "video"],
+           en: ["field lecture", "field lectures", "field trip", "site visit", "visit", "practice", "practical", "video", "videos"] },
+      a: { id: "Dalam <b>kuliah lapangan</b>, mahasiswa berdiskusi langsung dengan pimpinan instansi dan pelaku usaha di lokasi mereka, misalnya Dinas PUTR Kuningan, Pemerintah Daerah, Kajene Forest, dan Minara Food Park.<br><a href='/program/#kuliah-lapangan' target='_blank' rel='noopener'>Tonton videonya</a>",
+           en: "In <b>field lectures</b>, students talk directly with leaders of government offices and businesses on site, such as the Kuningan Public Works Office, the Regional Government, Kajene Forest, and Minara Food Park.<br><a href='/en/program/#kuliah-lapangan' target='_blank' rel='noopener'>Watch the videos</a>" } },
+    { id: "pedoman",
+      q: { id: "Di mana pedoman tugas akhir?", en: "Where are the final project guidelines?" },
+      k: { id: ["pedoman", "panduan", "peraturan rektor", "aturan", "buku pedoman", "pdf", "unduh", "download", "format tesis", "sistematika"],
+           en: ["guideline", "guidelines", "guide", "regulation", "rules", "pdf", "download", "thesis format", "handbook"] },
+      a: { id: "Ada dua dokumen resmi:<ul><li>Peraturan Rektor No. 1482.1/UNIKU-KNG/PP/2026 tentang Pedoman Penyelesaian Tugas Akhir</li><li>Pedoman Penyusunan Tesis dan Karya Ilmiah SPs UNIKU 2026</li></ul>Syarat umum tugas akhir: minimal 30 SKS dengan IPK minimal 3,00.<br><a href='/program/#pedoman-tugas-akhir' target='_blank' rel='noopener'>Lihat dan unduh PDF-nya</a>",
+           en: "There are two official documents:<ul><li>Rector Regulation No. 1482.1/UNIKU-KNG/PP/2026 on Final Project Completion</li><li>UNIKU Graduate School Thesis Writing Guidelines 2026</li></ul>General requirement: at least 30 credits completed with a GPA of 3.00 or higher.<br><a href='/en/program/#pedoman-tugas-akhir' target='_blank' rel='noopener'>View and download the PDFs</a>" } },
+    { id: "pengabdian",
+      q: { id: "Ada kegiatan pengabdian masyarakat?", en: "Any community service?" },
+      k: { id: ["pengabdian", "pkm", "masyarakat", "desa", "ciomas", "pemberdayaan", "umkm", "ukm", "ekonomi sirkular", "desa binaan"],
+           en: ["community service", "community", "village", "empowerment", "sme", "smes", "outreach", "social"] },
+      a: { id: "Ada. Contohnya PkM Internasional bersama TGBC Thailand di Desa Ciomas (November 2026), pendampingan UKM di Hong Kong oleh dosen MM, dan desa binaan ekonomi sirkular. Proyek pemberdayaan juga bisa menjadi salah satu bentuk tugas akhir.<br><a href='/berita/' target='_blank' rel='noopener'>Lihat beritanya</a>",
+           en: "Yes. Examples include international community service with TGBC Thailand in Ciomas Village (November 2026), SME mentoring in Hong Kong by an MM lecturer, and a circular-economy partner village. An empowerment project can also count as a final project.<br><a href='/en/news/' target='_blank' rel='noopener'>See the news</a>" } },
+    { id: "prestasi",
+      q: { id: "Apa prestasi prodi?", en: "What has the program achieved?" },
+      k: { id: ["prestasi prodi", "peringkat", "sinta", "cum laude", "pujian", "unggulan", "keunggulan", "kelebihan", "kenapa", "mengapa"],
+           en: ["achievement", "achievements", "ranking", "sinta", "cum laude", "honors", "why", "advantage", "advantages", "strength"] },
+      a: { id: "Beberapa keunggulan MM UNIKU:<ul><li>Akreditasi <b>Baik Sekali</b> dari LAMEMBA</li><li>Peringkat 2 SINTA Score prodi di UNIKU</li><li>83% lulusan berpredikat Sangat Memuaskan atau Pujian</li><li>Kuliah hybrid akhir pekan dan jalur RPL 12 bulan</li></ul>",
+           en: "Why MM UNIKU:<ul><li>Accredited <b>Excellent (Baik Sekali)</b> by LAMEMBA</li><li>Ranked 2nd by SINTA Score among UNIKU programs</li><li>83% of graduates finish Very Satisfactory or With Honors</li><li>Weekend hybrid classes and a 12-month RPL pathway</li></ul>" } },
+    { id: "yudisium",
+      q: { id: "Kapan yudisium dan wisuda?", en: "When are yudisium and graduation?" },
+      k: { id: ["yudisium", "wisuda", "kelulusan", "sidang", "ujian tesis"],
+           en: ["yudisium", "graduation", "commencement", "defense", "thesis defense"] },
+      a: { id: "Yudisium terakhir Sekolah Pascasarjana UNIKU digelar pada 6 November 2026. Jadwal wisuda mengikuti kalender Universitas Kuningan; tanyakan ke tim akademik lewat WhatsApp " + wa(WA1, "0877 2355 5665") + ".",
+           en: "The latest yudisium (graduation decision) of the UNIKU Graduate School was held on 6 November 2026. Graduation dates follow the Universitas Kuningan calendar; ask the academic team on WhatsApp " + wa(WA1, "+62 877 2355 5665") + "." } },
+    { id: "video",
+      q: { id: "Ada video profil?", en: "Is there a profile video?" },
+      k: { id: ["video profil", "profil", "tentang", "kenalan", "kenali"],
+           en: ["profile video", "about", "overview", "introduction"] },
+      a: { id: "Ada. Video profil Sekolah Pascasarjana UNIKU (4 menit) memperlihatkan suasana kampus, ruang kuliah, dosen, dan program RPL. <a href='/' target='_blank' rel='noopener'>Tonton di Beranda</a>",
+           en: "Yes. The 4-minute UNIKU Graduate School profile video shows the campus, classrooms, lecturers, and the RPL program. <a href='/en/' target='_blank' rel='noopener'>Watch it on the home page</a>" } },
     { id: "berita",
       q: { id: "Berita terbaru", en: "Latest news" },
       k: { id: ["berita", "kabar", "info terbaru", "terbaru", "news", "kegiatan terbaru"],
@@ -379,7 +439,7 @@
   }
   API.sync = function () { try { localStorage.removeItem(CACHE_KEY); } catch (e) { } return sync(); };
 
-  var CHIPS = ["biaya", "rpl", "syarat", "jadwalkuliah", "jadwalpmb", "tugasakhir"];
+  var CHIPS = ["biaya", "rpl", "syarat", "jadwalkuliah", "jadwalpmb", "tugasakhir", "kerjasama", "berita"];
   var GREETS = EN ? ["hi", "hello", "hey", "good morning", "good afternoon", "good evening"] : ["halo", "hai", "hi", "hello", "assalamualaikum", "pagi", "siang", "sore", "malam", "permisi"];
   var THANKS = EN ? ["thanks", "thank you", "thx", "cheers"] : ["terima kasih", "makasih", "thanks", "trims", "thx", "nuhun"];
 
@@ -392,11 +452,57 @@
       f.k.forEach(function (w) { if (has(t, w)) s += w.split(" ").length * 2 + (w.length > 5 ? 1 : 0); });
       if (s > bestScore) { bestScore = s; best = f; }
     });
-    if (best && bestScore > 0) return { html: best.a };
+    if (best && bestScore > 0) return { html: best.a, id: best.id };
     if (THANKS.some(function (w) { return has(t, w); })) return { html: UI.thanks };
     if (GREETS.some(function (w) { return has(t, w); })) return { html: UI.greet, chips: true };
-    return { html: UI.unknown, chips: true };
+    return { html: UI.unknown, chips: true, search: text };
   }
+
+  // ---------------- JAWABAN LANGSUNG DARI ISI WEBSITE ----------------
+  // Berita terbaru diambil langsung dari WordPress, dan pertanyaan yang tidak ada di FAQ
+  // dicari ke seluruh halaman dan berita website.
+  var HIDE = [56, 151];
+  var READ = EN ? "/en/news/?baca=" : "/berita/?baca=";
+  var STOP = (EN ? "a an the is are am do does did what which who whom where when why how can could i you we me my your our of in on at to for with about there any some please tell know want" :
+    "apa apakah yang di ke dari dan atau itu ini ada adakah bagaimana gimana berapa siapa kapan dimana mana saya aku kami kita anda bisa boleh dong ya nya tentang mohon tolong info informasi untuk dengan pada mau ingin tanya mengenai seperti saja juga sih kah tidak").split(" ");
+  function strip(h) { var d = document.createElement("div"); d.innerHTML = h || ""; return (d.textContent || "").replace(/\s+/g, " ").trim(); }
+  function fmtDate(iso) { try { return new Date(iso).toLocaleDateString(EN ? "en-GB" : "id-ID", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return iso.slice(0, 10); } }
+  function liveNews() {
+    return fetch(SRC + "/wp-json/wp/v2/posts?per_page=8&_fields=id,date,title" + (EN ? "&lang=id" : ""), { credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (L) {
+        L = L.filter(function (p) { return HIDE.indexOf(p.id) < 0; }).slice(0, 5);
+        if (!L.length) throw 0;
+        return (EN ? "Latest news from MM UNIKU:" : "Berita terbaru dari MM UNIKU:") + "<ul>" + L.map(function (p) {
+          return "<li><b>" + esc(fmtDate(p.date)) + "</b>: <a href='" + READ + p.id + "' target='_blank' rel='noopener'>" + esc(strip(p.title.rendered)) + "</a></li>";
+        }).join("") + "</ul>" + (EN ? "More at <a href='/en/news/' target='_blank' rel='noopener'>mm.uniku.ac.id/en/news</a>." : "Selengkapnya di <a href='/berita/' target='_blank' rel='noopener'>mm.uniku.ac.id/berita</a>.");
+      });
+  }
+  function words(q) {
+    return norm(q).trim().split(" ").filter(function (w) { return w.length > 2 && STOP.indexOf(w) < 0; });
+  }
+  function wpSearch(term) {
+    return fetch(SRC + "/wp-json/wp/v2/search?per_page=5&search=" + encodeURIComponent(term) + (EN ? "&lang=id" : ""), { credentials: "omit" })
+      .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  }
+  function siteSearch(q) {
+    var w = words(q); if (!w.length) return Promise.resolve(null);
+    var tries = [w.join(" ")].concat(w.slice().sort(function (a, b) { return b.length - a.length; }).slice(0, 2));
+    var i = 0;
+    function next() {
+      if (i >= tries.length) return Promise.resolve(null);
+      return wpSearch(tries[i++]).then(function (R) {
+        R = (R || []).filter(function (x) { return HIDE.indexOf(x.id) < 0 && x.url && !/laman-contoh|\/beranda\/?$/.test(x.url); }).slice(0, 4);
+        if (!R.length) return next();
+        return (EN ? "Here's what I found on our website:" : "Ini yang saya temukan di website kami:") + "<ul>" + R.map(function (x) {
+          var url = x.subtype === "post" ? READ + x.id : x.url;
+          return "<li><a href='" + url + "' target='_blank' rel='noopener'>" + esc(strip(x.title)) + "</a></li>";
+        }).join("") + "</ul>" + (EN ? "Still unsure? Ask our team on WhatsApp " + wa(WA1, "+62 877 2355 5665") + "." : "Masih ragu? Tanyakan ke tim kami lewat WhatsApp " + wa(WA1, "0877 2355 5665") + ".");
+      });
+    }
+    return next();
+  }
+  API.siteSearch = siteSearch; API.liveNews = liveNews; API.answer = function (q) { return answer(q); };
 
   // ---------------- TAMPILAN ----------------
   var css = "#mmh,#mmh *{box-sizing:border-box;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}" +
@@ -473,19 +579,23 @@
       busy = true;
       var t = add("<span class='mmh-typing'><span></span><span></span><span></span></span>", "bot");
       talk(true);
-      setTimeout(function () {
+      var job = res.id === "berita" ? liveNews().catch(function () { return null; })
+        : res.search ? siteSearch(res.search).catch(function () { return null; }) : Promise.resolve(null);
+      var wait = new Promise(function (ok) { setTimeout(ok, 700); });
+      Promise.all([job, wait]).then(function (v) {
+        if (v[0]) { res = { html: v[0], chips: false }; }
         t.innerHTML = res.html; log.scrollTop = log.scrollHeight;
         if (res.chips) chips();
         busy = false;
         clearTimeout(bot.t);
         bot.t = setTimeout(function () { talk(false); }, Math.min(2600, 600 + res.html.length * 4));
-      }, 700);
+      });
     }
     function ask(q, f) {
       if (!q.trim()) return;
       if (busy) { setTimeout(function () { ask(q, f); }, 400); return; }
       add(esc(q), "me");
-      bot(f ? { html: f.a } : answer(q));
+      bot(f ? { html: f.a, id: f.id } : answer(q));
     }
     root.querySelector(".mmh-launch").onclick = function () {
       root.classList.add("open"); input.focus();
