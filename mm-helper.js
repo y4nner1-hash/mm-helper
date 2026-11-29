@@ -117,10 +117,10 @@
            en: "Graduates earn the <b>M.M. (Master of Management)</b> degree, prepared for four roles: Professional Manager, Professional Entrepreneur, Business Consultant, and Data Analyst." } },
     { id: "alumni",
       q: { id: "Bagaimana data alumninya?", en: "Tell me about the alumni" },
-      k: { id: ["alumni", "lulusan", "ipk", "wisuda", "kerja di mana"],
-           en: ["alumni", "alumnus", "graduates", "gpa", "graduation", "where do graduates work"] },
-      a: { id: "<b>115 lulusan</b> (2020–2026) dengan IPK rata-rata <b>3,69</b>.",
-           en: "<b>115 graduates</b> (2020–2026) with an average GPA of <b>3.69</b>." } },
+      k: { id: ["alumni", "lulusan", "ipk", "wisuda", "kerja di mana", "pengguna lulusan", "kepuasan pengguna", "atasan", "mutu lulusan"],
+           en: ["alumni", "alumnus", "graduates", "gpa", "graduation", "where do graduates work", "employer satisfaction", "employers"] },
+      a: { id: "<b>115 lulusan</b> (2020–2026) dengan IPK rata-rata <b>3,69</b>. Dalam survei akreditasi 2025, <b>91,2%</b> pengguna lulusan (atasan alumni) menyatakan sangat puas, dan 34 dari 34 alumni yang terlacak bekerja sesuai profil lulusan. <a href='/alumni/#mutu-lulusan' target='_blank' rel='noopener'>Lihat datanya</a>",
+           en: "<b>115 graduates</b> (2020–2026) with an average GPA of <b>3.69</b>. In the 2025 accreditation survey, <b>91.2%</b> of employers were very satisfied, and all 34 traced alumni work in roles matching the graduate profile. <a href='/en/alumni/#mutu-lulusan' target='_blank' rel='noopener'>See the data</a>" } },
     { id: "global",
       q: { id: "Ada kegiatan internasional?", en: "Any international activities?" },
       k: { id: ["internasional", "luar negeri", "thailand", "timor", "global", "share learning", "workshop", "seminar internasional"],
@@ -149,14 +149,14 @@
       q: { id: "Siapa pimpinan prodi?", en: "Who leads the program?" },
       k: { id: ["kaprodi", "ketua prodi", "kepala prodi", "kepala program studi", "pimpinan", "struktural", "pengelola", "direktur", "rektor", "siapa"],
            en: ["head of program", "program head", "director", "rector", "leadership", "who leads", "management team", "structure"] },
-      a: { id: "Kepala Program Studi Magister Manajemen: <b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b><br>Prodi berada di bawah Sekolah Pascasarjana Universitas Kuningan.<br><a href='/struktural/' target='_blank' rel='noopener'>Lihat struktural</a>",
-           en: "Head of the Master of Management program: <b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b><br>The program is part of the Graduate School of Universitas Kuningan.<br><a href='/struktural/' target='_blank' rel='noopener'>See the structure (Indonesian)</a>" } },
+      a: { id: "Kepala Program Studi Magister Manajemen: <b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b><br>Prodi berada di bawah Sekolah Pascasarjana Universitas Kuningan, dengan Direktur Dr. Yeyen Suryani, S.Pd., M.Pd. dan Wakil Direktur Dr. Rina Masruroh, S.E., M.E.Sy.<br><a href='/struktural/' target='_blank' rel='noopener'>Lihat struktural</a>",
+           en: "Head of the Master of Management program: <b>Dr. Yanneri Elfa Kiswara Rahmantya, M.M.</b><br>The program is part of the Graduate School of Universitas Kuningan, led by Director Dr. Yeyen Suryani, S.Pd., M.Pd. and Vice Director Dr. Rina Masruroh, S.E., M.E.Sy.<br><a href='/struktural/' target='_blank' rel='noopener'>See the structure (Indonesian)</a>" } },
     { id: "dosen",
       q: { id: "Bagaimana dengan dosennya?", en: "Tell me about the lecturers" },
-      k: { id: ["dosen", "pengajar", "tenaga pengajar", "pembimbing", "reviewer", "kompetensi dosen", "rapat dosen", "buku"],
+      k: { id: ["dosen", "pengajar", "tenaga pengajar", "pembimbing", "reviewer", "kompetensi dosen", "rapat dosen", "buku", "guru besar", "profesor", "doktor", "publikasi dosen"],
            en: ["lecturer", "lecturers", "faculty", "teacher", "teachers", "professor", "professors", "supervisor", "reviewer", "book"] },
-      a: { id: "Dosen MM terus mengasah kapabilitas dan kompetensi demi pembelajaran yang memuaskan mahasiswa. Beberapa kiprahnya:<ul><li>Dr. Dede Djuniardi mendampingi 60 pelaku UKM di Hong Kong Business Collaboration Mission 2026</li><li>Dosen menjadi reviewer jurnal, antara lain Inkubis dan Trikonomika (SINTA 2)</li><li>Buku karya mahasiswa bersama dosen: <i>Manajemen Strategi</i> dan <i>Memimpin di Bumi Sendiri</i></li></ul><a href='/program/#dosen' target='_blank' rel='noopener'>Selengkapnya di halaman Program</a>",
-           en: "MM lecturers keep sharpening their capabilities and competencies so students get the best learning experience. Highlights:<ul><li>Dr. Dede Djuniardi mentored 60 SMEs at the Hong Kong Business Collaboration Mission 2026</li><li>Lecturers review for journals such as Inkubis and Trikonomika (SINTA 2)</li><li>Books written by students with lecturers: <i>Manajemen Strategi</i> and <i>Memimpin di Bumi Sendiri</i></li></ul><a href='/en/program/#dosen' target='_blank' rel='noopener'>More on the Program page</a>" } },
+      a: { id: "MM diajar oleh <b>7 dosen tetap, semuanya bergelar doktor</b>, termasuk <b>2 Guru Besar</b>: Prof. Dr. H. Dikdik Harjadi, M.Si. (Manajemen Pemasaran) dan Prof. Dr. H. Iskandar, M.M. (Kewirausahaan). Tercatat 206 publikasi dosen (data akreditasi 2025). Dosen terus mengasah kapabilitas dan kompetensi demi pembelajaran yang memuaskan mahasiswa. Beberapa kiprahnya:<ul><li>Dr. Dede Djuniardi mendampingi 60 pelaku UKM di Hong Kong Business Collaboration Mission 2026</li><li>Dosen menjadi reviewer jurnal, antara lain Inkubis dan Trikonomika (SINTA 2)</li><li>Buku karya mahasiswa bersama dosen: <i>Manajemen Strategi</i> dan <i>Memimpin di Bumi Sendiri</i></li></ul><a href='/program/#tim-dosen' target='_blank' rel='noopener'>Selengkapnya di halaman Program</a>",
+           en: "MM is taught by <b>7 full-time lecturers, all holding doctorates</b>, including <b>2 professors</b>: Prof. Dr. H. Dikdik Harjadi, M.Si. (Marketing Management) and Prof. Dr. H. Iskandar, M.M. (Entrepreneurship). They recorded 206 publications (2025 accreditation data). Lecturers keep sharpening their capabilities and competencies so students get the best learning experience. Highlights:<ul><li>Dr. Dede Djuniardi mentored 60 SMEs at the Hong Kong Business Collaboration Mission 2026</li><li>Lecturers review for journals such as Inkubis and Trikonomika (SINTA 2)</li><li>Books written by students with lecturers: <i>Manajemen Strategi</i> and <i>Memimpin di Bumi Sendiri</i></li></ul><a href='/en/program/#tim-dosen' target='_blank' rel='noopener'>More on the Program page</a>" } },
     { id: "kerjasama",
       q: { id: "Dengan siapa saja kerja samanya?", en: "Who are your partners?" },
       k: { id: ["kerja sama", "kerjasama", "mitra", "mou", "moa", "perjanjian", "disdikbud", "bkpsdm", "shinawatra", "tgbc", "somalia", "aims", "turki", "turkiye", "ankara"],
@@ -405,10 +405,12 @@
     if (al && al.n) setA("alumni", id
       ? "<b>" + esc(al.n) + " lulusan</b>" + (al.th ? " (" + esc(al.th) + ")" : "") + (al.ipk ? " dengan IPK rata-rata <b>" + esc(al.ipk) + "</b>" : "") + (al.pujian ? ", dan " + esc(al.pujian) + " berpredikat Sangat Memuaskan atau Pujian" : "") + "." +
         (al.jobs ? "<br>Bidang kerja: manajer profesional " + esc(al.jobs[0]) + "%, pendidik " + esc(al.jobs[1]) + "%, wirausaha " + esc(al.jobs[2]) + "%." : "") +
-        (al.lead ? "<br>" + esc(al.lead[0]) + " alumni kini di posisi pimpinan dan " + esc(al.lead[1]) + " alumni memiliki usaha sendiri." : "")
+        (al.lead ? "<br>" + esc(al.lead[0]) + " alumni kini di posisi pimpinan dan " + esc(al.lead[1]) + " alumni memiliki usaha sendiri." : "") +
+        "<br>Survei akreditasi 2025: <b>91,2%</b> pengguna lulusan sangat puas; 34 dari 34 alumni terlacak bekerja sesuai profil lulusan. <a href='/alumni/#mutu-lulusan' target='_blank' rel='noopener'>Lihat datanya</a>"
       : "<b>" + esc(al.n) + " graduates</b>" + (al.th ? " (" + esc(al.th) + ")" : "") + (al.ipk ? " with an average GPA of <b>" + esc(al.ipk.replace(",", ".")) + "</b>" : "") + (al.pujian ? ", and " + esc(al.pujian) + " graduated Very Satisfactory or With Honors" : "") + "." +
         (al.jobs ? "<br>Careers: professional managers " + esc(al.jobs[0]) + "%, educators " + esc(al.jobs[1]) + "%, entrepreneurs " + esc(al.jobs[2]) + "%." : "") +
-        (al.lead ? "<br>" + esc(al.lead[0]) + " alumni now hold leadership positions and " + esc(al.lead[1]) + " own their own business." : ""));
+        (al.lead ? "<br>" + esc(al.lead[0]) + " alumni now hold leadership positions and " + esc(al.lead[1]) + " own their own business." : "") +
+        "<br>2025 accreditation survey: <b>91.2%</b> of employers very satisfied; all 34 traced alumni work in roles matching the graduate profile. <a href='/en/alumni/#mutu-lulusan' target='_blank' rel='noopener'>See the data</a>");
     if (d.berita) setA("berita", (id ? "Berita terbaru dari MM UNIKU:" : "Latest news from MM UNIKU:") + "<ul>" + d.berita.map(function (n) { return "<li><b>" + esc(n.tgl) + "</b>: " + esc(n.judul) + "</li>"; }).join("") + "</ul>" +
       (id ? "Selengkapnya di <a href='/berita/' target='_blank' rel='noopener'>mm.uniku.ac.id/berita</a>." : "More at <a href='/en/news/' target='_blank' rel='noopener'>mm.uniku.ac.id/en/news</a>."));
   }
