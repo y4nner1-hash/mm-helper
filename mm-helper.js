@@ -221,7 +221,29 @@
       a: { id: "Berita terbaru ada di <a href='/berita/' target='_blank' rel='noopener'>mm.uniku.ac.id/berita</a>.",
            en: "See the latest news at <a href='/en/news/' target='_blank' rel='noopener'>mm.uniku.ac.id/en/news</a>." } }
   ];
-  var FAQ = BASE_FAQ.map(function (f) { return { id: f.id, q: f.q[LANG], k: f.k[LANG], a: f.a[LANG] }; });
+  // ---------------- PELAJARAN DARI RIWAYAT PERCAKAPAN ----------------
+  // Kata kunci tambahan hasil tinjauan riwayat percakapan (Log di Google Sheet).
+  // Tambah di sini bila pertanyaan pengunjung salah sambung; jawabannya tetap dari FAQ di atas.
+  var LESSONS = {
+    id: {
+      yudisium: ["kapan wisuda", "jadwal wisuda", "kapan lulus"],
+      jadwalkuliah: ["kuliah online", "online", "daring", "jarak jauh", "luar kota", "karyawan", "kelas karyawan", "pekerja", "sibuk kerja", "tatap muka"],
+      syarat: ["umur", "usia", "batas usia", "batas umur", "sudah tua", "beda jurusan", "lintas jurusan", "lulusan s1"],
+      rpl: ["syarat rpl", "rpl syarat", "rpl apa", "pengalaman kerja"],
+      biaya: ["nyicil", "dicicil", "cicilan", "angsuran", "diangsur"],
+      prodisps: ["program doktor", "s3", "prodi lain apa"],
+      prestasi: ["bagus gak", "bagus nggak", "bagus tidak", "worth it", "layak", "kenapa pilih", "kenapa harus", "rekomendasi", "kualitas"],
+      gelar: ["apa itu mm", "mm itu apa", "magister manajemen itu", "pengusaha", "wirausaha", "bisnis sendiri", "naik jabatan", "jadi manajer"]
+    },
+    en: {
+      jadwalkuliah: ["online class", "remote", "distance", "out of town", "employees", "working professionals"],
+      syarat: ["age", "age limit", "too old", "different major"],
+      biaya: ["instalment", "installments"],
+      prestasi: ["worth it", "why choose", "why should", "quality"],
+      gelar: ["what is mm", "entrepreneur", "become a manager", "promotion"]
+    }
+  }[LANG];
+  var FAQ = BASE_FAQ.map(function (f) { return { id: f.id, q: f.q[LANG], k: f.k[LANG].concat(LESSONS[f.id] || []), a: f.a[LANG] }; });
 
   // ---------------- SINKRON OTOMATIS DARI WEBSITE ----------------
   var SRC = (me && me.getAttribute("data-source")) || location.origin;
@@ -512,6 +534,7 @@
     { re: /^ (ok|oke|okay|okey|sip|siap|mantap|baik|noted|oh gitu|gitu ya|ya|iya) $/, a: ["Siap 👍 Ada lagi yang ingin ditanyakan?", "Oke! Jangan sungkan bertanya lagi ya 😊"] },
     { re: /(politik|pilpres|pilkada|capres|partai|presiden|pemilu)/, a: ["Untuk urusan politik saya netral 😊 Tapi kalau soal strategi organisasi, itu memang dipelajari di MM!"], go: ["kurikulum"] },
     { re: /(kamu tinggal|rumah kamu|kamu dimana|kamu di mana|alamat kamu)/, a: ["Saya tinggal di website mm.uniku.ac.id 😄 Kalau kampusnya, ini alamat dan kontaknya:"], go: ["kontak"] },
+    { re: /(bahasa sunda|basa sunda|nyunda|urang sunda|ngomong sunda)/, a: ["Punten, sakedik-sakedik mah tiasa 😄 Kuningan kan tanah Sunda. Tapi supados jelas, abdi ngawaler nganggo bahasa Indonesia nya. Bade naros naon ngeunaan MM UNIKU?"], go: ["biaya", "jadwalkuliah"] },
     { re: /(umur ?mu|umur kamu|usia kamu|usiamu|kamu umur)/, a: ["Saya masih sangat muda, lahir bersama website baru MM UNIKU 🎂 Kalau soal syarat pendaftaran, ini infonya:"], go: ["syarat"] }
   ];
   var UNKNOWN = [UI.unknown].concat(!LOG ? [] : EN ? [
