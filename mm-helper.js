@@ -465,18 +465,158 @@
 
   function norm(s) { return " " + s.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9.\- ]+/g, " ").replace(/\s+/g, " ").trim() + " "; }
   function has(t, w) { return t.indexOf(" " + w + " ") > -1 || (!EN && t.indexOf(" " + w + "nya ") > -1) || (EN && t.indexOf(" " + w + "s ") > -1); }
-  function answer(text) {
-    var t = norm(text), best = null, bestScore = 0;
+  // ---------------- OBROLAN SANTAI (pertanyaan iseng) ----------------
+  // Jawaban ramah dan sedikit jenaka, lalu diarahkan kembali ke info MM. Tidak memuat angka/fakta
+  // institusi baru: fakta tetap diambil dari FAQ. go = topik yang ditawarkan sebagai tombol.
+  var LOG = (me && me.getAttribute("data-log")) || "";
+  var MEM_KEY = "mmh-me";
+  var ME = (function () { try { return JSON.parse(localStorage.getItem(MEM_KEY)) || {}; } catch (e) { return {}; } })();
+  function remember() { try { localStorage.setItem(MEM_KEY, JSON.stringify(ME)); } catch (e) { } }
+  function nm(pre) { return ME.name ? pre + esc(ME.name) : ""; }
+  var CRISIS = EN ? /\b(suicide|kill myself|end my life|want to die|self harm)\b/ : /(bunuh diri|ingin mati|pengen mati|pingin mati|mau mati aja|akhiri hidup|mengakhiri hidup|menyakiti diri)/;
+  var CRISIS_A = EN
+    ? "I'm really sorry you're feeling this way. You don't have to carry it alone. Please reach out to someone you trust, or in Indonesia call the mental health line <b>119 ext. 8</b> (SEJIWA). If you're in immediate danger, call <b>112</b>. 💛"
+    : "Saya ikut sedih Anda sedang merasa seberat ini. Anda tidak harus menanggungnya sendirian. Cobalah bicara dengan orang yang Anda percaya, atau hubungi layanan kesehatan jiwa <b>119 ext. 8</b> (SEJIWA). Bila dalam bahaya, segera hubungi <b>112</b>. 💛";
+  var SMALL = EN ? [
+    { re: /\b(who are you|what are you|your name|are you (a )?(bot|robot|ai|human|real))\b/, a: ["I'm <b>MM_helper</b>, the virtual assistant of MM UNIKU. Not human, but I know our admission brochure by heart 😄", "Beep boop 🤖 I'm MM_helper. No coffee breaks, no days off, just answers about the Master of Management program."], go: ["biaya", "rpl"] },
+    { re: /\b(how are you|how r u|hows it going|whats up|wassup)\b/, a: ["Battery at 100% and ready to help ⚡ How about you? Planning your master's?", "Great, thanks for asking! Even better if I can help you plan your next degree 😊"], go: ["rpl", "jadwalkuliah"] },
+    { re: /\b(joke|jokes|funny|make me laugh|pun)\b/, a: ["What's the difference between a strategic plan and an ex? The plan gets reviewed every year. The ex just stays in the past 😄", "A good manager is like Wi-Fi: you barely notice them, but everyone feels connected 📶", "Why do MM students love SWOT? It's the only analysis where admitting weaknesses earns you points 😎"], go: ["kurikulum"] },
+    { re: /\b(love|single|girlfriend|boyfriend|crush|date me|marry)\b/, a: ["My heart belongs to the admission brochure 💛 But many students do find great (business) partners in class!", "I'm in a committed relationship with our FAQ 😄 Want to meet it?"], go: ["alumni", "kerjasama"] },
+    { re: /\b(tired|stress|stressed|bored|sad|burnout|exhausted)\b/, a: ["Sending a virtual coffee ☕ Small steps still count. Whenever you're ready, I'm here to help plan yours.", "Take a breath 🌿 Many of our students work full-time too, which is why classes are on weekends."], go: ["jadwalkuliah"] },
+    { re: /\b(motivation|motivate|inspire|quote)\b/, a: ["Strategy without action is a daydream. Action without strategy is a nightmare. Let's do both 💪", "Your future self will thank you for the decision you make today ✨"], go: ["rpl", "syarat"] },
+    { re: /\b(smart|clever|genius|awesome|cool|great job|good bot)\b/, a: ["Thank you! 😊 I'm still learning. The really smart move is investing in yourself.", "Aww, I'm blushing in binary 🤖💛"] },
+    { re: /\b(stupid|dumb|useless|bad bot|idiot)\b/, a: ["Sorry if I missed the mark 🙏 I'm still learning" + (LOG ? ", and this has been noted so I can do better" : "") + ". You can also reach our team on WhatsApp " + wa(WA1, "+62 877 2355 5665") + "."] },
+    { re: /\b(haha+|hehe+|lol|lmao|rofl)\b/, a: ["😄😄", "Glad I made you smile! Anything else you'd like to know?"] },
+    { re: /^ (test|testing|ping|tes) $/, a: ["Loud and clear 📡 What would you like to know about MM UNIKU?"] },
+    { re: /\b(weather|rain|hot|cold)\b/, a: ["I live on a server, so it's always nice and cool ❄️ Kuningan itself is known for its fresh air at the foot of Mount Ciremai 🏔️"] },
+    { re: /\b(hungry|food|eat|coffee|lunch|dinner)\b/, a: ["If you visit Kuningan, try the famous <i>tape ketan</i> 😋 Food for the stomach first, then food for thought!"], go: ["kontak"] },
+    { re: /\b(what can you do|help me|features|menu)\b/, a: ["I can answer questions about tuition, admission, schedules, curriculum, lecturers, alumni, partnerships, and the latest news. Pick a topic:"], all: true },
+    { re: /\b(bye|goodbye|see you|see ya|good night)\b/, a: ["See you! Good luck with your plans 👋", "Bye for now! I'm here 24/7 whenever you need me 😊"] },
+    { re: /^ (ok|okay|sure|cool|nice|great|alright) $/, a: ["👍 Anything else?", "Great! Feel free to ask anything else 😊"] }
+  ] : [
+    { re: /(kamu|anda|kau|lu|lo|elu|kakak|kak|min|mimin) (siapa|itu apa|robot|bot|ai|manusia|asli)|siapa (kamu|anda|kau|lu|lo|elu|nama ?mu|namamu)|nama (kamu|mu|anda)|namamu/, a: ["Saya <b>MM_helper</b>, asisten virtual Magister Manajemen UNIKU. Bukan manusia, tapi brosur PMB sudah saya hafal di luar kepala 😄", "Bip bup 🤖 Saya MM_helper. Tidak perlu ngopi, tidak kenal libur, siap menjawab seputar kuliah MM kapan saja."], go: ["biaya", "rpl"] },
+    { re: /(apa kabar|gimana kabar|bagaimana kabar|kabarnya gimana|kabar baik|kumaha damang|damang)/, a: ["Alhamdulillah sehat, baterai 100% ⚡ Bagaimana dengan Anda? Sedang merencanakan S2?", "Kabar baik! Apalagi kalau bisa bantu Anda menyiapkan kuliah magister 😊"], go: ["rpl", "jadwalkuliah"] },
+    { re: /(lelucon|lucu|jokes?|lawak|ngelawak|candaan|receh|tebak tebakan|tebakan|ngebanyol|hibur)/, a: ["Apa bedanya rencana strategis dengan mantan? Rencana strategis dievaluasi tiap tahun, mantan cukup dikenang 😄", "Manajer yang baik itu seperti Wi-Fi: jarang kelihatan, tapi semua merasa terhubung 📶", "Kenapa mahasiswa MM suka analisis SWOT? Karena cuma di situ mengakui kelemahan justru dapat nilai 😎", "Tebak-tebakan: manajer apa yang paling sabar? Manajer antrean... eh, manajer risiko, karena selalu siap dengan kemungkinan terburuk 😅"], go: ["kurikulum"] },
+    { re: /(pantun)/, a: ["Buah mangga buah kedondong,<br>Dimakan sambil duduk di taman.<br>Ayo daftar MM dong,<br>Biar jadi manajer idaman 😄", "Pergi ke Kuningan naik delman,<br>Pulangnya bawa tape ketan.<br>Ingin karier makin mapan,<br>Kuliah MM jangan ditahan-tahan 🎓"], go: ["syarat", "jadwalpmb"] },
+    { re: /(jomblo|jomlo|pacar|gebetan|jodoh|cinta|sayang kamu|naksir|baper|kangen|mantan|nikah sama|pdkt|taaruf)/, a: ["Hati saya sudah terpaut pada brosur PMB 💛 Tapi tenang, di kelas MM banyak yang ketemu relasi baru, minimal relasi bisnis 😄", "Status saya: setia pada FAQ 😄 Kalau Anda, mau setia pada rencana karier? Saya bantu mulai dari sini."], go: ["alumni", "kerjasama"] },
+    { re: /(capek|cape|lelah|stres|stress|pusing|galau|sedih|bosan|bosen|bete|suntuk|mumet|burnout|overthinking)/, a: ["Kirim kopi virtual dulu ☕ Langkah kecil tetap langkah maju. Kalau sudah siap, saya bantu susun rencana studinya.", "Tarik napas dulu 🌿 Banyak mahasiswa MM juga sambil bekerja, makanya kuliahnya di akhir pekan. Pelan-pelan, pasti bisa."], go: ["jadwalkuliah"] },
+    { re: /(motivasi|semangat|kata bijak|quotes?|inspirasi|nasihat|nasehat)/, a: ["Strategi tanpa aksi itu lamunan, aksi tanpa strategi itu kebingungan. Ayo lakukan keduanya 💪", "Diri Anda lima tahun lagi akan berterima kasih atas keputusan yang Anda ambil hari ini ✨", "Gelar bukan tujuan akhir, tapi kunci untuk membuka lebih banyak pintu. Semangat! 🔑"], go: ["rpl", "syarat"] },
+    { re: /(pinter|pintar|cerdas|hebat|keren|mantul|jenius|canggih|kamu baik)/, a: ["Terima kasih! 😊 Saya masih terus belajar. Yang keren itu Anda, mau terus meningkatkan diri.", "Wah, jadi malu dalam bahasa biner 🤖💛"] },
+    { re: /(bodoh|bego|goblok|tolol|oon|payah|jelek|ga guna|gak guna|nggak guna|ngaco|lemot)/, a: ["Maaf kalau jawaban saya belum pas 🙏 Saya masih belajar" + (LOG ? ", dan ini sudah saya catat supaya lain kali lebih baik" : "") + ". Anda juga bisa langsung tanya tim kami lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."] },
+    { re: /(wkwk|haha|hehe|hihi|xixi|awok|lol)/, a: ["😄😄 Senang bisa bikin senyum. Ada yang ingin ditanyakan lagi?", "Hehe 😁 Kalau sudah puas ketawa, yuk lanjut cari info kuliah."] },
+    { re: /^ (tes|test|testing|cek|ping|p) $/, a: ["Masuk! Sinyal aman 📡 Mau tanya apa tentang MM UNIKU?"] },
+    { re: /(cuaca|hujan|panas banget|dingin|gerah)/, a: ["Saya tinggal di server, jadi cuacanya selalu sejuk ❄️ Kuningan sendiri terkenal berudara segar di kaki Gunung Ciremai 🏔️"] },
+    { re: /(lapar|laper|makan|kuliner|oleh oleh|ngopi|kopi|jajan)/, a: ["Kalau main ke Kuningan, cobalah <i>tape ketan</i> khasnya 😋 Isi perut dulu, baru isi kepala!", "Ngopi dulu biar fokus ☕ Sambil ngopi, mau saya ceritakan soal jadwal kuliahnya?"], go: ["jadwalkuliah", "kontak"] },
+    { re: /(bisa apa|bisa bantu apa|fitur|kamu tahu apa|help|bantuan)/, a: ["Saya bisa menjawab soal biaya, pendaftaran, jalur RPL, jadwal, kurikulum, dosen, alumni, kerja sama, sampai berita terbaru. Silakan pilih:"], all: true },
+    { re: /(dadah|bye|sampai jumpa|sampai ketemu|selamat tinggal|pamit|daah)/, a: ["Sampai jumpa! Semoga lancar rencana studinya 👋", "Dadah! Saya siaga 24 jam kalau Anda butuh lagi 😊"] },
+    { re: /^ (ok|oke|okay|okey|sip|siap|mantap|baik|noted|oh gitu|gitu ya|ya|iya) $/, a: ["Siap 👍 Ada lagi yang ingin ditanyakan?", "Oke! Jangan sungkan bertanya lagi ya 😊"] },
+    { re: /(politik|pilpres|pilkada|capres|partai|presiden|pemilu)/, a: ["Untuk urusan politik saya netral 😊 Tapi kalau soal strategi organisasi, itu memang dipelajari di MM!"], go: ["kurikulum"] },
+    { re: /(kamu tinggal|rumah kamu|kamu dimana|kamu di mana|alamat kamu)/, a: ["Saya tinggal di website mm.uniku.ac.id 😄 Kalau kampusnya, ini alamat dan kontaknya:"], go: ["kontak"] },
+    { re: /(umur ?mu|umur kamu|usia kamu|usiamu|kamu umur)/, a: ["Saya masih sangat muda, lahir bersama website baru MM UNIKU 🎂 Kalau soal syarat pendaftaran, ini infonya:"], go: ["syarat"] }
+  ];
+  var UNKNOWN = [UI.unknown].concat(!LOG ? [] : EN ? [
+    "Hmm, that one's outside my expertise 😅 I'm a specialist in all things MM UNIKU. I've noted your question so I can learn it. Meanwhile, try a topic below or ask our team on WhatsApp " + wa(WA1, "+62 877 2355 5665") + "."
+  ] : [
+    "Wah, yang ini di luar keahlian saya 😅 Saya spesialis urusan MM UNIKU. Pertanyaan Anda sudah saya catat supaya saya bisa belajar. Sementara itu, coba topik di bawah atau tanya tim kami lewat WhatsApp " + wa(WA1, "0877 2355 5665") + ".",
+    "Pertanyaan bagus, tapi jawabannya belum ada di kepala saya 🤔 Saya catat dulu ya, biar makin pintar. Atau langsung tanya tim PMB lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."
+  ]);
+  var lastPick = {};
+  function pick(arr, key) {
+    if (arr.length < 2) return arr[0];
+    var i; do { i = Math.floor(Math.random() * arr.length); } while (i === lastPick[key]);
+    lastPick[key] = i; return arr[i];
+  }
+  // Hitungan sederhana, jam, dan kenalan nama
+  function quick(raw, t) {
+    var m = raw.replace(/,/g, ".").match(/^\s*(?:berapa|hitung|what is|whats|calculate)?\s*(-?\d+(?:\.\d+)?)\s*([+\-x×*\/:])\s*(-?\d+(?:\.\d+)?)\s*\??\s*$/i);
+    if (m) {
+      var a = +m[1], b = +m[3], o = m[2], r = o === "+" ? a + b : o === "-" ? a - b : /[x×*]/.test(o) ? a * b : (b === 0 ? null : a / b);
+      if (r === null) return EN ? "Dividing by zero? Even my CPU refuses 😅" : "Dibagi nol? CPU saya langsung angkat tangan 😅";
+      r = Math.round(r * 1e6) / 1e6;
+      return (EN ? "That's <b>" + r + "</b> 🧮 Numbers are easy. Planning your career takes a bit more strategy, and I can help with that too!" : "Hasilnya <b>" + String(r).replace(".", ",") + "</b> 🧮 Kalau hitungan biaya kuliah, pilih topik Biaya ya!");
+    }
+    if (EN ? /\b(what time is it|current time|time now|what day is (it )?today|todays date)\b/.test(t) : /(jam berapa sekarang|sekarang jam berapa|hari ini hari apa|tanggal berapa sekarang|sekarang tanggal|tanggal hari ini)/.test(t)) {
+      var d = new Date();
+      return (EN ? "It's " : "Sekarang ") + "<b>" + d.toLocaleString(EN ? "en-GB" : "id-ID", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + "</b> " + (EN ? "on your device ⏰" : "menurut perangkat Anda ⏰");
+    }
+    var n = raw.match(EN ? /\b(?:my name is|call me)\s+([a-z][a-z'\-]{1,19})\s*[.!]?\s*$/i : /\b(?:nama (?:saya|aku|gue|gw)(?: adalah)?|panggil (?:saya|aku)|kenalin(?:,)? (?:saya|aku))\s+([a-z][a-z'\-]{1,19})\s*[.!]?\s*$/i);
+    if (n) {
+      var w = n[1].toLowerCase();
+      var notName = EN ? /^(a|an|the|not|so|fine|good|ok|here|interested|looking|working|student|from|in)$/ : /^(mau|ingin|tanya|bertanya|mahasiswa|dosen|alumni|tertarik|bingung|dari|di|sudah|belum|lagi|sedang|kerja|bekerja|ok|oke|baik|ya|tidak|nggak|gak|bisa|juga|cuma|hanya|minta|perlu|butuh|senang|capek|lelah|lapar|pusing)$/;
+      if (!notName.test(w)) {
+        ME.name = w.charAt(0).toUpperCase() + w.slice(1); remember();
+        return EN ? "Nice to meet you, <b>" + esc(ME.name) + "</b>! 🤝 I'll remember that. What would you like to know?" : "Senang berkenalan, <b>" + esc(ME.name) + "</b>! 🤝 Nama Anda saya ingat ya. Ada yang ingin ditanyakan?";
+      }
+    }
+    return null;
+  }
+  // Toleransi salah ketik ringan: "biyaya", "pendaftran", "kurikulm"
+  function near(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var i = 0, j = 0, e = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++e > 1) return false;
+      if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+    }
+    return e + (a.length - i) + (b.length - j) <= 1;
+  }
+  function scoreFaq(t) {
+    var toks = t.trim().split(" "), best = null, bestScore = 0;
     FAQ.forEach(function (f) {
       var s = 0;
-      f.k.forEach(function (w) { if (has(t, w)) s += w.split(" ").length * 2 + (w.length > 5 ? 1 : 0); });
+      f.k.forEach(function (w) {
+        if (has(t, w)) s += w.split(" ").length * 2 + (w.length > 5 ? 1 : 0);
+        else if (w.length >= 5 && w.indexOf(" ") < 0 && toks.some(function (x) { return x.length >= 5 && near(x, w); })) s += 1.5;
+      });
       if (s > bestScore) { bestScore = s; best = f; }
     });
-    if (best && bestScore > 0) return { html: best.a, id: best.id };
-    if (THANKS.some(function (w) { return has(t, w); })) return { html: UI.thanks };
-    if (GREETS.some(function (w) { return has(t, w); })) return { html: UI.greet, chips: true };
-    return { html: UI.unknown, chips: true, search: text };
+    return { f: best, s: bestScore };
   }
+  function answer(text) {
+    var t = norm(text);
+    if (CRISIS.test(t)) return { html: CRISIS_A, kind: "safety" };
+    var q = quick(text, t); if (q) return { html: q, kind: "fun" };
+    var r = scoreFaq(t), st = null;
+    SMALL.some(function (x) { if (x.re.test(t)) { st = x; return true; } return false; });
+    if (st && r.s < 4) return { html: pick(st.a, st.re.source), go: st.go, chips: !!st.all, kind: "smalltalk" };
+    if (r.f && r.s > 0) return { html: r.f.a, id: r.f.id, kind: "faq" };
+    if (THANKS.some(function (w) { return has(t, w); })) return { html: UI.thanks + nm(" "), kind: "fun" };
+    if (GREETS.some(function (w) { return has(t, w); })) return { html: ME.name ? UI.greet.replace(/^(Halo|Hi)!/, "$1, " + esc(ME.name) + "!") : UI.greet, chips: true, kind: "fun" };
+    return { html: pick(UNKNOWN, "unk"), chips: true, search: text, kind: "unknown" };
+  }
+
+  // ---------------- BELAJAR DARI PENGUNJUNG ----------------
+  // Bila data-log diisi URL Google Apps Script, pertanyaan yang belum terjawab dan umpan balik
+  // dicatat (anonim) ke Google Sheet. Jawaban baru yang disetujui Kaprodi di sheet ("Tayang")
+  // otomatis dipelajari widget tanpa perlu ubah kode.
+  var sent = 0;
+  function mask(s) { return String(s).slice(0, 300).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[email]").replace(/(\+?\d[\d\s\-]{6,}\d)/g, "[nomor]"); }
+  function logQ(type, q, extra) {
+    if (!LOG || sent++ > 25) return;
+    var body = JSON.stringify({ type: type, q: mask(q || ""), extra: extra || "", lang: LANG, page: location.pathname });
+    try { fetch(LOG, { method: "POST", mode: "no-cors", body: body, keepalive: true }); } catch (e) { }
+  }
+  function linkify(s) { return esc(s).replace(/\n/g, "<br>").replace(/(https?:\/\/[^\s<]+)/g, "<a href='$1' target='_blank' rel='noopener'>$1</a>"); }
+  var LEARN_KEY = "mmh-learn-v1-" + LANG;
+  function useLearned(L) {
+    FAQ = FAQ.filter(function (f) { return f.id.indexOf("L:") !== 0; });
+    (L || []).forEach(function (x, i) {
+      if (!x || !x.k || !x.a || (x.lang && x.lang !== LANG)) return;
+      var k = String(x.k).toLowerCase().split(/[,;\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (k.length) FAQ.push({ id: "L:" + i, q: k[0], k: k, a: linkify(x.a) });
+    });
+    API.faq = FAQ;
+  }
+  function learn() {
+    if (!LOG) return;
+    try { var c = JSON.parse(localStorage.getItem(LEARN_KEY)); if (c && Date.now() - c.t < CACHE_MS) return useLearned(c.d); } catch (e) { }
+    fetch(LOG + (LOG.indexOf("?") > -1 ? "&" : "?") + "mode=faq", { credentials: "omit" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (!d) return; useLearned(d); try { localStorage.setItem(LEARN_KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) { } })
+      .catch(function () { });
+  }
+  API.learn = learn; API.logQ = logQ; API.memory = ME;
 
   // ---------------- JAWABAN LANGSUNG DARI ISI WEBSITE ----------------
   // Berita terbaru diambil langsung dari WordPress, dan pertanyaan yang tidak ada di FAQ
@@ -556,6 +696,7 @@
 ".mmh-chip{border:1px solid var(--c2);color:var(--c2);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;margin:0;line-height:1.3}" +
 ".mmh-chip:hover{background:var(--c2);color:#fff}" +
 ".mmh-menu{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mmh-menu .mmh-chip{text-align:left;border-radius:12px;padding:8px 10px;font-weight:600}" +
+".mmh-rate{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:#7a8796}.mmh-rate button{border:0;background:none;cursor:pointer;font-size:14px;padding:2px 4px;margin:0;line-height:1;opacity:.75}.mmh-rate button:hover{opacity:1;transform:scale(1.15)}" +
 ".mmh-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e3e9f0;background:#fff;margin:0}" +
 ".mmh-form input{flex:1;border:1px solid #cfd8e3;border-radius:999px;padding:10px 14px;font-size:14px;outline:none;color:var(--fg);background:#fff;margin:0;height:auto}" +
 ".mmh-form input:focus{border-color:var(--c2)}" +
@@ -577,6 +718,7 @@
       "<form class='mmh-form'><input placeholder='" + UI.ph + "' aria-label='" + UI.q + "'><button aria-label='" + UI.send + "'>➤</button></form></div>";
     document.body.appendChild(root);
     try { sync(); } catch (e) { }
+    try { learn(); } catch (e) { }
 
     var log = root.querySelector(".mmh-log"), input = root.querySelector("input"),
         heads = root.querySelectorAll(".mmh-face"), started = false, busy = false;
@@ -586,10 +728,10 @@
       var d = document.createElement("div"); d.className = "mmh-m mmh-" + who; d.innerHTML = html;
       log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
     }
-    function chips(menu) {
+    function chips(menu, only) {
       var c = document.createElement("div"); c.className = "mmh-chips";
       if (menu) c.className += " mmh-menu";
-      CHIPS.forEach(function (id) {
+      (only || CHIPS).forEach(function (id) {
         var f = FAQ.filter(function (x) { return x.id === id; })[0];
         if (!f) return;
         var b = document.createElement("button"); b.type = "button"; b.className = "mmh-chip"; b.textContent = CHIP_LABEL[id] || f.q;
@@ -606,23 +748,43 @@
         : res.search ? siteSearch(res.search).catch(function () { return null; }) : Promise.resolve(null);
       var wait = new Promise(function (ok) { setTimeout(ok, 700); });
       Promise.all([job, wait]).then(function (v) {
-        if (v[0]) { res = { html: v[0], chips: false }; }
+        if (res.kind === "unknown") logQ(v[0] ? "dicari" : "tak-terjawab", res.search);
+        else if (res.kind === "smalltalk" && /bodoh|bego|goblok|stupid|dumb|useless|payah|ngaco/.test(res.q || "")) logQ("kurang-puas", res.q);
+        if (v[0]) { res = { html: v[0], chips: false, kind: "found", q: res.q }; }
         t.innerHTML = res.html; log.scrollTop = log.scrollHeight;
         if (res.chips) chips();
+        else if (res.go) chips(false, res.go);
+        if (LOG && (res.kind === "faq" || res.kind === "found")) rate(t, res);
         busy = false;
         clearTimeout(bot.t);
         bot.t = setTimeout(function () { talk(false); }, Math.min(2600, 600 + res.html.length * 4));
       });
     }
+    function rate(t, res) {
+      var r = document.createElement("div"); r.className = "mmh-rate";
+      r.innerHTML = "<span>" + (EN ? "Helpful?" : "Membantu?") + "</span><button type='button' aria-label='" + (EN ? "Yes" : "Ya") + "'>👍</button><button type='button' aria-label='" + (EN ? "No" : "Tidak") + "'>👎</button>";
+      var b = r.querySelectorAll("button");
+      function done(ok) {
+        logQ(ok ? "membantu" : "tidak-membantu", res.q, res.id || "");
+        r.innerHTML = "<span>" + (ok ? (EN ? "Thanks! 💛" : "Terima kasih! 💛") : (EN ? "Noted, I'll learn from this. You can also ask our team on " : "Dicatat, saya akan belajar dari ini. Anda juga bisa tanya tim kami di ")) + (ok ? "" : wa(WA1, "WhatsApp")) + "</span>";
+      }
+      b[0].onclick = function () { done(true); }; b[1].onclick = function () { done(false); };
+      t.appendChild(r);
+    }
     function ask(q, f) {
       if (!q.trim()) return;
       if (busy) { setTimeout(function () { ask(q, f); }, 400); return; }
       add(esc(q), "me");
-      bot(f ? { html: f.a, id: f.id } : answer(q));
+      var res = f ? { html: f.a, id: f.id, kind: "faq" } : answer(q);
+      res.q = q; bot(res);
     }
     root.querySelector(".mmh-launch").onclick = function () {
       root.classList.add("open"); input.focus();
-      if (!started) { started = true; add(UI.hello, "bot"); chips(true); log.scrollTop = 0; }
+      if (!started) {
+        started = true;
+        add(ME.name ? UI.hello.replace(/^(Halo|Hi) 👋/, "$1 lagi, " + esc(ME.name) + "! 👋").replace(" lagi,", EN ? " again," : " lagi,") : UI.hello, "bot");
+        chips(true); log.scrollTop = 0;
+      }
     };
     root.querySelector(".mmh-x").onclick = function () { root.classList.remove("open"); };
     root.querySelector("form").onsubmit = function (e) { e.preventDefault(); ask(input.value); input.value = ""; };
