@@ -590,11 +590,11 @@
   // Bila data-log diisi URL Google Apps Script, pertanyaan yang belum terjawab dan umpan balik
   // dicatat (anonim) ke Google Sheet. Jawaban baru yang disetujui Kaprodi di sheet ("Tayang")
   // otomatis dipelajari widget tanpa perlu ubah kode.
-  var sent = 0;
+  var sent = 0, SID = Math.random().toString(36).slice(2, 6);
   function mask(s) { return String(s).slice(0, 300).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[email]").replace(/(\+?\d[\d\s\-]{6,}\d)/g, "[nomor]"); }
   function logQ(type, q, extra) {
-    if (!LOG || sent++ > 25) return;
-    var body = JSON.stringify({ type: type, q: mask(q || ""), extra: extra || "", lang: LANG, page: location.pathname });
+    if (!LOG || sent++ > 60) return;
+    var body = JSON.stringify({ type: type, q: mask(q || ""), extra: ("#" + SID + " " + (extra || "")).trim(), lang: LANG, page: location.pathname });
     try { fetch(LOG, { method: "POST", mode: "no-cors", body: body, keepalive: true }); } catch (e) { }
   }
   function linkify(s) { return esc(s).replace(/\n/g, "<br>").replace(/(https?:\/\/[^\s<]+)/g, "<a href='$1' target='_blank' rel='noopener'>$1</a>"); }
@@ -696,6 +696,7 @@
 ".mmh-chip{border:1px solid var(--c2);color:var(--c2);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;margin:0;line-height:1.3}" +
 ".mmh-chip:hover{background:var(--c2);color:#fff}" +
 ".mmh-menu{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mmh-menu .mmh-chip{text-align:left;border-radius:12px;padding:8px 10px;font-weight:600}" +
+".mmh-note{font-size:11px;color:#8794a3;text-align:center}" +
 ".mmh-rate{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:#7a8796}.mmh-rate button{border:0;background:none;cursor:pointer;font-size:14px;padding:2px 4px;margin:0;line-height:1;opacity:.75}.mmh-rate button:hover{opacity:1;transform:scale(1.15)}" +
 ".mmh-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e3e9f0;background:#fff;margin:0}" +
 ".mmh-form input{flex:1;border:1px solid #cfd8e3;border-radius:999px;padding:10px 14px;font-size:14px;outline:none;color:var(--fg);background:#fff;margin:0;height:auto}" +
@@ -748,8 +749,11 @@
         : res.search ? siteSearch(res.search).catch(function () { return null; }) : Promise.resolve(null);
       var wait = new Promise(function (ok) { setTimeout(ok, 700); });
       Promise.all([job, wait]).then(function (v) {
-        if (res.kind === "unknown") logQ(v[0] ? "dicari" : "tak-terjawab", res.search);
+        // Riwayat percakapan (anonim): setiap pertanyaan + jenis jawaban yang diberikan
+        if (res.kind === "unknown") logQ(v[0] ? "dicari-di-web" : "tak-terjawab", res.search);
+        else if (res.kind === "safety") logQ("darurat", "[disembunyikan]");
         else if (res.kind === "smalltalk" && /bodoh|bego|goblok|stupid|dumb|useless|payah|ngaco/.test(res.q || "")) logQ("kurang-puas", res.q);
+        else logQ(res.chip ? "tombol" : (res.kind || "lain"), res.q, res.id || strip(res.html).slice(0, 24));
         if (v[0]) { res = { html: v[0], chips: false, kind: "found", q: res.q }; }
         t.innerHTML = res.html; log.scrollTop = log.scrollHeight;
         if (res.chips) chips();
@@ -775,7 +779,7 @@
       if (!q.trim()) return;
       if (busy) { setTimeout(function () { ask(q, f); }, 400); return; }
       add(esc(q), "me");
-      var res = f ? { html: f.a, id: f.id, kind: "faq" } : answer(q);
+      var res = f ? { html: f.a, id: f.id, kind: "faq", chip: true } : answer(q);
       res.q = q; bot(res);
     }
     root.querySelector(".mmh-launch").onclick = function () {
@@ -783,7 +787,9 @@
       if (!started) {
         started = true;
         add(ME.name ? UI.hello.replace(/^(Halo|Hi) 👋/, "$1 lagi, " + esc(ME.name) + "! 👋").replace(" lagi,", EN ? " again," : " lagi,") : UI.hello, "bot");
-        chips(true); log.scrollTop = 0;
+        chips(true);
+        if (LOG) { var nt = document.createElement("div"); nt.className = "mmh-note"; nt.textContent = EN ? "Chats are saved anonymously to help MM_helper learn." : "Percakapan disimpan tanpa identitas untuk melatih MM_helper."; log.appendChild(nt); }
+        log.scrollTop = 0;
       }
     };
     root.querySelector(".mmh-x").onclick = function () { root.classList.remove("open"); };
