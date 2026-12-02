@@ -211,9 +211,9 @@
            en: "Matriculation is the opening program for new Graduate School students. On 19–20 September 2026, the Master of Management welcomed <b>20 new students</b>. <a href='/en/news/?baca=351' target='_blank' rel='noopener'>Read the story</a>" } },
     { id: "prodisps",
       q: { id: "Prodi apa saja di Sekolah Pascasarjana?", en: "Which programs does the Graduate School offer?" },
-      k: { id: ["magister hukum", "hukum", "prodi lain", "program studi lain", "sekolah pascasarjana", "sps", "pascasarjana", "pendidikan dasar"], en: ["law", "master of law", "other programs", "graduate school", "postgraduate"] },
-      a: { id: "Sekolah Pascasarjana UNIKU menaungi Magister Manajemen, Magister Pendidikan Dasar, dan sejak November 2026 juga <b>Magister Hukum</b> (Keputusan Mendiktisaintek No. 1387/B/O/2026). <a href='/berita/?baca=361' target='_blank' rel='noopener'>Baca beritanya</a>",
-           en: "The UNIKU Graduate School runs the Master of Management, the Master of Primary Education, and since November 2026 also a <b>Master of Law</b> (Ministerial Decree No. 1387/B/O/2026). <a href='/en/news/?baca=361' target='_blank' rel='noopener'>Read the story</a>" } },
+      k: { id: ["prodi lain", "program studi lain", "sekolah pascasarjana", "sps", "pascasarjana", "pendidikan dasar"], en: ["other programs", "graduate school", "postgraduate"] },
+      a: { id: "Sekolah Pascasarjana UNIKU menaungi beberapa program magister, salah satunya <b>Magister Manajemen</b>. Informasi program studi lain ada di <a href='https://uniku.ac.id/' target='_blank' rel='noopener'>uniku.ac.id</a>.",
+           en: "The UNIKU Graduate School runs several master's programs, including the <b>Master of Management</b>. Information on other programs is at <a href='https://uniku.ac.id/' target='_blank' rel='noopener'>uniku.ac.id</a>." } },
     { id: "berita",
       q: { id: "Berita terbaru", en: "Latest news" },
       k: { id: ["berita", "kabar", "info terbaru", "terbaru", "news", "kegiatan terbaru"],
@@ -233,14 +233,14 @@
       biaya: ["nyicil", "dicicil", "cicilan", "angsuran", "diangsur"],
       prodisps: ["program doktor", "s3", "prodi lain apa"],
       prestasi: ["bagus gak", "bagus nggak", "bagus tidak", "worth it", "layak", "kenapa pilih", "kenapa harus", "rekomendasi", "kualitas"],
-      gelar: ["apa itu mm", "mm itu apa", "magister manajemen itu", "pengusaha", "wirausaha", "bisnis sendiri", "naik jabatan", "jadi manajer"]
+      gelar: ["untung", "untungnya", "keuntungan", "manfaat", "manfaatnya", "apa gunanya", "apa itu mm", "mm itu apa", "magister manajemen itu", "pengusaha", "wirausaha", "bisnis sendiri", "naik jabatan", "jadi manajer"]
     },
     en: {
       jadwalkuliah: ["online class", "remote", "distance", "out of town", "employees", "working professionals"],
       syarat: ["age", "age limit", "too old", "different major"],
       biaya: ["instalment", "installments"],
       prestasi: ["worth it", "why choose", "why should", "quality"],
-      gelar: ["what is mm", "entrepreneur", "become a manager", "promotion"]
+      gelar: ["benefit", "benefits", "what do i get", "what is mm", "entrepreneur", "become a manager", "promotion"]
     }
   }[LANG];
   var FAQ = BASE_FAQ.map(function (f) { return { id: f.id, q: f.q[LANG], k: f.k[LANG].concat(LESSONS[f.id] || []), a: f.a[LANG] }; });
@@ -524,6 +524,8 @@
     { re: /(capek|cape|lelah|stres|stress|pusing|galau|sedih|bosan|bosen|bete|suntuk|mumet|burnout|overthinking)/, a: ["Kirim kopi virtual dulu ☕ Langkah kecil tetap langkah maju. Kalau sudah siap, saya bantu susun rencana studinya.", "Tarik napas dulu 🌿 Banyak mahasiswa MM juga sambil bekerja, makanya kuliahnya di akhir pekan. Pelan-pelan, pasti bisa."], go: ["jadwalkuliah"] },
     { re: /(motivasi|semangat|kata bijak|quotes?|inspirasi|nasihat|nasehat)/, a: ["Strategi tanpa aksi itu lamunan, aksi tanpa strategi itu kebingungan. Ayo lakukan keduanya 💪", "Diri Anda lima tahun lagi akan berterima kasih atas keputusan yang Anda ambil hari ini ✨", "Gelar bukan tujuan akhir, tapi kunci untuk membuka lebih banyak pintu. Semangat! 🔑"], go: ["rpl", "syarat"] },
     { re: /(pinter|pintar|cerdas|hebat|keren|mantul|jenius|canggih|kamu baik)/, a: ["Terima kasih! 😊 Saya masih terus belajar. Yang keren itu Anda, mau terus meningkatkan diri.", "Wah, jadi malu dalam bahasa biner 🤖💛"] },
+    { re: /(kamu (gak|ga|nggak|tidak|gk|enggak) bisa|percuma|gini terus|gitu terus|kecewa|ga membantu|gak membantu|tidak membantu|nggak nyambung|gak nyambung|ga nyambung|tidak nyambung)/, a: ["Maaf, jawaban saya tadi belum pas 🙏 Saya masih belajar" + (LOG ? ", dan percakapan ini sudah tercatat untuk perbaikan" : "") + ". Coba ceritakan kebutuhan Anda dengan kalimat lain, pilih topik di bawah, atau langsung tanya tim kami lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."], all: true },
+    { re: /(saran|kasih masukan|minta masukan|rekomendasiin|sebaiknya (saya|aku) pilih|cocok (yang|mana)|bingung pilih|enaknya pilih)/, a: ["Dengan senang hati! Biar sarannya pas: kalau Anda sudah punya <b>pengalaman kerja minimal 5 tahun</b>, jalur <b>RPL</b> (12 bulan) biasanya paling efisien. Kalau belum, jalur <b>Reguler</b> cocok. Kuliahnya akhir pekan, jadi tetap bisa sambil bekerja. Mau bandingkan yang mana?"], go: ["reguler", "rpl", "biaya", "jadwalkuliah"] },
     { re: /(bodoh|bego|goblok|tolol|oon|payah|jelek|ga guna|gak guna|nggak guna|ngaco|lemot)/, a: ["Maaf kalau jawaban saya belum pas 🙏 Saya masih belajar" + (LOG ? ", dan ini sudah saya catat supaya lain kali lebih baik" : "") + ". Anda juga bisa langsung tanya tim kami lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."] },
     { re: /(wkwk|haha|hehe|hihi|xixi|awok|lol)/, a: ["😄😄 Senang bisa bikin senyum. Ada yang ingin ditanyakan lagi?", "Hehe 😁 Kalau sudah puas ketawa, yuk lanjut cari info kuliah."] },
     { re: /^ (tes|test|testing|cek|ping|p) $/, a: ["Masuk! Sinyal aman 📡 Mau tanya apa tentang MM UNIKU?"] },
