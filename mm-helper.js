@@ -227,13 +227,14 @@
   var LESSONS = {
     id: {
       yudisium: ["kapan wisuda", "jadwal wisuda", "kapan lulus"],
-      jadwalkuliah: ["kuliah online", "online", "daring", "jarak jauh", "luar kota", "karyawan", "kelas karyawan", "pekerja", "sibuk kerja", "tatap muka"],
+      jadwalkuliah: ["kelas malam", "kuliah malam", "malam hari", "kuliah online", "online", "daring", "jarak jauh", "luar kota", "karyawan", "kelas karyawan", "pekerja", "sibuk kerja", "tatap muka"],
       syarat: ["umur", "usia", "batas usia", "batas umur", "sudah tua", "beda jurusan", "lintas jurusan", "lulusan s1"],
       rpl: ["syarat rpl", "rpl syarat", "rpl apa", "pengalaman kerja"],
+      lama: ["berapa bulan", "rpl berapa"],
       biaya: ["nyicil", "dicicil", "cicilan", "angsuran", "diangsur"],
       prodisps: ["program doktor", "s3", "prodi lain apa"],
       prestasi: ["bagus gak", "bagus nggak", "bagus tidak", "worth it", "layak", "kenapa pilih", "kenapa harus", "rekomendasi", "kualitas"],
-      gelar: ["untung", "untungnya", "keuntungan", "manfaat", "manfaatnya", "apa gunanya", "apa itu mm", "mm itu apa", "magister manajemen itu", "pengusaha", "wirausaha", "bisnis sendiri", "naik jabatan", "jadi manajer"]
+      gelar: ["apa itu mm", "mm itu apa", "magister manajemen itu", "pengusaha", "wirausaha", "bisnis sendiri", "naik jabatan", "jadi manajer"]
     },
     en: {
       jadwalkuliah: ["online class", "remote", "distance", "out of town", "employees", "working professionals"],
@@ -524,16 +525,17 @@
     { re: /(capek|cape|lelah|stres|stress|pusing|galau|sedih|bosan|bosen|bete|suntuk|mumet|burnout|overthinking)/, a: ["Kirim kopi virtual dulu ☕ Langkah kecil tetap langkah maju. Kalau sudah siap, saya bantu susun rencana studinya.", "Tarik napas dulu 🌿 Banyak mahasiswa MM juga sambil bekerja, makanya kuliahnya di akhir pekan. Pelan-pelan, pasti bisa."], go: ["jadwalkuliah"] },
     { re: /(motivasi|semangat|kata bijak|quotes?|inspirasi|nasihat|nasehat)/, a: ["Strategi tanpa aksi itu lamunan, aksi tanpa strategi itu kebingungan. Ayo lakukan keduanya 💪", "Diri Anda lima tahun lagi akan berterima kasih atas keputusan yang Anda ambil hari ini ✨", "Gelar bukan tujuan akhir, tapi kunci untuk membuka lebih banyak pintu. Semangat! 🔑"], go: ["rpl", "syarat"] },
     { re: /(pinter|pintar|cerdas|hebat|keren|mantul|jenius|canggih|kamu baik)/, a: ["Terima kasih! 😊 Saya masih terus belajar. Yang keren itu Anda, mau terus meningkatkan diri.", "Wah, jadi malu dalam bahasa biner 🤖💛"] },
-    { re: /(kamu (gak|ga|nggak|tidak|gk|enggak) bisa|percuma|gini terus|gitu terus|kecewa|ga membantu|gak membantu|tidak membantu|nggak nyambung|gak nyambung|ga nyambung|tidak nyambung)/, a: ["Maaf, jawaban saya tadi belum pas 🙏 Saya masih belajar" + (LOG ? ", dan percakapan ini sudah tercatat untuk perbaikan" : "") + ". Coba ceritakan kebutuhan Anda dengan kalimat lain, pilih topik di bawah, atau langsung tanya tim kami lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."], all: true },
-    { re: /(saran|kasih masukan|minta masukan|rekomendasiin|sebaiknya (saya|aku) pilih|cocok (yang|mana)|bingung pilih|enaknya pilih)/, a: ["Dengan senang hati! Biar sarannya pas: kalau Anda sudah punya <b>pengalaman kerja minimal 5 tahun</b>, jalur <b>RPL</b> (12 bulan) biasanya paling efisien. Kalau belum, jalur <b>Reguler</b> cocok. Kuliahnya akhir pekan, jadi tetap bisa sambil bekerja. Mau bandingkan yang mana?"], go: ["reguler", "rpl", "biaya", "jadwalkuliah"] },
+    { re: /(kamu (gak|ga|nggak|tidak|gk|enggak) bisa|percuma|gini terus|gitu terus|kecewa|ga membantu|gak membantu|tidak membantu|nggak nyambung|gak nyambung|ga nyambung|tidak nyambung)/, a: ["Maaf, jawaban saya tadi belum pas 🙏 Saya masih belajar" + (LOG ? ", dan percakapan ini sudah tercatat untuk perbaikan" : "") + ". Coba ceritakan kebutuhan Anda dengan kalimat lain, pilih topik di bawah, atau langsung tanya tim kami lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."], all: true, pri: true },
+    { re: /(saran|kasih masukan|minta masukan|rekomendasiin|sebaiknya (saya|aku) pilih|cocok (yang|mana)|bingung pilih|enaknya pilih)/, a: ["Dengan senang hati! Biar sarannya pas, boleh tahu dulu: <b>sudah berapa tahun Anda bekerja?</b> 😊"], ask: "lamakerja", pri: true },
     { re: /(bodoh|bego|goblok|tolol|oon|payah|jelek|ga guna|gak guna|nggak guna|ngaco|lemot)/, a: ["Maaf kalau jawaban saya belum pas 🙏 Saya masih belajar" + (LOG ? ", dan ini sudah saya catat supaya lain kali lebih baik" : "") + ". Anda juga bisa langsung tanya tim kami lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."] },
     { re: /(wkwk|haha|hehe|hihi|xixi|awok|lol)/, a: ["😄😄 Senang bisa bikin senyum. Ada yang ingin ditanyakan lagi?", "Hehe 😁 Kalau sudah puas ketawa, yuk lanjut cari info kuliah."] },
     { re: /^ (tes|test|testing|cek|ping|p) $/, a: ["Masuk! Sinyal aman 📡 Mau tanya apa tentang MM UNIKU?"] },
     { re: /(cuaca|hujan|panas banget|dingin|gerah)/, a: ["Saya tinggal di server, jadi cuacanya selalu sejuk ❄️ Kuningan sendiri terkenal berudara segar di kaki Gunung Ciremai 🏔️"] },
     { re: /(lapar|laper|makan|kuliner|oleh oleh|ngopi|kopi|jajan)/, a: ["Kalau main ke Kuningan, cobalah <i>tape ketan</i> khasnya 😋 Isi perut dulu, baru isi kepala!", "Ngopi dulu biar fokus ☕ Sambil ngopi, mau saya ceritakan soal jadwal kuliahnya?"], go: ["jadwalkuliah", "kontak"] },
     { re: /(bisa apa|bisa bantu apa|fitur|kamu tahu apa|help|bantuan)/, a: ["Saya bisa menjawab soal biaya, pendaftaran, jalur RPL, jadwal, kurikulum, dosen, alumni, kerja sama, sampai berita terbaru. Silakan pilih:"], all: true },
-    { re: /(dadah|bye|sampai jumpa|sampai ketemu|selamat tinggal|pamit|daah)/, a: ["Sampai jumpa! Semoga lancar rencana studinya 👋", "Dadah! Saya siaga 24 jam kalau Anda butuh lagi 😊"] },
+    { re: /(dadah|bye|sampai jumpa|sampai ketemu|selamat tinggal|pamit|daah)/, a: ["Terima kasih sudah berkunjung ke Helpdesk Magister Manajemen UNIKU. Semoga percakapan ini membantu Anda menemukan langkah berikutnya dalam perjalanan pendidikan dan karier. Kami tunggu kesempatan untuk bertemu Anda di lingkungan akademik Magister Manajemen Universitas Kuningan! 👋", "Sampai jumpa! Semoga lancar rencana studinya 👋", "Dadah! Saya siaga 24 jam kalau Anda butuh lagi 😊"] },
     { re: /^ (ok|oke|okay|okey|sip|siap|mantap|baik|noted|oh gitu|gitu ya|ya|iya) $/, a: ["Siap 👍 Ada lagi yang ingin ditanyakan?", "Oke! Jangan sungkan bertanya lagi ya 😊"] },
+    { re: /^ (tolong|info|info dong|informasi|minta info|bantu|bantuin|bantu dong|tanya|mau tanya|nanya|mau nanya|permisi mau tanya) $/, a: ["Siap membantu! 😊 Mau info tentang apa? Silakan pilih topik, atau ketik pertanyaan Anda:"], all: true },
     { re: /(politik|pilpres|pilkada|capres|partai|presiden|pemilu)/, a: ["Untuk urusan politik saya netral 😊 Tapi kalau soal strategi organisasi, itu memang dipelajari di MM!"], go: ["kurikulum"] },
     { re: /(kamu tinggal|rumah kamu|kamu dimana|kamu di mana|alamat kamu)/, a: ["Saya tinggal di website mm.uniku.ac.id 😄 Kalau kampusnya, ini alamat dan kontaknya:"], go: ["kontak"] },
     { re: /(bahasa sunda|basa sunda|nyunda|urang sunda|ngomong sunda)/, a: ["Punten, sakedik-sakedik mah tiasa 😄 Kuningan kan tanah Sunda. Tapi supados jelas, abdi ngawaler nganggo bahasa Indonesia nya. Bade naros naon ngeunaan MM UNIKU?"], go: ["biaya", "jadwalkuliah"] },
@@ -598,18 +600,155 @@
     });
     return { f: best, s: bestScore };
   }
+  // ---------------- KNOWLEDGE BASE 250 TANYA-JAWAB (mm-kb.js) ----------------
+  // Pencocokan berdasarkan maksud: kata dinormalkan (singkatan, typo ringan, akhiran -nya),
+  // dibobot menurut kekhasannya, lalu dibandingkan dengan contoh pertanyaan dan variasinya.
+  var SLANG = { gk: "tidak", ga: "tidak", gak: "tidak", nggak: "tidak", enggak: "tidak", ngga: "tidak", tdk: "tidak", g: "tidak",
+    yg: "yang", sy: "saya", aku: "saya", gue: "saya", gw: "saya", dgn: "dengan", brp: "berapa", kpn: "kapan", gmn: "bagaimana",
+    knp: "kenapa", napa: "kenapa", mengapa: "kenapa", mhs: "mahasiswa", utk: "untuk", bs: "bisa", jd: "jadi", krn: "karena",
+    udh: "sudah", udah: "sudah", dah: "sudah", blm: "belum", bgt: "banget", pengen: "ingin", pingin: "ingin", pgn: "ingin",
+    emang: "memang", taun: "tahun", thn: "tahun", gantiin: "menggantikan", gantikan: "menggantikan", ganti: "menggantikan", gimana: "bagaimana", kuliahnya: "kuliah", magister: "s2", pascasarjana: "s2", duit: "uang", mrh: "murah",
+    bayarnya: "bayar", ukt: "biaya", spp: "biaya", harga: "biaya", kerjaan: "kerja", bekerja: "kerja", pinter: "pintar",
+    cewek: "perempuan", cowok: "laki", tesisnya: "tesis", dosennya: "dosen", gelarnya: "gelar", kampusnya: "kampus" };
+  var KSTOP = null;
+  var SOFT = ["mm", "uniku", "s2", "kuliah", "saya", "kamu"];
+  function ktoks(s) {
+    if (!KSTOP) KSTOP = STOP.filter(function (w) { return w !== "tidak"; }).concat("itu ini nya lah kah pun sih deh dong ya yah kok kan nih tuh aja doang banget sangat lebih sudah akan".split(" "));
+    return norm(s).trim().split(" ").map(function (w) {
+      w = SLANG[w] || w;
+      if (w.length > 5) w = w.replace(/(nya|kah|lah)$/, "");
+      return SLANG[w] || w;
+    }).filter(function (w) { return w && w.length > 1 && KSTOP.indexOf(w) < 0; });
+  }
+  var KB = null, IDF = {};
+  function kbPrep(list) {
+    var df = {};
+    var items = list.map(function (x, n) {
+      var trig = (x.t || []).map(ktoks).filter(function (a) { return a.length; });
+      var qt = ktoks(x.q), all = {};
+      qt.concat.apply(qt, trig).forEach(function (w) { all[w] = 1; });
+      Object.keys(all).forEach(function (w) { df[w] = (df[w] || 0) + 1; });
+      return { n: n, x: x, qt: qt, trig: trig, all: Object.keys(all) };
+    });
+    Object.keys(df).forEach(function (w) { IDF[w] = Math.log(1 + items.length / df[w]); });
+    KB = items; API.kb = KB;
+  }
+  function idf(w) { return IDF[w] || Math.log(1 + (KB ? KB.length : 50)); }
+  function tokHit(w, list) { return list.some(function (v) { return v === w || (w.length >= 6 && v.length >= 6 && near(w, v)); }); }
+  function kbMatch(text) {
+    if (!KB) return null;
+    var Q = ktoks(text); if (!Q.length) return null;
+    var qsum = Q.reduce(function (a, w) { return a + idf(w); }, 0), best = null;
+    KB.forEach(function (it) {
+      var m = 0, mi = 0, sc, tsc = 0;
+      Q.forEach(function (w) { if (tokHit(w, it.all)) m += idf(w); });
+      it.qt.forEach(function (w) { if (tokHit(w, Q)) mi += idf(w); });
+      var isum = it.qt.reduce(function (a, w) { return a + idf(w); }, 0) || 1;
+      sc = 0.65 * (m / qsum) + 0.35 * Math.min(1, mi / isum);
+      if (m < 2.2) sc = Math.min(sc, 0.3);
+      if (Q.length === 1) sc = Math.min(sc, 0.5);
+      it.trig.forEach(function (tr) {
+        var hard = tr.filter(function (w) { return SOFT.indexOf(w) < 0; });
+        if (!hard.length || !hard.every(function (w) { return tokHit(w, Q); })) return;
+        var spec = hard.reduce(function (a, w) { return a + idf(w); }, 0);
+        if (hard.length < 2 && spec <= 3.2) return;
+        var cov = Q.reduce(function (a, w) { return a + (tokHit(w, tr) ? idf(w) : 0); }, 0) / qsum;
+        tsc = Math.max(tsc, 0.6 + 0.45 * cov + Math.min(spec, 12) / 200);
+      });
+      sc = Math.max(sc, tsc);
+      if (!best || sc > best.s) best = { s: sc, it: it };
+    });
+    return best;
+  }
+  function loadKB() {
+    if (EN || !me) return;
+    if (window.MMKB) return kbPrep(window.MMKB);
+    var s = document.createElement("script"); s.src = DIR + "mm-kb.js";
+    s.onload = function () { if (window.MMKB) kbPrep(window.MMKB); };
+    (document.head || document.body).appendChild(s);
+  }
+  function kbAnswer(it, how) {
+    var x = it.x;
+    if (/^@faq:/.test(x.a)) {
+      var f = FAQ.filter(function (y) { return y.id === x.a.slice(5); })[0];
+      if (f) return { html: f.a, id: f.id, kind: "faq" };
+    }
+    if (x.ask) CTX = { k: x.ask, n: 0 };
+    return { html: x.a, go: x.go, chips: !!x.all, id: "kb" + (it.n + 1), kind: x.m === "info" || x.m === "kritis" ? "kb" : "kb-" + x.m, how: how };
+  }
+
+  // ---------------- MESIN KEPRIBADIAN: suasana dan alur percakapan ----------------
+  var CTX = null, SES = {};
+  function moodOf(raw, t) {
+    if (/(kecewa|kesal|kesel|marah|parah|payah|percuma|lambat|lelet|ngecewain|tidak dibalas|belum dibalas|jelek banget|nyebelin|sebel)/.test(t) || /!!/.test(raw)) return "marah";
+    if (/(tidak|gak|ga|nggak|enggak|kurang|belum) (tertarik|minat|berminat)/.test(t)) return "";
+    if (/(mau daftar|ingin daftar|pengen daftar|cara daftar|tertarik|berminat|siap daftar|daftar sekarang|gimana daftar|bagaimana daftar|link daftar)/.test(t)) return "minat";
+    if (/(ragu|takut|khawatir|kuatir|bingung|minder|belum yakin|tidak yakin|gak yakin|bimbang|galau)/.test(t)) return "ragu";
+    if (/(wkwk|haha|hehe|hihi|lol|awok)/.test(t) || /[😂🤣😁😆]/.test(raw)) return "canda";
+    return "";
+  }
+  function flavor(res, mood) {
+    if (!mood || EN) return res;
+    res.mood = mood;
+    var serious = res.kind === "faq" || res.kind === "kb" || res.kind === "found";
+    if (mood === "marah" && !/^(mohon maaf|maaf)/i.test(res.html)) res.html = "Mohon maaf atas ketidaknyamanannya 🙏 " + res.html;
+    if (mood === "minat" && !SES.cta && ["daftar", "syarat", "jadwalpmb"].indexOf(res.id) < 0) {
+      SES.cta = 1;
+      res.html += "<br><br>👉 Kalau sudah mantap, langkah berikutnya: cek syarat, jadwal gelombang, lalu daftar. Saya bantu tunjukkan:";
+      res.go = ["daftar", "syarat", "jadwalpmb"]; res.chips = false;
+    }
+    if (mood === "ragu" && serious && !SES.calm) {
+      SES.calm = 1;
+      res.html += "<br><br>Kalau masih ada yang mengganjal, wajar kok. Tim PMB siap ngobrol langsung lewat WhatsApp " + wa(WA1, "0877 2355 5665") + ".";
+    }
+    return res;
+  }
+  // Tanya balik: jawaban dari pengunjung atas pertanyaan MM_helper sebelumnya
+  function followUp(raw, t) {
+    if (!CTX) return null;
+    var c = CTX; CTX = null;
+    if (raw.trim().split(/\s+/).length > 14) return null;
+    if (c.k === "usaha") {
+      var bidang = esc(raw.replace(/^(usaha|bisnis|di bidang|bidang|saya|aku|jualan|jual)\s+/i, "").trim().slice(0, 40));
+      return { html: "Menarik, usaha <b>" + bidang + "</b>! 👍 Biasanya begini: kalau tantangan utamanya pelanggan dan penjualan, konsentrasi <b>Pemasaran</b> paling terasa manfaatnya. Kalau soal arus kas, modal, dan investasi, pilih <b>Keuangan</b>. Kalau timnya mulai besar, <b>SDM</b>. Dan kalau usahanya sudah berjalan minimal 5 tahun, jalur <b>RPL</b> 12 bulan bisa dipertimbangkan (kelayakannya dinilai tim asesor).", go: ["konsentrasi", "rpl", "biaya"], kind: "kb-alur", id: "alur-usaha" };
+    }
+    if (c.k === "lamakerja") {
+      var n = (raw.match(/(\d+(?:[.,]\d+)?)/) || [])[1];
+      var none = /(belum|tidak|fresh|baru lulus|nganggur)/.test(t);
+      if (!n && !none) { CTX = c.n ? null : { k: c.k, n: 1 }; return c.n ? null : { html: "Boleh sebutkan angkanya saja, misalnya \"7 tahun\" 😊 Supaya saya bisa sarankan jalur yang pas.", kind: "kb-alur", id: "alur-lamakerja" }; }
+      var y = none ? 0 : parseFloat(String(n).replace(",", "."));
+      if (/bulan/.test(t) && !/tahun/.test(t)) y = y / 12;
+      if (y >= 5) return { html: "Dengan pengalaman kerja <b>" + esc(String(n)) + " tahun</b>, jalur <b>RPL</b> layak Anda pertimbangkan: dirancang 12 bulan (3 semester), dan pengalaman kerja Anda bisa dinilai untuk diakui secara akademik melalui asesmen. 🎯", go: ["rpl", "biaya", "syarat"], kind: "kb-alur", id: "alur-rpl" };
+      return { html: "Kalau begitu, jalur <b>Reguler</b> yang paling pas: mulai 18 bulan, kuliahnya akhir pekan jadi tetap bisa sambil bekerja. Jalur RPL baru bisa dipertimbangkan setelah pengalaman kerja minimal 5 tahun. 👍", go: ["reguler", "biaya", "jadwalkuliah"], kind: "kb-alur", id: "alur-reguler" };
+    }
+    return null;
+  }
+
   function answer(text) {
-    var t = norm(text);
+    var t = norm(text), mood = moodOf(text, t);
     if (CRISIS.test(t)) return { html: CRISIS_A, kind: "safety" };
     var q = quick(text, t); if (q) return { html: q, kind: "fun" };
-    var r = scoreFaq(t), st = null;
+    var r = scoreFaq(t), k = kbMatch(text), st = null;
+    var nw = text.trim().split(/\s+/).length;
+    if (CTX && ((nw <= 4 && !(k && k.s >= 0.9)) || (!(k && k.s >= 0.62) && r.s < 3))) { var fu = followUp(text, t); if (fu) return fu; } else CTX = null;
     SMALL.some(function (x) { if (x.re.test(t)) { st = x; return true; } return false; });
-    if (st && r.s < 4) return { html: pick(st.a, st.re.source), go: st.go, chips: !!st.all, kind: "smalltalk" };
-    if (r.f && r.s > 0) return { html: r.f.a, id: r.f.id, kind: "faq" };
-    if (THANKS.some(function (w) { return has(t, w); })) return { html: UI.thanks + nm(" "), kind: "fun" };
-    if (GREETS.some(function (w) { return has(t, w); })) return { html: ME.name ? UI.greet.replace(/^(Halo|Hi)!/, "$1, " + esc(ME.name) + "!") : UI.greet, chips: true, kind: "fun" };
-    return { html: pick(UNKNOWN, "unk"), chips: true, search: text, kind: "unknown" };
+    var res = null;
+    if (k && k.s >= 0.9) res = kbAnswer(k.it, "pola");
+    else if (st && st.pri && r.s < 4 && (CTX = st.ask ? { k: st.ask, n: 0 } : CTX, true)) res = { html: pick(st.a, st.re.source), go: st.go, chips: !!st.all, kind: "smalltalk" };
+    else if (k && k.s >= 0.62 && r.s < 5) res = kbAnswer(k.it, "mirip");
+    else if (st && r.s < 4) {
+      if (st.ask) CTX = { k: st.ask, n: 0 };
+      res = { html: pick(st.a, st.re.source), go: st.go, chips: !!st.all, kind: "smalltalk" };
+    }
+    else if (r.f && r.s >= 3) res = { html: r.f.a, id: r.f.id, kind: "faq" };
+    else if (k && k.s >= 0.45 && r.s < 2) res = kbAnswer(k.it, "mirip");
+    else if (r.f && r.s > 0) res = { html: r.f.a, id: r.f.id, kind: "faq" };
+    else if (THANKS.some(function (w) { return has(t, w); })) res = { html: UI.thanks + nm(" "), kind: "fun" };
+    else if (GREETS.some(function (w) { return has(t, w); })) res = { html: ME.name ? UI.greet.replace(/^(Halo|Hi)!/, "$1, " + esc(ME.name) + "!") : UI.greet, chips: true, kind: "fun" };
+    else res = { html: pick(UNKNOWN, "unk"), chips: true, search: text, kind: "unknown" };
+    return flavor(res, mood);
   }
+  API.kbMatch = kbMatch;
 
   // ---------------- BELAJAR DARI PENGUNJUNG ----------------
   // Bila data-log diisi URL Google Apps Script, pertanyaan yang belum terjawab dan umpan balik
@@ -745,6 +884,7 @@
     document.body.appendChild(root);
     try { sync(); } catch (e) { }
     try { learn(); } catch (e) { }
+    try { loadKB(); } catch (e) { }
 
     var log = root.querySelector(".mmh-log"), input = root.querySelector("input"),
         heads = root.querySelectorAll(".mmh-face"), started = false, busy = false;
@@ -778,7 +918,7 @@
         if (res.kind === "unknown") logQ(v[0] ? "dicari-di-web" : "tak-terjawab", res.search);
         else if (res.kind === "safety") logQ("darurat", "[disembunyikan]");
         else if (res.kind === "smalltalk" && /bodoh|bego|goblok|stupid|dumb|useless|payah|ngaco/.test(res.q || "")) logQ("kurang-puas", res.q);
-        else logQ(res.chip ? "tombol" : (res.kind || "lain"), res.q, res.id || strip(res.html).slice(0, 24));
+        else logQ(res.chip ? "tombol" : (res.kind || "lain"), res.q, (res.id || strip(res.html).slice(0, 20)) + (res.mood ? " ~" + res.mood : ""));
         if (v[0]) { res = { html: v[0], chips: false, kind: "found", q: res.q }; }
         t.innerHTML = res.html; log.scrollTop = log.scrollHeight;
         if (res.chips) chips();
