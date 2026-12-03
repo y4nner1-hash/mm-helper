@@ -1,0 +1,113 @@
+<!-- CTA KONSULTASI PMB -->
+<section id="kontak" style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 72px">
+<style>
+.mmk{position:relative;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);background:#1B1712;box-shadow:0 24px 60px rgba(35,30,21,.18)}
+.mmk .ph{position:relative;padding:48px 44px;display:flex;flex-direction:column;gap:18px;justify-content:center;color:#FAF6EC;background-image:linear-gradient(160deg,rgba(27,23,18,.72) 0%,rgba(27,23,18,.88) 55%,rgba(27,23,18,.97) 100%),url(https://mm.uniku.ac.id/wp-content/uploads/2025/01/DJI_0010-scaled.jpg);background-size:cover;background-position:center}
+.mmk .eb{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C9A46A;border:1px solid rgba(201,164,106,.45);border-radius:999px;padding:6px 12px}
+.mmk .eb i{width:7px;height:7px;border-radius:50%;background:#C9A23F;box-shadow:0 0 0 4px rgba(201,162,63,.25)}
+.mmk h2{margin:0;font-size:38px;font-weight:800;line-height:1.12;color:#FAF6EC;letter-spacing:-.01em}
+.mmk h2 em{font-style:normal;color:#C9A23F}
+.mmk .rot{margin:-4px 0 0;font-size:24px;font-weight:700;line-height:1.3;color:#FAF6EC;display:flex;flex-wrap:wrap;column-gap:.35em;align-items:baseline}
+.mmk .rw{display:inline-block;height:1.3em;overflow:hidden;position:relative}
+.mmk .rl{display:flex;flex-direction:column;animation:mmkroll 11s cubic-bezier(.75,0,.25,1) infinite}
+.mmk .rl b{display:block;height:1.3em;line-height:1.3em;font-weight:800;color:#C9A23F;white-space:nowrap}
+@keyframes mmkroll{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-1.3em)}50%,70%{transform:translateY(-2.6em)}75%,95%{transform:translateY(-3.9em)}100%{transform:translateY(-5.2em)}}
+.mmk .lead{margin:0;font-size:16px;line-height:1.65;color:#D9C29A;max-width:480px}
+.mmk .lead a{color:#FAF6EC;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.mmk .tr{display:flex;flex-wrap:wrap;gap:8px}
+.mmk .tr span{font-size:13px;font-weight:700;color:#FAF6EC;background:rgba(250,246,236,.08);border:1px solid rgba(250,246,236,.14);border-radius:999px;padding:6px 12px}
+.mmk ul.kt{display:flex;flex-direction:column;gap:12px;margin:6px 0 0;padding:0!important;list-style:none}
+.mmk .kt li{display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.45;color:#FAF6EC}
+.mmk .kt .ic{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#C9A23F;display:flex;align-items:center;justify-content:center}
+.mmk .kt .ic svg{width:18px;height:18px;fill:#231E15}
+.mmk .kt small{display:block;font-size:12px;color:#BFB39A}
+.mmk .kt a{color:#FAF6EC;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(201,164,106,.5)}
+.mmk .kt a:hover{color:#C9A23F}
+.mmk .fw{background:#FAF6EC;padding:36px;display:flex;align-items:center}
+.mmk form{width:100%;background:#FFFFFF;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;border:1px solid #E8E0CC;box-shadow:0 12px 32px rgba(35,30,21,.08)}
+.mmk .ft{margin:0;font-size:20px;font-weight:800;color:#231E15;line-height:1.25}
+.mmk .fs{margin:-8px 0 0;font-size:13px;color:#5A5244;line-height:1.5}
+.mmk .stp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0!important;list-style:none;counter-reset:s}
+.mmk .stp li{counter-increment:s;font-size:11.5px;font-weight:700;color:#8A6A1F;line-height:1.3;display:flex;gap:6px;align-items:center}
+.mmk .stp li:before{content:counter(s);flex:0 0 20px;height:20px;border-radius:50%;background:#F3EAD3;color:#8A6A1F;display:flex;align-items:center;justify-content:center;font-size:11px}
+.mmk label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:#231E15}
+.mmk .in{position:relative}
+.mmk .in svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:#8A6A1F;pointer-events:none}
+.mmk .in input{width:100%;box-sizing:border-box;font:inherit;font-weight:500;font-size:16px;color:#231E15;background:#FAF6EC;border:1.5px solid #E8E0CC;border-radius:12px;padding:12px 14px 12px 42px;min-height:50px;transition:border-color .15s,box-shadow .15s}
+.mmk .in input:focus{outline:none;border-color:#8A6A1F;background:#FFFFFF;box-shadow:0 0 0 3px rgba(201,162,63,.28)}
+.mmk .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mmk .seg label{position:relative;display:block}
+.mmk .seg input{position:absolute;opacity:0;width:1px;height:1px}
+.mmk .seg span{display:flex;flex-direction:column;gap:2px;min-height:56px;justify-content:center;padding:10px 14px;border:1.5px solid #E8E0CC;border-radius:12px;background:#FAF6EC;font-weight:800;font-size:15px;color:#231E15;cursor:pointer;line-height:1.2;transition:all .15s}
+.mmk .seg small{font-weight:500;font-size:12px;color:#5A5244}
+.mmk .seg input:checked+span{background:#231E15;border-color:#231E15;color:#FAF6EC}
+.mmk .seg input:checked+span small{color:#D9C29A}
+.mmk .seg input:focus-visible+span{box-shadow:0 0 0 3px rgba(201,162,63,.45)}
+.mmk .err{display:none;font-size:13px;font-weight:600;color:#A23B1F}
+.mmk .bad .err{display:block}
+.mmk .bad input{border-color:#A23B1F}
+.mmk button{font:inherit;font-weight:800;font-size:16px;background:#C9A23F;color:#231E15;border:0;border-radius:999px;padding:15px 22px;min-height:54px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s,transform .15s}
+.mmk button:hover{background:#B8922F;transform:translateY(-1px)}
+.mmk button svg{width:20px;height:20px;fill:#231E15}
+.mmk .note{margin:0;font-size:12px;line-height:1.5;color:#5A5244;display:flex;gap:6px;align-items:flex-start}
+.mmk .note svg{flex:0 0 14px;width:14px;height:14px;fill:#8A6A1F;margin-top:2px}
+@media (max-width:900px){.mmk{grid-template-columns:1fr;border-radius:22px}.mmk .ph{padding:32px 22px}.mmk h2{font-size:28px}.mmk .rot{font-size:20px}.mmk .rw{flex-basis:100%}.mmk .fw{padding:16px}.mmk form{padding:22px 18px}}
+@media (prefers-reduced-motion:reduce){.mmk *{transition:none!important}.mmk .rl{animation:none}}
+</style>
+<div class="mmk">
+<div class="ph">
+<span class="eb"><i></i>Konsultasi PMB Pascasarjana</span>
+<h2>Siap melangkah ke jenjang <em>magister?</em></h2>
+<p class="rot" aria-label="Siap menjadi Manajer Profesional, Wirausaha Profesional, Konsultan Bisnis, atau Analis Data">Siap menjadi <span class="rw" aria-hidden="true"><span class="rl"><b>Manajer Profesional</b><b>Wirausaha Profesional</b><b>Konsultan Bisnis</b><b>Analis Data</b><b>Manajer Profesional</b></span></span></p>
+<p class="lead">Konsultasikan jalur Reguler atau RPL dengan tim PMB Sekolah Pascasarjana. Pendaftaran di <a href="https://pmb.uniku.ac.id/">pmb.uniku.ac.id</a>.</p>
+<div class="tr"><span>Akreditasi Baik Sekali</span><span>Reguler 18 bulan</span><span>RPL 12 bulan</span></div>
+<ul class="kt">
+<li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.8-.1 1.5z"/></svg></span><span><small>WhatsApp</small><a href="https://wa.me/6287723555665">0877 2355 5665</a> · <a href="https://wa.me/6287724383301">0877 2438 3301</a></span></li>
+<li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><span><small>Telepon &amp; email</small>(0232) 8700 702 · <a href="mailto:mm@uniku.ac.id">mm@uniku.ac.id</a></span></li>
+<li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2.2a7.8 7.8 0 1 0 0 15.6 7.8 7.8 0 0 0 0-15.6zM12.9 7v4.6l3.6 2.2-.9 1.5-4.5-2.7V7z"/></svg></span><span><small>Layanan pendaftaran</small>Rabu–Ahad, 08.00–16.00 WIB</span></li>
+</ul>
+</div>
+<div class="fw">
+<form id="mmk-form" novalidate>
+<p class="ft">Minta konsultasi gratis</p>
+<p class="fs">Isi tiga hal singkat, lalu lanjutkan obrolan di WhatsApp.</p>
+<ol class="stp"><li>Isi data</li><li>Kirim WA</li><li>Konsultasi</li></ol>
+<label class="f">Nama lengkap
+<span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg><input name="nama" type="text" autocomplete="name" placeholder="Contoh: Rina Lestari" required></span>
+<span class="err">Mohon isi nama lengkap.</span>
+</label>
+<label class="f">Nomor WhatsApp
+<span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10c1.1 0 2 .9 2 2v16c0 1.1-.9 2-2 2H7c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2zm0 3v13h10V5zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required></span>
+<span class="err">Mohon isi nomor WhatsApp yang aktif.</span>
+</label>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; font-weight: 700; color: #231E15">Jalur yang diminati</span>
+<div class="seg" role="radiogroup" aria-label="Jalur yang diminati">
+<label><input type="radio" name="jalur" value="Reguler" checked><span>Reguler<small>18 bulan</small></span></label>
+<label><input type="radio" name="jalur" value="RPL"><span>RPL<small>12 bulan · bagi yang sudah bekerja</small></span></label>
+</div>
+</div>
+<button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.8-.1 1.5z"/></svg>Minta Konsultasi Gratis</button>
+<p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5z"/></svg>Data Anda tidak disimpan di situs ini. Tombol hanya membuka WhatsApp tim PMB dengan pesan yang sudah terisi.</p>
+</form>
+</div>
+</div>
+<script>
+(function(){
+var f=document.getElementById('mmk-form');if(!f)return;
+var TO='6287723555665';
+function ok(el,good){el.closest('label').classList.toggle('bad',!good);return good;}
+f.addEventListener('input',function(e){if(e.target.closest('.bad'))ok(e.target,true);});
+f.addEventListener('submit',function(e){
+e.preventDefault();
+var n=f.nama.value.trim(),w=f.wa.value.trim(),d=w.replace(/\D/g,'');
+var a=ok(f.nama,n.length>=3),b=ok(f.wa,d.length>=9&&d.length<=15);
+if(!a){f.nama.focus();return;}if(!b){f.wa.focus();return;}
+var j=(f.querySelector('input[name=jalur]:checked')||{}).value||'Reguler';
+var msg='Halo Tim PMB Sekolah Pascasarjana UNIKU, saya '+n+' (WA '+w+'). Saya ingin konsultasi gratis tentang Magister Manajemen jalur '+j+'. Terima kasih.';
+window.open('https://wa.me/'+TO+'?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+})();
+</script>
+</section>
+<!-- /CTA KONSULTASI PMB -->
