@@ -69,7 +69,7 @@
 </div>
 <div class="fw">
 <form id="mmk-form" novalidate>
-<p class="ft">Request a free consultation</p>
+<p class="ft">Talk to our admissions team</p>
 <p class="fs">Fill in three quick details, then continue the chat on WhatsApp.</p>
 <ol class="stp"><li>Fill in</li><li>Send via WA</li><li>Consult</li></ol>
 <label class="f">Full name
@@ -87,7 +87,7 @@
 <label><input type="radio" name="jalur" value="RPL"><span>RPL<small>12 months · for working professionals</small></span></label>
 </div>
 </div>
-<button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.8-.1 1.5z"/></svg>Request Free Consultation</button>
+<button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.8-.1 1.5z"/></svg>Request a Consultation</button>
 <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5z"/></svg>Your details are not stored on this site. The button only opens WhatsApp to the admissions team with a pre-filled message.</p>
 </form>
 </div>
@@ -104,7 +104,7 @@ var n=f.nama.value.trim(),w=f.wa.value.trim(),d=w.replace(/\D/g,'');
 var a=ok(f.nama,n.length>=3),b=ok(f.wa,d.length>=9&&d.length<=15);
 if(!a){f.nama.focus();return;}if(!b){f.wa.focus();return;}
 var j=(f.querySelector('input[name=jalur]:checked')||{}).value||'Reguler';
-var msg='Hello UNIKU Graduate School admissions team, I am '+n+' (WA '+w+'). I would like a free consultation about the Master of Management, '+(j=='Reguler'?'Regular':'RPL')+' pathway. Thank you.';
+var msg='Hello UNIKU Graduate School admissions team, I am '+n+' (WA '+w+'). I would like to consult about the Master of Management, '+(j=='Reguler'?'Regular':'RPL')+' pathway. Thank you.';
 window.open('https://wa.me/'+TO+'?text='+encodeURIComponent(msg),'_blank','noopener');
 });
 })();
