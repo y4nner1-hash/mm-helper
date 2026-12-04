@@ -436,7 +436,8 @@
       setA("kontak", (id ? "Magister Manajemen, Sekolah Pascasarjana UNIKU<br>" : "Master of Management, UNIKU Graduate School<br>") +
         (k.addr ? "📍 " + esc(k.addr) + "<br>" : "") + (k.tel ? "☎️ " + esc(k.tel) + "<br>" : "") +
         (k.mail ? "✉️ <a href='mailto:" + esc(k.mail) + "'>" + esc(k.mail) + "</a><br>" : "") +
-        (k.wa.length ? "💬 WhatsApp " + k.wa.map(waLink).join(" · ") + "<br>" : "") + (k.ig ? "📷 Instagram: " + esc(k.ig) : ""));
+        (k.wa.length ? "💬 WhatsApp " + k.wa.map(waLink).join(" · ") + "<br>" : "") +
+        (id ? "📱 Medsos MM UNIKU: " : "📱 MM UNIKU social media: ") + "<a href='https://www.youtube.com/@MM_UNIKU' target='_blank' rel='noopener'>YouTube @MM_UNIKU</a> · <a href='https://www.instagram.com/mm_uniku/' target='_blank' rel='noopener'>Instagram @mm_uniku</a> · <a href='https://www.tiktok.com/@mm_uniku' target='_blank' rel='noopener'>TikTok @mm_uniku</a>");
       setA("daftar", (id ? "Pendaftaran dilakukan di " : "Apply online at ") + "<a href='https://pmb.uniku.ac.id' target='_blank' rel='noopener'>pmb.uniku.ac.id</a>." +
         (d.layanan ? "<br>" + (id ? "Layanan pendaftaran" : "Admissions service") + ": <b>" + esc(d.layanan) + "</b>." : "") +
         (k.wa.length ? "<br>" + (id ? "Konsultasi jalur Reguler atau RPL lewat WhatsApp " : "Ask about the Regular or RPL pathway on WhatsApp ") + k.wa.map(waLink).join(id ? " atau " : " or ") + "." : ""));
