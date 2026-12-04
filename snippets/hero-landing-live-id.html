@@ -1,0 +1,95 @@
+<!-- HERO LANDING 2027 -->
+<style>
+.mlh{position:relative;overflow:hidden;color:#FAF6EC;background:#14110D}
+.mlh .bg{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(20,17,13,.96) 0%,rgba(20,17,13,.86) 48%,rgba(20,17,13,.6) 100%),url(https://mm.uniku.ac.id/wp-content/uploads/2025/01/DJI_0010-scaled.jpg);background-size:cover;background-position:center;transform:scale(1.06);animation:mlhzoom 24s ease-out forwards}
+@keyframes mlhzoom{to{transform:scale(1)}}
+.mlh .wrap{position:relative;max-width:1200px;margin:0 auto;padding:72px 24px 64px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;min-height:600px}
+.mlh .badges{display:flex;flex-wrap:wrap;gap:8px}
+.mlh .badges span{font-size:12.5px;font-weight:700;color:#E8D5A8;border:1px solid rgba(201,164,106,.4);background:rgba(201,162,63,.08);border-radius:999px;padding:7px 13px}
+.mlh h1{margin:22px 0 0;font-size:62px;line-height:1.04;font-weight:800;letter-spacing:-.025em;color:#FAF6EC}
+.mlh h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.mlh h1 .ln>span{display:inline-block;transform:translateY(105%);animation:mlhup .9s cubic-bezier(.2,.8,.2,1) forwards}
+.mlh h1 .ln:nth-child(2)>span{animation-delay:.12s}
+.mlh h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes mlhup{to{transform:translateY(0)}}
+.mlh .roll{display:inline-block;height:1.1em;overflow:hidden;vertical-align:bottom}
+.mlh .roll>span{display:flex;flex-direction:column;animation:mlhroll 12s cubic-bezier(.76,0,.24,1) infinite 1.2s}
+.mlh .roll b{display:block;height:1.1em;line-height:1.1em;font-weight:800;white-space:nowrap;background:linear-gradient(90deg,#E9C979,#C9A23F 60%,#A8822A);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes mlhroll{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-1.1em)}50%,70%{transform:translateY(-2.2em)}75%,95%{transform:translateY(-3.3em)}100%{transform:translateY(-4.4em)}}
+.mlh .sub{margin:22px 0 0;font-size:18px;line-height:1.65;color:#D9C29A;max-width:560px;opacity:0;animation:mlhfade .8s ease .45s forwards}
+.mlh .sub strong{color:#FAF6EC}
+@keyframes mlhfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mlh .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;opacity:0;animation:mlhfade .8s ease .6s forwards}
+.mlh .cta a{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15.5px;text-decoration:none;border-radius:999px;padding:15px 26px;transition:transform .15s,background .15s}
+.mlh .cta a:hover{transform:translateY(-2px)}
+.mlh .cta .p{background:#C9A23F;color:#231E15}.mlh .cta .p:hover{background:#DDB54E}
+.mlh .cta .s{background:rgba(250,246,236,.08);color:#FAF6EC;border:1px solid rgba(250,246,236,.22)}
+.mlh .cta .s:hover{background:rgba(250,246,236,.16)}
+.mlh .sch{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:13.5px;color:#BFB39A;opacity:0;animation:mlhfade .8s ease .75s forwards}
+.mlh .sch b{color:#E8D5A8;font-weight:700}
+.mlh .cols{position:relative;height:540px;display:grid;grid-template-columns:1fr 1fr;gap:14px;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.mlh .col{overflow:hidden}
+.mlh .trk{display:flex;flex-direction:column;gap:14px;animation:mlhtick 38s linear infinite}
+.mlh .col:nth-child(2) .trk{animation-duration:46s;animation-direction:reverse}
+.mlh .cols:hover .trk{animation-play-state:paused}
+@keyframes mlhtick{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 7px))}}
+.mlh .cd{display:block;border-radius:18px;overflow:hidden;background:rgba(250,246,236,.06);border:1px solid rgba(250,246,236,.12);text-decoration:none;color:#FAF6EC;backdrop-filter:blur(4px)}
+.mlh .cd img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.mlh .cd .t{display:block;padding:12px 14px 14px;font-size:14px;font-weight:700;line-height:1.35}
+.mlh .cd .k{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A23F;margin-bottom:4px}
+.mlh .cd.f{padding:18px 16px;background:linear-gradient(160deg,rgba(201,162,63,.22),rgba(201,162,63,.06));border-color:rgba(201,162,63,.35)}
+.mlh .cd.f .n{display:block;font-size:30px;font-weight:800;color:#E9C979;line-height:1.1}
+.mlh .cd.f .d{display:block;margin-top:6px;font-size:13.5px;line-height:1.4;color:#E8D5A8}
+.mlh-rib{background:#C9A23F;color:#231E15;overflow:hidden;white-space:nowrap;border-block:1px solid #B8922F}
+.mlh-rib .r{display:inline-flex;gap:0;animation:mlhrib 40s linear infinite;padding:14px 0}
+.mlh-rib span{font-size:15px;font-weight:800;letter-spacing:.02em;padding:0 22px;position:relative}
+.mlh-rib span:after{content:"✦";position:absolute;right:-6px;color:#5A4413;font-size:12px;top:2px}
+@keyframes mlhrib{to{transform:translateX(-50%)}}
+@media (max-width:960px){.mlh .wrap{grid-template-columns:1fr;padding:44px 20px 40px;gap:36px;min-height:0}.mlh h1{font-size:40px}.mlh .sub{font-size:16px}.mlh .cols{height:360px}.mlh .cd .t{font-size:13px}}
+@media (max-width:420px){.mlh h1{font-size:34px}.mlh .roll{display:block}.mlh .cta a{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.mlh *,.mlh-rib *{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+<section class="mlh" aria-label="Magister Manajemen UNIKU">
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+<div>
+<div class="badges"><span>Terakreditasi Baik Sekali · LAMEMBA</span><span>Peringkat 2 SINTA Score Prodi di UNIKU</span></div>
+<h1 aria-label="Raih gelar Magister Manajemen dan jadilah Manajer Profesional, Wirausaha Profesional, Konsultan Bisnis, atau Analis Data">
+<span class="ln" aria-hidden="true"><span>Raih gelar Magister</span></span>
+<span class="ln" aria-hidden="true"><span>Manajemen, jadilah</span></span>
+<span class="ln" aria-hidden="true"><span><span class="roll"><span><b>Manajer Profesional</b><b>Wirausaha Profesional</b><b>Konsultan Bisnis</b><b>Analis Data</b><b>Manajer Profesional</b></span></span></span></span>
+</h1>
+<p class="sub"><strong>Tanpa meninggalkan pekerjaan Anda.</strong> Kuliah hybrid di akhir pekan, jalur RPL 12 bulan yang mengakui pengalaman kerja, dan tugas akhir fleksibel: tesis, publikasi ilmiah, karya, proyek, atau prestasi.</p>
+<div class="cta"><a class="p" href="https://pmb.uniku.ac.id/">Daftar PMB →</a><a class="s" href="#kontak">Konsultasi PMB</a><a class="s" href="https://mm.uniku.ac.id/penerimaan/#jalur">Lihat Jalur RPL</a></div>
+<div class="sch"><span><b>Jumat</b> 14.00–18.30 WIB</span><span><b>Sabtu &amp; Minggu</b> 08.00–15.30 WIB</span></div>
+</div>
+<div class="cols" aria-label="Sorotan MM UNIKU">
+<div class="col"><div class="trk">
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=506"><img src="https://mm.uniku.ac.id/wp-content/uploads/2026/12/fgd-rpl-uniku-2026-12-02-1024x549.jpg" alt="" decoding="async"><span class="t"><span class="k">RPL · Des 2026</span>FGD RPL untuk ASN, guru, dan profesional</span></a>
+<div class="cd f"><span class="n">54 SKS</span><span class="d">Kurikulum berbasis OBE</span></div>
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=430"><img src="https://mm.uniku.ac.id/wp-content/uploads/2026/11/hk-01-rombongan-pameran.jpg" alt="" decoding="async"><span class="t"><span class="k">Kiprah Dosen</span>Dampingi UKM Indonesia di Hong Kong</span></a>
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=348"><img src="https://uniku.ac.id/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-21-at-14.57.01-1024x577.jpeg" alt="" decoding="async"><span class="t"><span class="k">Pengabdian Internasional</span>Dari Thailand ke Desa Ciomas</span></a>
+<div class="cd f"><span class="n">12 bulan</span><span class="d">Jalur RPL untuk profesional</span></div>
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=506"><img src="https://mm.uniku.ac.id/wp-content/uploads/2026/12/fgd-rpl-uniku-2026-12-02-1024x549.jpg" alt="" decoding="async"><span class="t"><span class="k">RPL · Des 2026</span>FGD RPL untuk ASN, guru, dan profesional</span></a>
+<div class="cd f"><span class="n">54 SKS</span><span class="d">Kurikulum berbasis OBE</span></div>
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=430"><img src="https://mm.uniku.ac.id/wp-content/uploads/2026/11/hk-01-rombongan-pameran.jpg" alt="" decoding="async"><span class="t"><span class="k">Kiprah Dosen</span>Dampingi UKM Indonesia di Hong Kong</span></a>
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=348"><img src="https://uniku.ac.id/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-21-at-14.57.01-1024x577.jpeg" alt="" decoding="async"><span class="t"><span class="k">Pengabdian Internasional</span>Dari Thailand ke Desa Ciomas</span></a>
+<div class="cd f"><span class="n">12 bulan</span><span class="d">Jalur RPL untuk profesional</span></div>
+</div></div>
+<div class="col"><div class="trk">
+<div class="cd f"><span class="n">2 Guru Besar</span><span class="d">dan 7 dosen bergelar doktor</span></div>
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=478"><img src="https://mm.uniku.ac.id/wp-content/uploads/2026/11/workshop.jpg" alt="" decoding="async"><span class="t"><span class="k">Kolaborasi</span>International Workshop bersama TGBC Thailand</span></a>
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=347"><img src="https://seputarkuningan.com/wp-content/uploads/2026/10/IMG-20261030-WA0086-750x375-1.jpg" alt="" decoding="async"><span class="t"><span class="k">Alumni Berprestasi</span>Hj. Ela Helayati lulus cum laude</span></a>
+<div class="cd f"><span class="n">3 konsentrasi</span><span class="d">SDM · Pemasaran · Keuangan</span></div>
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=350"><img src="https://uniku.ac.id/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-05-at-11.38.26-1024x576.jpeg" alt="" decoding="async"><span class="t"><span class="k">Wawasan Global</span>Share Learning ke Thailand</span></a>
+<div class="cd f"><span class="n">2 Guru Besar</span><span class="d">dan 7 dosen bergelar doktor</span></div>
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=478"><img src="https://mm.uniku.ac.id/wp-content/uploads/2026/11/workshop.jpg" alt="" decoding="async"><span class="t"><span class="k">Kolaborasi</span>International Workshop bersama TGBC Thailand</span></a>
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=347"><img src="https://seputarkuningan.com/wp-content/uploads/2026/10/IMG-20261030-WA0086-750x375-1.jpg" alt="" decoding="async"><span class="t"><span class="k">Alumni Berprestasi</span>Hj. Ela Helayati lulus cum laude</span></a>
+<div class="cd f"><span class="n">3 konsentrasi</span><span class="d">SDM · Pemasaran · Keuangan</span></div>
+<a class="cd" href="https://mm.uniku.ac.id/berita/?baca=350"><img src="https://uniku.ac.id/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-05-at-11.38.26-1024x576.jpeg" alt="" decoding="async"><span class="t"><span class="k">Wawasan Global</span>Share Learning ke Thailand</span></a>
+</div></div>
+</div>
+</div>
+</section>
+<div class="mlh-rib" aria-hidden="true"><div class="r"><span>Manajemen Strategik</span><span>Pemasaran Era Digital</span><span>Keuangan & Investasi</span><span>Human Capital</span><span>Teknologi & Operasi</span><span>Metodologi Riset</span><span>Kewirausahaan</span><span>Kuliah Lapangan</span><span>Manajemen Strategik</span><span>Pemasaran Era Digital</span><span>Keuangan & Investasi</span><span>Human Capital</span><span>Teknologi & Operasi</span><span>Metodologi Riset</span><span>Kewirausahaan</span><span>Kuliah Lapangan</span><span>Manajemen Strategik</span><span>Pemasaran Era Digital</span><span>Keuangan & Investasi</span><span>Human Capital</span><span>Teknologi & Operasi</span><span>Metodologi Riset</span><span>Kewirausahaan</span><span>Kuliah Lapangan</span><span>Manajemen Strategik</span><span>Pemasaran Era Digital</span><span>Keuangan & Investasi</span><span>Human Capital</span><span>Teknologi & Operasi</span><span>Metodologi Riset</span><span>Kewirausahaan</span><span>Kuliah Lapangan</span></div></div>
+<!-- /HERO LANDING 2027 -->
