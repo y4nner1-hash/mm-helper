@@ -135,10 +135,10 @@
            en: "Facilities: air-conditioned classrooms, LCD and projectors, a library, internet access, and an integrated learning system (online attendance, app-based supervision, online course registration)." } },
     { id: "kontak",
       q: { id: "Kontak dan alamat", en: "Contact and address" },
-      k: { id: ["kontak", "hubungi", "telepon", "telpon", "nomor", "wa", "whatsapp", "email", "alamat", "lokasi", "kampus", "dimana", "di mana", "instagram", "ig", "sosmed"],
-           en: ["contact", "phone", "call", "number", "whatsapp", "wa", "email", "address", "location", "where", "campus", "instagram", "social media"] },
-      a: { id: "📍 Kampus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan<br>☎️ (0232) 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WA " + wa(WA1, "0877 2355 5665") + " · " + wa(WA2, "0877 2438 3301") + "<br>📱 Instagram & TikTok: pascasarjana_uniku · Facebook: Pascasarjana UNIKU",
-           en: "📍 Campus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan, West Java, Indonesia<br>☎️ +62 232 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WhatsApp " + wa(WA1, "+62 877 2355 5665") + " · " + wa(WA2, "+62 877 2438 3301") } },
+      k: { id: ["kontak", "hubungi", "telepon", "telpon", "nomor", "wa", "whatsapp", "email", "alamat", "lokasi", "kampus", "dimana", "di mana", "instagram", "ig", "sosmed", "medsos", "media sosial", "youtube", "tiktok", "akun", "follow"],
+           en: ["contact", "phone", "call", "number", "whatsapp", "wa", "email", "address", "location", "where", "campus", "instagram", "social media", "youtube", "tiktok", "follow"] },
+      a: { id: "📍 Kampus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan<br>☎️ (0232) 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WA " + wa(WA1, "0877 2355 5665") + " · " + wa(WA2, "0877 2438 3301") + "<br>📱 Medsos MM UNIKU: <a href='https://www.youtube.com/@MM_UNIKU' target='_blank' rel='noopener'>YouTube @MM_UNIKU</a> · <a href='https://www.instagram.com/mm_uniku/' target='_blank' rel='noopener'>Instagram @mm_uniku</a> · <a href='https://www.tiktok.com/@mm_uniku' target='_blank' rel='noopener'>TikTok @mm_uniku</a><br>Pascasarjana: Instagram & TikTok pascasarjana_uniku · Facebook Pascasarjana UNIKU",
+           en: "📍 Campus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan, West Java, Indonesia<br>☎️ +62 232 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WhatsApp " + wa(WA1, "+62 877 2355 5665") + " · " + wa(WA2, "+62 877 2438 3301") + "<br>📱 MM UNIKU social media: <a href='https://www.youtube.com/@MM_UNIKU' target='_blank' rel='noopener'>YouTube @MM_UNIKU</a> · <a href='https://www.instagram.com/mm_uniku/' target='_blank' rel='noopener'>Instagram @mm_uniku</a> · <a href='https://www.tiktok.com/@mm_uniku' target='_blank' rel='noopener'>TikTok @mm_uniku</a>" } },
     { id: "visimisi",
       q: { id: "Apa visi dan misi MM?", en: "What are the vision and mission?" },
       k: { id: ["visi", "misi", "tujuan prodi", "visi misi", "2035", "cita-cita"],
@@ -958,6 +958,14 @@
       }
     };
     root.querySelector(".mmh-x").onclick = function () { root.classList.remove("open"); };
+    // Tautan dari medsos: ?tanya=1 membuka MM_helper otomatis; ?tanya=<teks> sekaligus menanyakannya
+    var TQ = (location.search.match(/[?&]tanya=([^&#]*)/) || [])[1];
+    if (TQ !== undefined) setTimeout(function () {
+      root.querySelector(".mmh-launch").onclick();
+      var tq = decodeURIComponent(TQ.replace(/\+/g, " ")).trim();
+      if (tq && tq !== "1") ask(tq.slice(0, 200));
+    }, 1200);
+    (window.__mmdbg = window.__mmdbg || {}).tanya = TQ;
     root.querySelector("form").onsubmit = function (e) { e.preventDefault(); ask(input.value); input.value = ""; };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
