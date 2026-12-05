@@ -135,10 +135,16 @@
            en: "Facilities: air-conditioned classrooms, LCD and projectors, a library, internet access, and an integrated learning system (online attendance, app-based supervision, online course registration)." } },
     { id: "kontak",
       q: { id: "Kontak dan alamat", en: "Contact and address" },
-      k: { id: ["kontak", "hubungi", "telepon", "telpon", "nomor", "wa", "whatsapp", "email", "alamat", "lokasi", "kampus", "dimana", "di mana", "instagram", "ig", "sosmed"],
-           en: ["contact", "phone", "call", "number", "whatsapp", "wa", "email", "address", "location", "where", "campus", "instagram", "social media"] },
-      a: { id: "📍 Kampus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan<br>☎️ (0232) 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WA " + wa(WA1, "0877 2355 5665") + " · " + wa(WA2, "0877 2438 3301") + "<br>📱 Instagram & TikTok: pascasarjana_uniku · Facebook: Pascasarjana UNIKU",
-           en: "📍 Campus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan, West Java, Indonesia<br>☎️ +62 232 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WhatsApp " + wa(WA1, "+62 877 2355 5665") + " · " + wa(WA2, "+62 877 2438 3301") } },
+      k: { id: ["kontak", "hubungi", "telepon", "telpon", "nomor", "wa", "whatsapp", "email", "alamat", "lokasi", "kampus", "dimana", "di mana", "instagram", "ig", "sosmed", "medsos", "media sosial", "youtube", "tiktok", "akun", "follow"],
+           en: ["contact", "phone", "call", "number", "whatsapp", "wa", "email", "address", "location", "where", "campus", "instagram", "social media", "youtube", "tiktok", "follow"] },
+      a: { id: "📍 Kampus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan<br>☎️ (0232) 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WA " + wa(WA1, "0877 2355 5665") + " · " + wa(WA2, "0877 2438 3301") + "<br>📱 Medsos MM UNIKU: <a href='https://www.youtube.com/@MM_UNIKU' target='_blank' rel='noopener'>YouTube @MM_UNIKU</a> · <a href='https://www.instagram.com/mm_uniku/' target='_blank' rel='noopener'>Instagram @mm_uniku</a> · <a href='https://www.tiktok.com/@mm_uniku' target='_blank' rel='noopener'>TikTok @mm_uniku</a><br>Pascasarjana: Instagram & TikTok pascasarjana_uniku · Facebook Pascasarjana UNIKU",
+           en: "📍 Campus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan, West Java, Indonesia<br>☎️ +62 232 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WhatsApp " + wa(WA1, "+62 877 2355 5665") + " · " + wa(WA2, "+62 877 2438 3301") + "<br>📱 MM UNIKU social media: <a href='https://www.youtube.com/@MM_UNIKU' target='_blank' rel='noopener'>YouTube @MM_UNIKU</a> · <a href='https://www.instagram.com/mm_uniku/' target='_blank' rel='noopener'>Instagram @mm_uniku</a> · <a href='https://www.tiktok.com/@mm_uniku' target='_blank' rel='noopener'>TikTok @mm_uniku</a>" } },
+    { id: "konsultasi",
+      q: { id: "Bisa konsultasi dengan tim PMB?", en: "Can I talk to the admissions team?" },
+      k: { id: ["konsultasi", "konsul", "konsultasi pmb", "ngobrol dengan tim", "bicara dengan tim", "tanya langsung", "minta dihubungi", "dihubungi", "dihubungin", "formulir konsultasi", "hubungi saya"],
+           en: ["consult", "consultation", "talk to admissions", "speak to someone", "contact me", "call me back", "consultation form"] },
+      a: { id: "Bisa! Isi formulir <a href='/penerimaan/#kontak'>Konsultasi PMB</a> di bagian bawah Beranda atau halaman Penerimaan: nama, nomor WhatsApp, dan jalur (Reguler/RPL). Tombol <b>Minta Konsultasi</b> langsung membuka WhatsApp tim PMB dengan pesan yang sudah terisi, dan data Anda tidak disimpan di situs. Atau chat langsung " + wa(WA1, "0877 2355 5665") + ". Layanan pendaftaran Rabu–Ahad, 08.00–16.00 WIB.",
+           en: "Yes! Fill in the <a href='/en/admission/#kontak'>consultation form</a> at the bottom of the Home or Admission page: name, WhatsApp number, and pathway (Regular/RPL). The <b>Request a Consultation</b> button opens WhatsApp to the admissions team with a pre-filled message; nothing is stored on the site. Or message " + wa(WA1, "+62 877 2355 5665") + " directly. Registration service: Wednesday–Sunday, 08.00–16.00 WIB." } },
     { id: "visimisi",
       q: { id: "Apa visi dan misi MM?", en: "What are the vision and mission?" },
       k: { id: ["visi", "misi", "tujuan prodi", "visi misi", "2035", "cita-cita"],
@@ -235,6 +241,7 @@
       biaya: ["nyicil", "dicicil", "cicilan", "angsuran", "diangsur"],
       prodisps: ["program doktor", "s3", "prodi lain apa"],
       prestasi: ["bagus gak", "bagus nggak", "bagus tidak", "worth it", "layak", "kenapa pilih", "kenapa harus", "rekomendasi", "kualitas"],
+      kontak: ["mm itu dimana", "mm itu di mana", "mm dimana", "kampusnya dimana", "kampus dimana", "letaknya", "lokasinya", "alamatnya", "dimana kampusnya"],
       gelar: ["apa itu mm", "mm itu apa", "magister manajemen itu", "pengusaha", "wirausaha", "bisnis sendiri", "naik jabatan", "jadi manajer"]
     },
     en: {
@@ -242,6 +249,7 @@
       syarat: ["age", "age limit", "too old", "different major"],
       biaya: ["instalment", "installments"],
       prestasi: ["worth it", "why choose", "why should", "quality"],
+      kontak: ["where is it", "where is the campus", "located"],
       gelar: ["benefit", "benefits", "what do i get", "what is mm", "entrepreneur", "become a manager", "promotion"]
     }
   }[LANG];
@@ -429,7 +437,8 @@
       setA("kontak", (id ? "Magister Manajemen, Sekolah Pascasarjana UNIKU<br>" : "Master of Management, UNIKU Graduate School<br>") +
         (k.addr ? "📍 " + esc(k.addr) + "<br>" : "") + (k.tel ? "☎️ " + esc(k.tel) + "<br>" : "") +
         (k.mail ? "✉️ <a href='mailto:" + esc(k.mail) + "'>" + esc(k.mail) + "</a><br>" : "") +
-        (k.wa.length ? "💬 WhatsApp " + k.wa.map(waLink).join(" · ") + "<br>" : "") + (k.ig ? "📷 Instagram: " + esc(k.ig) : ""));
+        (k.wa.length ? "💬 WhatsApp " + k.wa.map(waLink).join(" · ") + "<br>" : "") +
+        (id ? "📱 Medsos MM UNIKU: " : "📱 MM UNIKU social media: ") + "<a href='https://www.youtube.com/@MM_UNIKU' target='_blank' rel='noopener'>YouTube @MM_UNIKU</a> · <a href='https://www.instagram.com/mm_uniku/' target='_blank' rel='noopener'>Instagram @mm_uniku</a> · <a href='https://www.tiktok.com/@mm_uniku' target='_blank' rel='noopener'>TikTok @mm_uniku</a>");
       setA("daftar", (id ? "Pendaftaran dilakukan di " : "Apply online at ") + "<a href='https://pmb.uniku.ac.id' target='_blank' rel='noopener'>pmb.uniku.ac.id</a>." +
         (d.layanan ? "<br>" + (id ? "Layanan pendaftaran" : "Admissions service") + ": <b>" + esc(d.layanan) + "</b>." : "") +
         (k.wa.length ? "<br>" + (id ? "Konsultasi jalur Reguler atau RPL lewat WhatsApp " : "Ask about the Regular or RPL pathway on WhatsApp ") + k.wa.map(waLink).join(id ? " atau " : " or ") + "." : ""));
@@ -532,7 +541,10 @@
     { re: /(capek|cape|lelah|stres|stress|pusing|galau|sedih|bosan|bosen|bete|suntuk|mumet|burnout|overthinking)/, a: ["Kirim kopi virtual dulu ☕ Langkah kecil tetap langkah maju. Kalau sudah siap, saya bantu susun rencana studinya.", "Tarik napas dulu 🌿 Banyak mahasiswa MM juga sambil bekerja, makanya kuliahnya di akhir pekan. Pelan-pelan, pasti bisa."], go: ["jadwalkuliah"] },
     { re: /(motivasi|semangat|kata bijak|quotes?|inspirasi|nasihat|nasehat)/, a: ["Strategi tanpa aksi itu lamunan, aksi tanpa strategi itu kebingungan. Ayo lakukan keduanya 💪", "Diri Anda lima tahun lagi akan berterima kasih atas keputusan yang Anda ambil hari ini ✨", "Gelar bukan tujuan akhir, tapi kunci untuk membuka lebih banyak pintu. Semangat! 🔑"], go: ["rpl", "syarat"] },
     { re: /(pinter|pintar|cerdas|hebat|keren|mantul|jenius|canggih|kamu baik)/, a: ["Terima kasih! 😊 Saya masih terus belajar. Yang keren itu Anda, mau terus meningkatkan diri.", "Wah, jadi malu dalam bahasa biner 🤖💛"] },
-    { re: /(kamu (gak|ga|nggak|tidak|gk|enggak) bisa|percuma|gini terus|gitu terus|kecewa|ga membantu|gak membantu|tidak membantu|nggak nyambung|gak nyambung|ga nyambung|tidak nyambung|teu nyambung|ditanya serius|serius dong|yang serius|jawab yang bener|jawab yang benar|parah|cupu|garing|lemah)/, a: ["Maaf, jawaban saya tadi belum pas 🙏 Saya masih belajar" + (LOG ? ", dan percakapan ini sudah tercatat untuk perbaikan" : "") + ". Coba ceritakan kebutuhan Anda dengan kalimat lain, pilih topik di bawah, atau langsung tanya tim kami lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."], all: true, pri: true },
+    { re: /(kamu (gak|ga|nggak|tidak|gk|enggak) bisa|percuma|gini terus|gitu terus|kecewa|ga membantu|gak membantu|tidak membantu|nggak nyambung|gak nyambung|ga nyambung|gk nyambung|tidak nyambung|teu nyambung|ditanya serius|serius dong|serius atuh|cupu|parah|yang serius|jawab yang bener|jawab yang benar|garing|lemah|catat mulu|nyatet mulu|catat terus|dicatat terus|jawabannya gitu|jawaban gini)/, a: ["Maaf, jawaban saya tadi belum pas 🙏 Saya masih belajar" + (LOG ? ", dan percakapan ini sudah tercatat untuk perbaikan" : "") + ". Coba ceritakan kebutuhan Anda dengan kalimat lain, pilih topik di bawah, atau isi formulir <a href='/penerimaan/#kontak'>Konsultasi PMB</a> supaya tim kami menjawab langsung lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."], all: true, pri: true },
+    { re: /((kenapa|ngapain|kok) (harus |suruh |disuruh |malah )?(tanya|nanya|hubungi|ke|chat|wa) (ke )?tim|kan ada kamu|kamu aja yang jawab|jawab sendiri)/, a: ["Betul, sebagian besar pertanyaan bisa langsung saya jawab di sini 😊 Saya hanya menyarankan tim PMB untuk hal yang perlu dicek per orang, misalnya kelayakan jalur RPL, kelengkapan berkas, atau kepastian biaya per gelombang. Selain itu, silakan tanya saya saja:"], all: true, pri: true },
+    { re: /(buah buah apa|buah apa yang|sayur apa yang|hewan apa yang|binatang apa yang|ikan apa yang)/, a: ["Wah, tebak-tebakan! 😄 Saya menyerah, apa jawabannya? Gantian ya: mahasiswa apa yang paling rajin? Mahasiswa MM, kuliahnya sampai akhir pekan 😎"], go: ["jadwalkuliah"], pri: true },
+    { re: /(khas kuningan|kuliner kuningan|oleh oleh kuningan|oleh oleh khas|makanan khas|makanan kuningan|jajanan kuningan)/, a: ["Kuningan terkenal dengan <i>tape ketan</i> yang dibungkus daun jambu dan <i>kue gapit</i> yang renyah 😋 Cocok jadi oleh-oleh sepulang kuliah akhir pekan."], go: ["jadwalkuliah", "kontak"], pri: true },
     { re: /(saran|kasih masukan|minta masukan|rekomendasiin|sebaiknya (saya|aku) pilih|cocok (yang|mana)|bingung pilih|enaknya pilih)/, a: ["Dengan senang hati! Biar sarannya pas, boleh tahu dulu: <b>sudah berapa tahun Anda bekerja?</b> 😊"], ask: "lamakerja", pri: true },
     { re: /(bodoh|bego|goblok|tolol|oon|payah|jelek|ga guna|gak guna|nggak guna|ngaco|lemot)/, a: ["Maaf kalau jawaban saya belum pas 🙏 Saya masih belajar" + (LOG ? ", dan ini sudah saya catat supaya lain kali lebih baik" : "") + ". Anda juga bisa langsung tanya tim kami lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."] },
     { re: /(wkwk|haha|hehe|hihi|xixi|awok|lol)/, a: ["😄😄 Senang bisa bikin senyum. Ada yang ingin ditanyakan lagi?", "Hehe 😁 Kalau sudah puas ketawa, yuk lanjut cari info kuliah."] },
@@ -970,6 +982,14 @@
       }
     };
     root.querySelector(".mmh-x").onclick = function () { root.classList.remove("open"); };
+    // Tautan dari medsos: ?tanya=1 membuka MM_helper otomatis; ?tanya=<teks> sekaligus menanyakannya
+    var TQ = (location.search.match(/[?&]tanya=([^&#]*)/) || [])[1];
+    if (TQ !== undefined) setTimeout(function () {
+      root.querySelector(".mmh-launch").onclick();
+      var tq = decodeURIComponent(TQ.replace(/\+/g, " ")).trim();
+      if (tq && tq !== "1") ask(tq.slice(0, 200));
+    }, 1200);
+    (window.__mmdbg = window.__mmdbg || {}).tanya = TQ;
     root.querySelector("form").onsubmit = function (e) { e.preventDefault(); ask(input.value); input.value = ""; };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
