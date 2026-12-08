@@ -180,14 +180,3 @@ function htmlPdf_(noReg, id, mk, bukti) {
   return h;
 }
 
-/** Uji coba backend (boleh dihapus). Membuat 1 kiriman contoh bernama "UJI COBA - hapus". */
-function ujiCoba() {
-  var s = mulai({ nama: "UJI COBA - hapus" });
-  var f = unggah(s.id, s.token, "contoh-bukti.pdf", "application/pdf", Utilities.base64Encode(Utilities.newBlob("<p>Bukti contoh</p>", "text/html").getAs("application/pdf").getBytes()));
-  var r = kirim(s.id, s.token, { jalur: "isi", identitas: { nama: "UJI COBA - hapus", hp: "-", email: "" },
-    bukti: [{ nama: f.nama, jenis: "Dokumen lain yang relevan", url: f.url }],
-    mk: [{ kode: "MANJBW240117", nama: "Manajemen Pemasaran Digital", capaian: [
-      { teks: "Capaian contoh 1", nilai: 0, bukti: [f.nama + " (Dokumen lain yang relevan)"] },
-      { teks: "Capaian contoh 2", nilai: 2, bukti: [] }] }] });
-  Logger.log("OK " + r.noReg);
-}
