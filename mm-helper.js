@@ -37,12 +37,18 @@
   // ---------------- FAQ BAWAAN (dipakai bila sinkron gagal) ----------------
   // q = label tombol, k = kata kunci, a = jawaban
   var BASE_FAQ = [
+    { id: "biayatotal",
+      q: { id: "Berapa total biaya per semester?", en: "What is the total cost per semester?" },
+      k: { id: ["total", "semesteran", "keseluruhan", "seluruhnya", "lulus"],
+           en: ["total", "overall", "altogether", "graduate"] },
+      a: { id: "Total biaya kuliah (UKT) <b>per semester</b>:<ul><li><b>Jalur RPL</b>: ± <b>Rp5,8 juta</b> per semester, 3 semester (12 bulan)</li><li><b>Jalur Reguler</b>: ± <b>Rp6,9 juta</b> per semester</li></ul><b>Total sampai lulus</b> menurut brosur PMB:<ul><li>RPL: <b>Rp21.550.000</b></li><li>Reguler (18 bulan): <b>Rp32.150.000</b></li></ul>UKT bisa <b>dicicil 3 kali per semester</b>: sebelum FRS, UTS, dan UAS.<br><small>Rincian komponen biaya ada di brosur PMB. Untuk kepastian terbaru, silakan konfirmasi ke tim PMB.</small>",
+           en: "Total tuition (UKT) <b>per semester</b>:<ul><li><b>RPL pathway</b>: ± <b>IDR 5.8 million</b> per semester, 3 semesters (12 months)</li><li><b>Regular pathway</b>: ± <b>IDR 6.9 million</b> per semester</li></ul><b>Total until graduation</b> per the admission brochure:<ul><li>RPL: <b>IDR 21,550,000</b></li><li>Regular (18 months): <b>IDR 32,150,000</b></li></ul>Payable in <b>3 installments per semester</b>: before course registration, midterms, and finals.<br><small>The fee breakdown is in the admission brochure. Please confirm the latest figures with the admissions team.</small>" } },
     { id: "biaya",
       q: { id: "Berapa biaya kuliah?", en: "How much is the tuition?" },
       k: { id: ["biaya", "ukt", "harga", "bayar", "spp", "mahal", "murah", "cicil", "angsur", "uang", "investasi", "tarif"],
            en: ["tuition", "fee", "fees", "cost", "price", "pay", "payment", "installment", "installments", "expensive", "cheap", "money", "how much"] },
-      a: { id: "Biaya kuliah (UKT) MM UNIKU:<ul><li><b>Jalur RPL</b>: ± Rp966 ribu/bulan (± Rp32 ribu/hari)</li><li><b>Jalur Reguler</b>: ± Rp1,15 juta/bulan (± Rp38 ribu/hari)</li></ul>UKT bisa <b>dicicil 3 kali per semester</b>: sebelum FRS, UTS, dan UAS.<br><small>Belum termasuk biaya pendaftaran, matrikulasi, dan wisuda. Rincian lengkap ada di brosur PMB.</small>",
-           en: "Tuition at MM UNIKU:<ul><li><b>RPL pathway</b>: ± IDR 966k/month (± IDR 32k/day)</li><li><b>Regular pathway</b>: ± IDR 1.15 million/month (± IDR 38k/day)</li></ul>Payable in <b>3 installments per semester</b>: before course registration, midterms, and finals.<br><small>Excludes registration, matriculation, and graduation fees. Full details are in the admission brochure.</small>" } },
+      a: { id: "Biaya kuliah (UKT) MM UNIKU:<ul><li><b>Jalur RPL</b>: ± Rp966 ribu/bulan (± Rp32 ribu/hari)</li><li><b>Jalur Reguler</b>: ± Rp1,15 juta/bulan (± Rp38 ribu/hari)</li></ul>Per semester: RPL ± <b>Rp5,8 juta</b>, Reguler ± <b>Rp6,9 juta</b>. Total sampai lulus (brosur PMB): RPL <b>Rp21.550.000</b>, Reguler <b>Rp32.150.000</b>.<br>UKT bisa <b>dicicil 3 kali per semester</b>: sebelum FRS, UTS, dan UAS.<br><small>Belum termasuk biaya pendaftaran, matrikulasi, dan wisuda. Rincian lengkap ada di brosur PMB.</small>",
+           en: "Tuition at MM UNIKU:<ul><li><b>RPL pathway</b>: ± IDR 966k/month (± IDR 32k/day)</li><li><b>Regular pathway</b>: ± IDR 1.15 million/month (± IDR 38k/day)</li></ul>Per semester: RPL ± <b>IDR 5.8 million</b>, Regular ± <b>IDR 6.9 million</b>. Total until graduation (brochure): RPL <b>IDR 21,550,000</b>, Regular <b>IDR 32,150,000</b>.<br>Payable in <b>3 installments per semester</b>: before course registration, midterms, and finals.<br><small>Excludes registration, matriculation, and graduation fees. Full details are in the admission brochure.</small>" } },
     { id: "rpl",
       q: { id: "Apa itu jalur RPL?", en: "What is the RPL pathway?" },
       k: { id: ["rpl", "rekognisi", "pembelajaran lampau", "1 tahun", "setahun", "satu tahun", "12 bulan", "pengalaman kerja", "portofolio", "cepat"],
@@ -429,6 +435,7 @@
     if (b) setA("biaya", (id ? "Biaya kuliah (UKT) MM UNIKU:" : "Tuition at MM UNIKU:") +
       "<ul><li><b>" + (id ? "Jalur RPL" : "RPL pathway") + "</b>: ± " + esc(p.cur(b.rpl)) + p.mon + (b.dRpl ? " (± " + esc(p.cur(b.dRpl)) + p.dayUnit + ")" : "") + "</li>" +
       "<li><b>" + (id ? "Jalur Reguler" : "Regular pathway") + "</b>: ± " + esc(p.cur(b.reg)) + p.mon + (b.dReg ? " (± " + esc(p.cur(b.dReg)) + p.dayUnit + ")" : "") + "</li></ul>" +
+      (id ? "Per semester: RPL ± <b>Rp5,8 juta</b>, Reguler ± <b>Rp6,9 juta</b>. Total sampai lulus (brosur PMB): RPL <b>Rp21.550.000</b>, Reguler <b>Rp32.150.000</b>.<br>" : "Per semester: RPL ± <b>IDR 5.8 million</b>, Regular ± <b>IDR 6.9 million</b>. Total until graduation (brochure): RPL <b>IDR 21,550,000</b>, Regular <b>IDR 32,150,000</b>.<br>") +
       (b.cicil ? esc(b.cicil) + "<br>" : "") + (b.note ? "<small>" + esc(b.note) + "</small>" : ""));
     if (s) {
       setA("lama", (id ? "Masa studi:" : "Study period:") + "<ul>" + (s.rpl ? "<li><b>RPL</b>: " + esc(s.rpl) + "</li>" : "") + (s.reg ? "<li><b>" + (id ? "Reguler" : "Regular") + "</b>: " + esc(s.reg) + "</li>" : "") + "</ul>");
@@ -803,7 +810,7 @@
   var GA_NOTE = EN
     ? "<div style='margin-top:8px;font-size:12.5px;color:#5A5244'>💡 By the way: with your permission we count visits anonymously with Google Analytics (no names or numbers) to learn which information applicants need most. If you're happy to help, press <b>Accept</b> in the box below. It's entirely your choice. <a href='/en/privacy/' target='_blank' rel='noopener'>Details</a></div>"
     : "<div style='margin-top:8px;font-size:12.5px;color:#5A5244'>💡 Sekadar info: dengan izin Anda, kami menghitung kunjungan secara anonim lewat Google Analytics (tanpa nama atau nomor) agar tahu informasi apa yang paling dicari calon mahasiswa. Kalau berkenan membantu, tekan <b>Setuju</b> di kotak bawah. Pilihan sepenuhnya di tangan Anda. <a href='/privasi/' target='_blank' rel='noopener'>Selengkapnya</a></div>";
-  var RPL_IDS = ["rpl", "reguler", "lama", "biaya", "syarat", "berkasrpl", "evaluasidiri", "daftar"];
+  var RPL_IDS = ["rpl", "reguler", "lama", "biaya", "biayatotal", "syarat", "berkasrpl", "evaluasidiri", "daftar"];
   function consent() { try { return localStorage.getItem("mm-analitik"); } catch (e) { return "?"; } }
   function guide(res) {
     if (!res || typeof res.html !== "string" || res.kind === "safety") return res;
