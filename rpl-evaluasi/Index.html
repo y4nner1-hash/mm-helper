@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id"><head><base target="_top"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;background:#FAF6EC;color:#231E15;-webkit-text-size-adjust:100%}
+.w{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.top{background:#231E15;color:#FAF6EC;border-radius:22px;padding:24px}
+.eb{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C9A46A;border:1px solid rgba(201,164,106,.45);border-radius:999px;padding:5px 11px}
+.top h1{margin:12px 0 6px;font-size:27px;line-height:1.2}.top p{margin:0;color:#D9C29A;font-size:15px;line-height:1.55}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.tabs a{display:block;text-decoration:none;border:1.5px solid #4A4234;border-radius:14px;padding:11px 13px;color:#FAF6EC;font-weight:800;font-size:14px;line-height:1.3}
+.tabs a small{display:block;font-weight:500;font-size:12px;color:#BFB39A;margin-top:2px}
+.tabs a.on{background:#C9A23F;border-color:#C9A23F;color:#231E15}.tabs a.on small{color:#4A3A12}
+.spec{margin-top:14px;font-size:12.5px;line-height:1.5;color:#BFB39A}
+.spec b{color:#FAF6EC}
+.bar{position:sticky;top:0;z-index:5;background:#FAF6EC;padding:10px 0 8px}
+.bar .t{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#8A6A1F;margin-bottom:6px}
+.bar .p{height:8px;border-radius:99px;background:#EADFC4;overflow:hidden}.bar .p i{display:block;height:100%;width:0;background:#C9A23F;transition:width .3s}
+.card{background:#fff;border:1px solid #E8E0CC;border-radius:18px;padding:20px;margin-top:14px}
+.card h2{margin:0 0 4px;font-size:18.5px}.sub{margin:0 0 14px;font-size:14px;color:#5A5244;line-height:1.5}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:700}
+input[type=text],input[type=email],input[type=tel],select{font:inherit;font-size:16px;font-weight:500;padding:11px 12px;border:1.5px solid #E8E0CC;border-radius:11px;background:#FAF6EC;color:#231E15;min-height:46px;width:100%}
+input:focus,select:focus{outline:none;border-color:#8A6A1F;box-shadow:0 0 0 3px rgba(201,162,63,.28)}
+.fx{font-size:14px;color:#5A5244;background:#F3EAD3;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mk label{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1.5px solid #E8E0CC;border-radius:12px;background:#FAF6EC;cursor:pointer;font-size:14px;line-height:1.35}
+.mk label.on{background:#231E15;color:#FAF6EC;border-color:#231E15}
+.mk input{margin-top:2px;accent-color:#C9A23F;width:17px;height:17px;flex:0 0 17px}
+.mk small{display:block;font-size:11.5px;opacity:.7}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed #C9A46A;border-radius:14px;padding:18px;text-align:center;cursor:pointer;background:#FFFCF4;color:#8A6A1F;font-weight:800}
+.drop small{font-weight:500;color:#5A5244}.drop input{display:none}
+.fl{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fl li{display:grid;grid-template-columns:1fr minmax(0,210px) auto;gap:8px;align-items:center;border:1px solid #E8E0CC;border-radius:12px;padding:8px 10px;font-size:13.5px}
+.fl .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.fl .st{font-size:12px;color:#5A5244;font-weight:500}.fl .st.er{color:#A23B1F}
+.fl select{min-height:40px;font-size:14px;padding:7px 9px}
+.x{border:0;background:#F3EAD3;color:#8A6A1F;border-radius:9px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.ev{border:1px solid #E8E0CC;border-radius:16px;margin-top:12px;overflow:hidden}
+.ev>summary{list-style:none;cursor:pointer;padding:14px 16px;background:#FAF6EC;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ev>summary::-webkit-details-marker{display:none}
+.pg{font-size:12px;font-weight:700;color:#8A6A1F;white-space:nowrap;background:#F3EAD3;border-radius:999px;padding:4px 10px}
+.pg.ok{background:#231E15;color:#C9A23F}
+.tool{display:flex;justify-content:flex-end;padding:10px 16px 0}
+.lnk{border:0;background:none;color:#8A6A1F;font:inherit;font-size:13px;font-weight:800;text-decoration:underline;cursor:pointer;padding:4px}
+.cp{padding:14px 16px;border-top:1px solid #EFE8D6}.cp:first-of-type{border-top:0}
+.cp p{margin:0 0 10px;font-size:14px;line-height:1.5}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg label{position:relative}.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;padding:6px;border:1.5px solid #E8E0CC;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;background:#fff}
+.seg input:checked+span{background:#231E15;color:#FAF6EC;border-color:#231E15}
+.seg input:focus-visible+span{box-shadow:0 0 0 3px rgba(201,162,63,.45)}
+.bk{display:none;margin-top:10px;flex-wrap:wrap;gap:6px;align-items:center}
+.cp.has .bk{display:flex}
+.bk .lb{font-size:12.5px;font-weight:700;color:#5A5244;margin-right:2px}
+.bk label{display:inline-flex;gap:6px;align-items:center;border:1.5px solid #E8E0CC;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600;cursor:pointer;max-width:100%}
+.bk label.on{background:#F3EAD3;border-color:#C9A46A}
+.bk label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.bk input{accent-color:#8A6A1F}
+.bk .no{font-size:12.5px;color:#A23B1F}
+.chk{display:flex;gap:10px;font-size:14px;line-height:1.5;margin-top:4px}.chk input{accent-color:#C9A23F;width:18px;height:18px;flex:0 0 18px;margin-top:2px}
+.btn{font:inherit;font-weight:800;font-size:16px;background:#C9A23F;color:#231E15;border:0;border-radius:999px;padding:14px 22px;min-height:52px;cursor:pointer;width:100%;margin-top:14px}
+.btn:disabled{background:#E3D7B8;color:#8C8170;cursor:not-allowed}
+.btn2{font:inherit;font-weight:800;font-size:14px;background:#fff;color:#8A6A1F;border:1.5px solid #D9CDB0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.msg{font-size:13.5px;line-height:1.5;margin:10px 0 0;color:#5A5244}.msg.er{color:#A23B1F;font-weight:700}
+.resume{display:none;background:#231E15;color:#FAF6EC;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.5;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.resume.on{display:flex}
+.done{text-align:center;padding:34px 20px}.done h2{font-size:22px}.done .no{display:inline-block;font-size:20px;font-weight:800;background:#F3EAD3;color:#8A6A1F;border-radius:12px;padding:8px 16px;margin:6px 0 10px}
+.lock{opacity:.45;pointer-events:none}
+.hide{display:none!important}
+@media(max-width:700px){.g2,.mk{grid-template-columns:1fr}.top h1{font-size:22px}.top{padding:20px 18px}.card{padding:18px 14px}.fl li{grid-template-columns:1fr auto}.fl li select{grid-column:1/-1;grid-row:2}.cp{padding:12px}.seg span{font-size:12.5px}}
+</style></head><body><div class="w">
+
+<div class="top"><span class="eb">Jalur RPL · Form 03.2</span><h1>Evaluasi Diri Calon Mahasiswa RPL</h1>
+<p>Nilai sendiri kemampuan Anda pada capaian mata kuliah yang Anda ajukan, lalu sertakan buktinya. Hasilnya langsung diterima tim asesor Magister Manajemen UNIKU.</p>
+<div class="tabs"><a id="tabIsi" href="<?= url ?>">Isi online<small>Disarankan · ±15–25 menit</small></a><a id="tabUnggah" href="<?= url ?>?mode=unggah">Unggah Form Word<small>Isi di laptop, lalu unggah</small></a></div>
+<div class="spec"><b>Spesifikasi minimum:</b> Chrome, Edge, Safari, atau Firefox versi terbaru (Android 8 / iOS 13 ke atas) · file PDF, JPG, PNG, atau Word, maks. <?= maxMb ?> MB per file · koneksi internet stabil saat mengunggah. Tanpa login dan tanpa biaya.</div></div>
+
+<!-- ============ MODE ISI ONLINE ============ -->
+<div id="isi">
+<div class="resume" id="resume"><span>Isian Anda sebelumnya tersimpan di perangkat ini.</span><span><button class="btn2" id="rsGo">Lanjutkan</button> <button class="lnk" style="color:#C9A46A" id="rsNew">Mulai baru</button></span></div>
+<div class="bar"><div class="t"><span id="barT">Langkah 1 dari 5</span><span id="barN">0%</span></div><div class="p"><i id="barP"></i></div></div>
+
+<div class="card" id="s1"><h2>1. Data diri</h2>
+<div class="fx">Program Studi: <b>Magister Manajemen</b> · Universitas Kuningan</div>
+<div class="g2"><label class="f">Nama lengkap<input type="text" id="nama" placeholder="Sesuai ijazah" autocomplete="name"></label>
+<label class="f">Tempat / tanggal lahir<input type="text" id="ttl" placeholder="Kuningan, 1 Januari 1990"></label>
+<label class="f">Nomor HP / WhatsApp<input type="tel" id="hp" placeholder="08xx" autocomplete="tel"></label>
+<label class="f">Email<input type="email" id="email" placeholder="nama@email.com" autocomplete="email"></label></div>
+<label class="f" style="margin-top:12px">Alamat<input type="text" id="alamat" autocomplete="street-address"></label></div>
+
+<div class="card" id="s2"><h2>2. Mata kuliah yang diajukan</h2><p class="sub">Centang hanya mata kuliah yang ingin diakui dari pengalaman kerja atau pendidikan sebelumnya. Hanya capaian dari mata kuliah ini yang perlu Anda isi.</p>
+<div class="mk" id="mk"></div></div>
+
+<div class="card" id="s3"><h2>3. Unggah bukti sekali</h2><p class="sub">Unggah semua dokumen pendukung di sini, misalnya SK jabatan, sertifikat, surat keterangan kerja, atau transkrip. Di langkah berikutnya Anda tinggal memilih bukti mana yang mendukung tiap capaian.</p>
+<label class="drop" id="drop"><input type="file" id="files" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">⬆ Pilih file bukti<small>Bisa beberapa file sekaligus · maks. <?= maxMb ?> MB per file</small></label>
+<ul class="fl" id="fl"></ul><p class="msg" id="upMsg"></p></div>
+
+<div class="card" id="s4"><h2>4. Nilai diri per capaian</h2><p class="sub">Pilih <b>Sangat baik</b>, <b>Baik</b>, atau <b>Tidak pernah</b>. Untuk Sangat baik dan Baik, centang buktinya. Jawab dengan jujur: asesor akan memeriksa setiap klaim.</p>
+<div id="ev"><p class="msg">Centang mata kuliah di langkah 2 dulu.</p></div></div>
+
+<div class="card" id="s5"><h2>5. Pernyataan dan kirim</h2>
+<label class="chk"><input type="checkbox" id="setuju">Saya menyatakan penilaian ini jujur dan bukti yang saya unggah asli milik saya. Saya bersedia bukti diverifikasi asesor (valid, autentik, terkini, memadai).</label>
+<button class="btn" id="kirim" disabled>Kirim evaluasi diri</button>
+<p class="msg" id="kMsg"></p></div>
+</div>
+
+<!-- ============ MODE UNGGAH WORD ============ -->
+<div id="unggah" class="hide">
+<div class="card"><h2>1. Unduh dan isi Form 03.2</h2><p class="sub">Isi Formulir Evaluasi Diri di laptop untuk mata kuliah yang Anda ajukan saja. Kolom asesor (V, A, T, M) dibiarkan kosong.</p>
+<a class="btn2" id="dlWord" href="<?= formWord ?>" style="display:inline-block;text-decoration:none">⬇ Unduh Form 03.2 (Word)</a></div>
+<div class="card"><h2>2. Data diri</h2>
+<div class="g2"><label class="f">Nama lengkap<input type="text" id="uNama" placeholder="Sesuai ijazah"></label>
+<label class="f">Nomor HP / WhatsApp<input type="tel" id="uHp" placeholder="08xx"></label>
+<label class="f">Email<input type="email" id="uEmail" placeholder="nama@email.com"></label>
+<label class="f">Tempat / tanggal lahir<input type="text" id="uTtl"></label></div></div>
+<div class="card"><h2>3. Unggah form dan bukti</h2><p class="sub">Unggah Form 03.2 yang sudah diisi beserta semua bukti pendukungnya.</p>
+<label class="drop"><input type="file" id="uFiles" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">⬆ Pilih file<small>Form 03.2 + bukti · maks. <?= maxMb ?> MB per file</small></label>
+<ul class="fl" id="uFl"></ul>
+<label class="chk" style="margin-top:14px"><input type="checkbox" id="uSetuju">Saya menyatakan isian dan bukti yang saya unggah benar dan asli milik saya.</label>
+<button class="btn" id="uKirim" disabled>Kirim berkas</button><p class="msg" id="uMsg"></p></div>
+</div>
+
+<div class="card done hide" id="selesai"><h2>Terima kasih, berkas Anda sudah diterima</h2><div class="no" id="noReg"></div>
+<p class="sub">Simpan nomor ini. Salinan konfirmasi dikirim ke email Anda. Tim asesor akan menghubungi Anda bila ada bukti yang perlu dilengkapi.</p>
+<a class="btn2" href="https://mm.uniku.ac.id/penerimaan/" style="display:inline-block;text-decoration:none">Kembali ke halaman Penerimaan</a></div>
+</div>
+
+<script>
+var MODE=<?!= JSON.stringify(mode) ?>,MAX=<?!= Number(maxMb) ?>*1048576,D=[{"kode":"MANJBW240117","nama":"Manajemen Pemasaran Digital","tujuan":"Pada mata kuliah ini, Membekali mahasiswa dengan pemahaman mendalam dan keterampilan strategis dalam merancang, menerapkan, dan mengevaluasi strategi pemasaran berbasis digital, serta mampu mengambil keputusan berbasis data dengan memperhatikan etika bisnis dan perkembangan teknologi terkini.","cpmk":["Mahasiswa mampu menjelaskan konsep, teori, dan tren utama dalam pemasaran digital, termasuk digital branding, SEO/SEM, media sosial, serta e-commerce.","Mahasiswa mampu menganalisis perilaku konsumen digital menggunakan pendekatan berbasis data dan insight analitik.","Mahasiswa mampu merancang strategi pemasaran digital terintegrasi yang mendukung pencapaian tujuan bisnis organisasi.","Mahasiswa mampu mengevaluasi efektivitas kampanye digital menggunakan metrik kinerja seperti conversion rate, ROI, dan customer engagement.","Mahasiswa mampu mengintegrasikan prinsip etika, regulasi, dan keamanan data dalam pelaksanaan kegiatan pemasaran digital.","Mahasiswa mampu menyampaikan ide dan hasil analisis pemasaran digital secara profesional, baik secara lisan maupun tertulis."]},{"kode":"MANJBW240217","nama":"Manajemen Keuangan dan Investasi","tujuan":"Pada mata kuliah ini, Membekali mahasiswa dengan pemahaman mendalam dan keterampilan analitis dalam pengambilan keputusan keuangan dan investasi yang strategis dan bertanggung jawab, baik dalam lingkup korporasi, pasar modal, maupun investasi individu, dengan mempertimbangkan risiko, waktu, dan nilai..","cpmk":["Mahasiswa mampu menjelaskan teori dan konsep dasar manajemen keuangan dan investasi, termasuk hubungan risiko dan imbal hasil.","Mahasiswa mampu menganalisis struktur modal, biaya modal, dan kebijakan dividen untuk mendukung keputusan keuangan strategis perusahaan.","Mahasiswa mampu melakukan valuasi instrumen keuangan (saham, obligasi, derivatif) dengan metode kuantitatif yang relevan.","Mahasiswa mampu merancang portofolio investasi yang optimal dengan mempertimbangkan risiko, diversifikasi, dan tujuan investor.","Mahasiswa mampu mengevaluasi kelayakan proyek investasi menggunakan metode penganggaran modal seperti NPV, IRR, dan Payback Period.","Mahasiswa mampu menunjukkan sikap profesional dan etis dalam pengambilan keputusan keuangan dan investasi, termasuk kepatuhan terhadap regulasi.","Mahasiswa mampu menyampaikan analisis dan rekomendasi keuangan secara sistematis, baik dalam bentuk laporan tertulis maupun presentasi."]},{"kode":"MANJBW240317","nama":"Manajemen Operasi dan Teknologi","tujuan":"Pada mata kuliah ini, Membekali mahasiswa dengan kemampuan untuk merancang, mengelola, dan mengevaluasi proses operasional organisasi berbasis efisiensi, kualitas, dan teknologi mutakhir, serta menyelaraskannya dengan strategi bisnis dan dinamika pasar.","cpmk":["Mahasiswa mampu menjelaskan konsep dan prinsip dasar manajemen operasi serta integrasinya dengan strategi bisnis.","Mahasiswa mampu menganalisis proses operasional menggunakan pendekatan sistemik untuk mengidentifikasi inefisiensi dan potensi peningkatan nilai.","Mahasiswa mampu merancang perbaikan proses operasional menggunakan pendekatan seperti lean, six sigma, atau TQM.","Mahasiswa mampu mengevaluasi pemanfaatan teknologi informasi dan digitalisasi dalam mendukung keunggulan operasi organisasi.","Mahasiswa mampu menerapkan konsep manajemen rantai pasok dan pengelolaan logistik untuk meningkatkan efisiensi dan responsivitas.","Mahasiswa mampu menunjukkan tanggung jawab etis, keberlanjutan (sustainability), dan keselamatan kerja dalam keputusan operasional.","Mahasiswa mampu menyampaikan solusi operasional dan teknologi melalui laporan tertulis dan presentasi profesional."]},{"kode":"MANJBW240417","nama":"Manajemen Human Capital","tujuan":"Pada mata kuliah ini, membekali mahasiswa dengan pemahaman dan kemampuan strategis dalam mengelola sumber daya manusia sebagai human capital yang bernilai, serta mampu merancang kebijakan dan praktik manajemen SDM yang mendukung pencapaian tujuan organisasi.","cpmk":["Mahasiswa mampu menjelaskan konsep dan pergeseran paradigma dari manajemen SDM ke manajemen human capital dalam konteks organisasi modern.","Mahasiswa mampu menganalisis hubungan antara strategi organisasi dengan strategi pengelolaan human capital secara komprehensif.","Mahasiswa mampu merancang sistem perencanaan, pengembangan, dan retensi talenta berbasis kompetensi dan kinerja.","Mahasiswa mampu mengevaluasi efektivitas praktik human capital (seperti learning & development, performance management, dan succession planning) dengan pendekatan berbasis data dan indikator kinerja.","Mahasiswa mampu menunjukkan tanggung jawab etis, kepatuhan terhadap regulasi ketenagakerjaan, dan prinsip keberlanjutan dalam pengelolaan SDM.","Mahasiswa mampu menyampaikan ide dan solusi pengelolaan human capital secara profesional, baik dalam bentuk presentasi maupun laporan tertulis."]},{"kode":"MANJBW240517","nama":"Kewirausahaan dan Inovasi","tujuan":"Pada mata kuliah ini, bertujuan mengembangkan kemampuan mahasiswa dalam merancang, mengelola, dan mengimplementasikan gagasan kewirausahaan yang inovatif, berkelanjutan, dan bernilai strategis dalam konteks organisasi maupun usaha mandiri.","cpmk":["Mahasiswa mampu menjelaskan teori dan pendekatan kewirausahaan serta konsep inovasi dalam konteks ekonomi digital dan globalisasi.","Mahasiswa mampu menganalisis peluang usaha melalui pendekatan analitis dan berbasis data terhadap dinamika pasar dan kebutuhan konsumen.","Mahasiswa mampu merancang model bisnis inovatif yang berorientasi pada nilai pelanggan, keberlanjutan, dan skalabilitas.","Mahasiswa mampu mengembangkan strategi pemasaran, operasional, dan keuangan untuk mendukung keberhasilan usaha rintisan atau proyek inovatif.","Mahasiswa mampu mengidentifikasi dan mengelola risiko dalam proses inovasi dan kewirausahaan.","Mahasiswa mampu menunjukkan perilaku kewirausahaan yang etis, adaptif, dan bertanggung jawab dalam pengambilan keputusan bisnis.","Mahasiswa mampu menyusun dan menyampaikan proposal usaha atau inovasi bisnis secara sistematis dan meyakinkan."]},{"kode":"MANJBW240717","nama":"Perilaku dan Budaya Organisasi","tujuan":"Pada mata kuliah ini, membekali mahasiswa dengan pemahaman mendalam mengenai dinamika perilaku individu dan kelompok dalam organisasi serta bagaimana budaya organisasi memengaruhi efektivitas, kepemimpinan, dan perubahan organisasi secara keseluruhan.","cpmk":["Mahasiswa mampu menjelaskan teori-teori utama tentang perilaku individu dan kelompok dalam organisasi.","Mahasiswa mampu menganalisis pengaruh faktor kepribadian, persepsi, motivasi, dan kepemimpinan terhadap perilaku kerja.","Mahasiswa mampu mengidentifikasi dan mengevaluasi peran komunikasi, kekuasaan, dan konflik dalam dinamika kelompok dan organisasi.","Mahasiswa mampu menjelaskan hubungan antara struktur organisasi, lingkungan kerja, dan budaya organisasi dalam konteks pengambilan keputusan manajerial.","Mahasiswa mampu menganalisis proses pembentukan, penguatan, dan perubahan budaya organisasi dalam konteks organisasi global maupun lokal.","Mahasiswa mampu mengembangkan solusi berbasis perilaku organisasi untuk meningkatkan kinerja dan kepuasan kerja karyawan.","Mahasiswa mampu menyampaikan hasil analisis dan rekomendasi manajerial dalam bentuk laporan profesional maupun presentasi kelompok."]},{"kode":"MANJBP240117","nama":"Kepemimpinan dalam Bisnis","tujuan":"Pada mata kuliah ini, mengembangkan kemampuan mahasiswa dalam memahami, menganalisis, dan menerapkan prinsip-prinsip kepemimpinan strategis dalam konteks organisasi bisnis yang dinamis, kompleks, dan kompetitif..","cpmk":["Mahasiswa mampu menjelaskan teori dan pendekatan kepemimpinan klasik maupun kontemporer dalam konteks organisasi bisnis.","Mahasiswa mampu menganalisis gaya kepemimpinan yang efektif sesuai dengan karakteristik organisasi, budaya, dan tantangan bisnis.","Mahasiswa mampu mengidentifikasi peran kepemimpinan dalam membentuk visi, misi, nilai organisasi, serta mendorong perubahan dan inovasi.","Mahasiswa mampu mengevaluasi praktik kepemimpinan berdasarkan studi kasus organisasi lokal, nasional, dan global.","Mahasiswa mampu merancang strategi pengembangan kepemimpinan di tingkat individu, tim, dan organisasi.","Mahasiswa mampu menunjukkan integritas, tanggung jawab sosial, dan sensitivitas etis dalam praktik kepemimpinan bisnis.","Mahasiswa mampu menyampaikan hasil analisis dan refleksi kepemimpinan dalam bentuk esai, laporan, dan presentasi strategis."]},{"kode":"MANJBP240217","nama":"Komunikasi Bisnis","tujuan":"Pada mata kuliah ini, membekali mahasiswa dengan kemampuan komunikasi efektif dalam konteks bisnis yang meliputi komunikasi internal dan eksternal, negosiasi, serta penyampaian informasi strategis untuk mendukung pencapaian tujuan organisasi.","cpmk":["Mahasiswa mampu menjelaskan konsep, teori, dan model komunikasi bisnis yang relevan dalam lingkungan organisasi.","Mahasiswa mampu menganalisis berbagai bentuk komunikasi bisnis, termasuk komunikasi lisan, tulisan, dan digital.","Mahasiswa mampu merancang pesan bisnis yang jelas, persuasif, dan sesuai dengan audiens serta konteksnya.","Mahasiswa mampu menerapkan teknik komunikasi interpersonal, presentasi, dan negosiasi dalam situasi bisnis.","Mahasiswa mampu mengelola komunikasi krisis dan membangun reputasi organisasi melalui komunikasi strategis.","Mahasiswa mampu menunjukkan etika komunikasi dan kesadaran budaya dalam interaksi bisnis.","Mahasiswa mampu menyusun dan menyampaikan laporan bisnis, proposal, dan presentasi profesional secara efektif."]},{"kode":"MANJBP240317","nama":"Manajemen Perubahan","tujuan":"Pada mata kuliah ini, membekali mahasiswa dengan pemahaman teoritis dan keterampilan praktis dalam merencanakan, mengelola, dan mengimplementasikan perubahan organisasi secara efektif untuk mencapai keberlanjutan dan keunggulan kompetitif.","cpmk":["Mahasiswa mampu menjelaskan konsep, teori, dan model manajemen perubahan yang relevan dalam konteks organisasi bisnis modern.","Mahasiswa mampu menganalisis faktor-faktor pendorong dan penghambat perubahan dalam organisasi.","Mahasiswa mampu merancang strategi dan rencana perubahan yang sistematis dan terukur sesuai kebutuhan organisasi.","Mahasiswa mampu mengelola resistensi terhadap perubahan dan mengembangkan komunikasi perubahan yang efektif.","Mahasiswa mampu menerapkan pendekatan kepemimpinan yang mendukung proses perubahan dan inovasi organisasi.","Mahasiswa mampu mengevaluasi keberhasilan program perubahan menggunakan indikator kinerja yang relevan.","Mahasiswa mampu menyusun laporan dan presentasi hasil analisis serta rekomendasi terkait manajemen perubahan secara profesional."]},{"kode":"MANJBP240417","nama":"Lingkungan Bisnis","tujuan":"Pada mata kuliah ini, memberikan pemahaman mendalam kepada mahasiswa tentang berbagai faktor lingkungan eksternal yang memengaruhi organisasi bisnis, serta kemampuan analisis strategis untuk mengambil keputusan yang adaptif dan berkelanjutan.","cpmk":["Mahasiswa mampu menjelaskan konsep dan komponen lingkungan bisnis secara makro dan mikro.","Mahasiswa mampu menganalisis pengaruh faktor ekonomi, sosial, politik, teknologi, dan budaya terhadap strategi bisnis.","Mahasiswa mampu mengidentifikasi peluang dan ancaman yang muncul dari perubahan lingkungan bisnis.","Mahasiswa mampu menerapkan alat dan teknik analisis lingkungan seperti PESTEL, SWOT, dan Five Forces dalam konteks bisnis nyata.","Mahasiswa mampu merancang rekomendasi strategis yang responsif terhadap dinamika lingkungan eksternal.","Mahasiswa mampu menunjukkan kesadaran etis dan keberlanjutan dalam pengambilan keputusan bisnis terkait lingkungan.","Mahasiswa mampu menyusun laporan analisis lingkungan bisnis dan mempresentasikan secara profesional."]},{"kode":"MANJBP240517","nama":"Manajemen Kinerja","tujuan":"Pada mata kuliah ini, membekali mahasiswa dengan kemampuan untuk merancang, mengimplementasikan, dan mengevaluasi sistem manajemen kinerja yang efektif guna meningkatkan produktivitas dan pencapaian tujuan organisasi.","cpmk":["Mahasiswa mampu menjelaskan konsep dan komponen utama dalam manajemen kinerja.","Mahasiswa mampu menganalisis hubungan antara manajemen kinerja dengan strategi organisasi dan budaya kerja.","Mahasiswa mampu merancang sistem penilaian kinerja yang objektif dan adil berdasarkan indikator kinerja utama (KPI).","Mahasiswa mampu mengelola proses umpan balik, coaching, dan pengembangan karyawan sebagai bagian dari manajemen kinerja.","Mahasiswa mampu mengevaluasi efektivitas sistem manajemen kinerja dan mengusulkan perbaikan berkelanjutan.","Mahasiswa mampu menerapkan prinsip etika dan transparansi dalam manajemen kinerja.","Mahasiswa mampu menyusun laporan hasil penilaian kinerja dan menyampaikan rekomendasi secara profesional."]},{"kode":"MANJBP240617","nama":"Strategi Perencanaan SDM","tujuan":"Pada mata kuliah ini, mengembangkan kemampuan mahasiswa dalam merancang dan mengelola strategi perencanaan sumber daya manusia yang efektif dan selaras dengan tujuan organisasi dalam jangka panjang.","cpmk":["Mahasiswa mampu menjelaskan konsep dan pentingnya perencanaan SDM dalam konteks strategi bisnis.","Mahasiswa mampu menganalisis kebutuhan SDM berdasarkan tren bisnis dan dinamika pasar tenaga kerja.","Mahasiswa mampu merancang strategi perencanaan SDM yang mencakup rekrutmen, pengembangan, dan retensi talenta.","Mahasiswa mampu mengintegrasikan perencanaan SDM dengan perencanaan organisasi dan manajemen kinerja.","Mahasiswa mampu menerapkan teknologi dan sistem informasi SDM dalam mendukung perencanaan SDM.","Mahasiswa mampu mengevaluasi dan merevisi strategi perencanaan SDM sesuai perubahan lingkungan internal dan eksternal.","Mahasiswa mampu menyusun laporan strategis dan menyajikan rekomendasi terkait perencanaan SDM secara profesional."]},{"kode":"MANJBP240817","nama":"Strategi Pemasaran Global","tujuan":"Pada mata kuliah ini, membekali mahasiswa dengan kemampuan untuk merancang dan mengimplementasikan strategi pemasaran yang efektif dalam konteks pasar global yang dinamis dan kompetitif.","cpmk":["Mahasiswa mampu menjelaskan konsep dasar dan tren terkini dalam pemasaran global.","Mahasiswa mampu menganalisis lingkungan pasar internasional dan perilaku konsumen global.","Mahasiswa mampu merancang strategi pemasaran yang adaptif terhadap perbedaan budaya, hukum, dan ekonomi antar negara.","Mahasiswa mampu mengembangkan rencana pemasaran global yang meliputi segmentasi, targeting, dan positioning internasional.","Mahasiswa mampu menerapkan strategi komunikasi dan distribusi yang efektif di pasar global.","Mahasiswa mampu mengevaluasi risiko dan peluang bisnis internasional serta merancang mitigasi yang tepat.","Mahasiswa mampu menyusun laporan strategi pemasaran global dan mempresentasikan secara profesional."]},{"kode":"MANJBP240917","nama":"Perilaku Konsumen dan Riset Pasar","tujuan":"Pada mata kuliah ini, membekali mahasiswa dengan pemahaman tentang perilaku konsumen serta metode riset pasar yang tepat untuk mendukung pengambilan keputusan pemasaran yang efektif.","cpmk":["Mahasiswa mampu menjelaskan faktor-faktor yang memengaruhi perilaku konsumen dalam konteks pasar modern.","Mahasiswa mampu merancang dan melaksanakan riset pasar dengan menggunakan metode kuantitatif dan kualitatif.","Mahasiswa mampu menganalisis data riset pasar untuk mengidentifikasi kebutuhan dan preferensi konsumen.","Mahasiswa mampu menginterpretasikan hasil riset pasar sebagai dasar pengembangan strategi pemasaran yang tepat sasaran."]},{"kode":"MANJBP241117","nama":"Manajemen Keuangan Internasional","tujuan":"Pada mata kuliah ini, membekali mahasiswa dengan pemahaman dan keterampilan dalam mengelola aspek keuangan dalam konteks internasional, termasuk risiko, investasi, dan pendanaan lintas negara.","cpmk":["Mahasiswa mampu menjelaskan konsep dasar dan mekanisme pasar keuangan internasional.","Mahasiswa mampu menganalisis risiko nilai tukar dan mengelola eksposur mata uang asing.","Mahasiswa mampu mengevaluasi alternatif sumber pendanaan internasional dan instrumen keuangan global.","Mahasiswa mampu merancang strategi investasi dan pembiayaan dalam konteks bisnis internasional.","Mahasiswa mampu menyusun laporan analisis keuangan internasional yang komprehensif dan komunikatif."]},{"kode":"MANJBP241217","nama":"Manajemen Risiko Keuangan","tujuan":"Pada mata kuliah ini, membekali mahasiswa dengan kemampuan untuk mengidentifikasi, menganalisis, dan mengelola berbagai jenis risiko keuangan yang dihadapi oleh organisasi dalam rangka menjaga stabilitas dan keberlanjutan bisnis.","cpmk":["Mahasiswa mampu menjelaskan jenis-jenis risiko keuangan seperti risiko pasar, kredit, likuiditas, dan operasional.","Mahasiswa mampu menganalisis sumber-sumber risiko keuangan menggunakan pendekatan kuantitatif dan kualitatif.","Mahasiswa mampu merancang strategi mitigasi risiko keuangan dengan menggunakan instrumen derivatif dan pendekatan manajemen portofolio.","Mahasiswa mampu mengevaluasi efektivitas sistem pengendalian risiko keuangan dalam organisasi.","Mahasiswa mampu menyusun laporan manajemen risiko keuangan secara sistematis dan menyampaikan rekomendasi strategis.","Mahasiswa mampu menerapkan prinsip tata kelola perusahaan yang baik (good corporate governance) dalam konteks manajemen risiko keuangan."]}];
+var JENIS=["Ijazah / transkrip (transfer sks)","Riwayat pekerjaan + rincian tugas","Sertifikat kompetensi","Sertifikat / lisensi jabatan","Foto pekerjaan + deskripsi","Buku harian / logbook","Lembar tugas / kerja","Dokumen analisis / perancangan","Catatan pelatihan di tempat kerja","Keanggotaan asosiasi profesi","Surat keterangan / referensi atasan","Penghargaan industri","Penilaian kinerja","Dokumen lain yang relevan"];
+var KEY="mm-rpl-evaluasi-v1",$=function(i){return document.getElementById(i)};
+var S={id:{},sesi:null,mk:[],bukti:[],nilai:{},pakai:{}};
+function api(fn){var a=[].slice.call(arguments,1);return new Promise(function(ok,no){google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){no(e&&e.message?e.message:String(e))})[fn].apply(null,a)})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function b64(file){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(",")[1])};r.onerror=no;r.readAsDataURL(file)})}
+var okExt=/\.(pdf|jpe?g|png|docx?)$/i;
+
+/* ---- mode switch ---- */
+if(MODE==="unggah"){$("isi").classList.add("hide");$("unggah").classList.remove("hide");$("tabUnggah").classList.add("on")}else{$("tabIsi").classList.add("on")}
+if(!$("dlWord").getAttribute("href")||$("dlWord").getAttribute("href").indexOf("http")!==0){$("dlWord").href="https://mm.uniku.ac.id/penerimaan/#berkas-rpl"}
+
+/* ---- ISI ONLINE ---- */
+var ids=["nama","ttl","hp","email","alamat"];
+D.forEach(function(m,i){$("mk").insertAdjacentHTML("beforeend",'<label><input type="checkbox" value="'+i+'"><span>'+esc(m.nama)+'<small>'+m.kode+' · 3 sks · '+m.cpmk.length+' capaian</small></span></label>')});
+ids.forEach(function(k){$(k).addEventListener("input",function(){S.id[k]=this.value;save();prog()})});
+$("mk").addEventListener("change",function(e){var i=+e.target.value;if(e.target.checked){if(S.mk.indexOf(i)<0)S.mk.push(i)}else S.mk=S.mk.filter(function(x){return x!==i});S.mk.sort(function(a,b){return a-b});e.target.parentNode.classList.toggle("on",e.target.checked);save();renderEv();prog()});
+
+function key(i,j){return i+"_"+j}
+function renderEv(){
+  var ev=$("ev");if(!S.mk.length){ev.innerHTML='<p class="msg">Centang mata kuliah di langkah 2 dulu.</p>';return}
+  var open={};ev.querySelectorAll("details[open]").forEach(function(d){open[d.dataset.i]=1});
+  var first=!ev.querySelector("details");
+  ev.innerHTML=S.mk.map(function(i,n){var m=D[i];return '<details class="ev" data-i="'+i+'" '+((open[i]||(first&&n===0))?"open":"")+'><summary>'+esc(m.nama)+'<span class="pg"></span></summary><div class="tool"><button type="button" class="lnk" data-all="'+i+'">Isi semua "Baik"</button></div>'+
+    m.cpmk.map(function(t,j){var k=key(i,j),v=S.nilai[k];return '<div class="cp'+(v===0||v===1?" has":"")+'" data-k="'+k+'"><p>'+(j+1)+'. '+esc(t)+'</p><div class="seg">'+["Sangat baik","Baik","Tidak pernah"].map(function(o,x){return '<label><input type="radio" name="r'+k+'" value="'+x+'"'+(v===x?" checked":"")+'><span>'+o+'</span></label>'}).join("")+'</div><div class="bk">'+bkHtml(k)+'</div></div>'}).join("")+'</details>'}).join("");
+  updPg();
+}
+function bkHtml(k){var ok=S.bukti.filter(function(b){return b.id});if(!ok.length)return '<span class="no">Unggah bukti di langkah 3 dulu.</span>';var p=S.pakai[k]||[];return '<span class="lb">Bukti:</span>'+ok.map(function(b){var on=p.indexOf(b.id)>=0;return '<label class="'+(on?"on":"")+'"><input type="checkbox" value="'+b.id+'"'+(on?" checked":"")+'><span title="'+esc(b.nama)+'">'+esc(b.nama)+'</span></label>'}).join("")}
+$("ev").addEventListener("change",function(e){var cp=e.target.closest(".cp");if(!cp)return;var k=cp.dataset.k;
+  if(e.target.type==="radio"){S.nilai[k]=+e.target.value;cp.classList.toggle("has",S.nilai[k]!==2);if(S.nilai[k]===2)delete S.pakai[k]}
+  else{var p=S.pakai[k]||[];if(e.target.checked)p.push(e.target.value);else p=p.filter(function(x){return x!==e.target.value});S.pakai[k]=p;e.target.parentNode.classList.toggle("on",e.target.checked)}
+  save();updPg();prog()});
+$("ev").addEventListener("click",function(e){var i=e.target.dataset&&e.target.dataset.all;if(i==null)return;D[i].cpmk.forEach(function(t,j){var k=key(i,j);if(S.nilai[k]==null)S.nilai[k]=1});save();renderEv();prog()});
+function cpOk(k){var v=S.nilai[k];if(v===2)return true;if(v===0||v===1)return (S.pakai[k]||[]).length>0;return false}
+function updPg(){document.querySelectorAll("#ev details").forEach(function(d){var i=+d.dataset.i,n=D[i].cpmk.length,c=0;for(var j=0;j<n;j++)if(cpOk(key(i,j)))c++;var pg=d.querySelector(".pg");pg.textContent=c+"/"+n+" lengkap";pg.classList.toggle("ok",c===n)})}
+
+/* uploads */
+function renderFl(){$("fl").innerHTML=S.bukti.map(function(b,n){return '<li data-n="'+n+'"><div><div class="nm">'+esc(b.nama)+'</div><div class="st'+(b.err?" er":"")+'">'+(b.err?esc(b.err):b.id?"Terunggah ✓":"Mengunggah…")+'</div></div><select data-n="'+n+'"><option value="">Jenis dokumen…</option>'+JENIS.map(function(j){return '<option'+(b.jenis===j?" selected":"")+'>'+j+'</option>'}).join("")+'</select><button type="button" class="x" data-del="'+n+'" aria-label="Hapus">×</button></li>'}).join("")}
+$("fl").addEventListener("change",function(e){if(e.target.tagName==="SELECT"){S.bukti[+e.target.dataset.n].jenis=e.target.value;save();prog()}});
+$("fl").addEventListener("click",function(e){var n=e.target.dataset&&e.target.dataset.del;if(n==null)return;var b=S.bukti.splice(+n,1)[0];if(b&&b.id)Object.keys(S.pakai).forEach(function(k){S.pakai[k]=S.pakai[k].filter(function(x){return x!==b.id})});save();renderFl();renderEv();prog()});
+function sesi(){if(S.sesi)return Promise.resolve(S.sesi);return api("mulai",{nama:S.id.nama}).then(function(r){S.sesi=r;save();return r})}
+$("files").addEventListener("change",function(){var fs=[].slice.call(this.files);this.value="";if(!(S.id.nama||"").trim()){$("upMsg").className="msg er";$("upMsg").textContent="Isi nama lengkap di langkah 1 dulu.";return}$("upMsg").textContent="";
+  var q=Promise.resolve();fs.forEach(function(f){var b={nama:f.name,jenis:""};S.bukti.push(b);
+    if(!okExt.test(f.name)){b.err="Jenis file tidak didukung";return}if(f.size>MAX){b.err="Lebih dari "+(MAX/1048576)+" MB";return}
+    q=q.then(function(){renderFl();return sesi()}).then(function(s){return b64(f).then(function(d){return api("unggah",s.id,s.token,f.name,f.type,d)})}).then(function(r){b.id=r.id;b.url=r.url}).catch(function(e){b.err="Gagal: "+e}).then(function(){save();renderFl();renderEv();prog()})});
+  renderFl();});
+
+function prog(){
+  var s1=["nama","hp","email"].every(function(k){return (S.id[k]||"").trim()});
+  var s2=S.mk.length>0,s3=S.bukti.some(function(b){return b.id})&&S.bukti.every(function(b){return b.err||!b.id||b.jenis}),tot=0,ok=0;
+  S.mk.forEach(function(i){D[i].cpmk.forEach(function(t,j){tot++;if(cpOk(key(i,j)))ok++})});
+  var s4=tot>0&&ok===tot,step=!s1?1:!s2?2:!s3?3:!s4?4:5;
+  var pct=Math.round(((s1?1:0)+(s2?1:0)+(s3?1:0)+(tot?ok/tot:0))/4*100);
+  $("barT").textContent=step<5?"Langkah "+step+" dari 5"+(step===4?" · "+ok+"/"+tot+" capaian":""):"Siap dikirim";$("barN").textContent=pct+"%";$("barP").style.width=pct+"%";
+  $("kirim").disabled=!(s1&&s2&&s3&&s4&&$("setuju").checked);
+  var h=[];if(!s1)h.push("lengkapi nama, HP, dan email");if(!s2)h.push("pilih minimal satu mata kuliah");if(!s3)h.push("unggah bukti dan pilih jenis dokumennya");if(s2&&!s4)h.push("lengkapi "+(tot-ok)+" capaian lagi");
+  $("kMsg").className="msg";$("kMsg").textContent=h.length?"Sebelum mengirim: "+h.join(", ")+".":"";
+}
+$("setuju").addEventListener("change",prog);
+$("kirim").addEventListener("click",function(){var btn=this;btn.disabled=true;btn.textContent="Mengirim…";
+  var byId={};S.bukti.forEach(function(b){if(b.id)byId[b.id]=b});
+  var data={jalur:"isi",identitas:S.id,bukti:S.bukti.filter(function(b){return b.id}).map(function(b){return{nama:b.nama,jenis:b.jenis,url:b.url}}),
+    mk:S.mk.map(function(i){return{kode:D[i].kode,nama:D[i].nama,capaian:D[i].cpmk.map(function(t,j){var k=key(i,j);return{teks:t,nilai:S.nilai[k],bukti:(S.pakai[k]||[]).map(function(x){return byId[x]?byId[x].nama+" ("+(byId[x].jenis||"-")+")":""}).filter(Boolean)}})}})};
+  api("kirim",S.sesi.id,S.sesi.token,data).then(function(r){try{localStorage.removeItem(KEY)}catch(e){}selesai(r.noReg)}).catch(function(e){btn.disabled=false;btn.textContent="Kirim evaluasi diri";$("kMsg").className="msg er";$("kMsg").textContent="Gagal mengirim: "+e+". Isian Anda tetap tersimpan, coba lagi."})});
+function selesai(no){$("isi").classList.add("hide");$("unggah").classList.add("hide");$("selesai").classList.remove("hide");$("noReg").textContent=no;window.scrollTo(0,0)}
+
+function restore(){ids.forEach(function(k){$(k).value=S.id[k]||""});$("mk").querySelectorAll("input").forEach(function(c){c.checked=S.mk.indexOf(+c.value)>=0;c.parentNode.classList.toggle("on",c.checked)});S.bukti=S.bukti.filter(function(b){return b.id});renderFl();renderEv();prog()}
+if(MODE!=="unggah"){var old=null;try{old=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(old&&old.id&&(old.id.nama||old.mk.length)){$("resume").classList.add("on");$("rsGo").onclick=function(){S=old;restore();$("resume").classList.remove("on")};$("rsNew").onclick=function(){localStorage.removeItem(KEY);$("resume").classList.remove("on")}}
+  prog()}
+
+/* ---- UNGGAH WORD ---- */
+var U=[];
+function uRender(){$("uFl").innerHTML=U.map(function(u,n){return '<li style="grid-template-columns:1fr auto"><div><div class="nm">'+esc(u.f.name)+'</div><div class="st'+(u.err?" er":"")+'">'+(u.err||u.st||"Siap diunggah")+'</div></div><button type="button" class="x" data-del="'+n+'">×</button></li>'}).join("");uCheck()}
+function uCheck(){$("uKirim").disabled=!($("uNama").value.trim()&&$("uHp").value.trim()&&$("uEmail").value.trim()&&U.some(function(u){return !u.err})&&$("uSetuju").checked)}
+["uNama","uHp","uEmail","uSetuju"].forEach(function(k){$(k).addEventListener("input",uCheck);$(k).addEventListener("change",uCheck)});
+$("uFiles").addEventListener("change",function(){[].slice.call(this.files).forEach(function(f){var u={f:f};if(!okExt.test(f.name))u.err="Jenis file tidak didukung";else if(f.size>MAX)u.err="Lebih dari "+(MAX/1048576)+" MB";U.push(u)});this.value="";uRender()});
+$("uFl").addEventListener("click",function(e){var n=e.target.dataset&&e.target.dataset.del;if(n!=null){U.splice(+n,1);uRender()}});
+$("uKirim").addEventListener("click",function(){var btn=this;btn.disabled=true;btn.textContent="Mengunggah…";var id={nama:$("uNama").value,hp:$("uHp").value,email:$("uEmail").value,ttl:$("uTtl").value},s;
+  api("mulai",id).then(function(r){s=r;var q=Promise.resolve();U.filter(function(u){return !u.err}).forEach(function(u){q=q.then(function(){u.st="Mengunggah…";uRender();return b64(u.f)}).then(function(d){return api("unggah",s.id,s.token,u.f.name,u.f.type,d)}).then(function(){u.st="Terunggah ✓";uRender()})});return q})
+  .then(function(){return api("kirim",s.id,s.token,{jalur:"unggah",identitas:id,mk:[],bukti:U.filter(function(u){return !u.err}).map(function(u){return{nama:u.f.name,jenis:""}})})}).then(function(r){selesai(r.noReg)})
+  .catch(function(e){btn.disabled=false;btn.textContent="Kirim berkas";$("uMsg").className="msg er";$("uMsg").textContent="Gagal: "+e+". Coba lagi."})});
+</script></body></html>
