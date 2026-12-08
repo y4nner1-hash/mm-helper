@@ -47,8 +47,8 @@
       q: { id: "Apa itu jalur RPL?", en: "What is the RPL pathway?" },
       k: { id: ["rpl", "rekognisi", "pembelajaran lampau", "1 tahun", "setahun", "satu tahun", "12 bulan", "pengalaman kerja", "portofolio", "cepat"],
            en: ["rpl", "recognition", "prior learning", "1 year", "one year", "12 months", "work experience", "portfolio", "fast", "quick"] },
-      a: { id: "<b>RPL (Rekognisi Pembelajaran Lampau)</b> mengakui pengalaman kerja Anda secara akademik.<ul><li>Masa studi: <b>12 bulan (3 semester)</b></li><li>Syarat: pengalaman kerja <b>minimal 5 tahun</b> + portofolio</li><li>UKT: ± Rp966 ribu/bulan</li></ul>",
-           en: "<b>RPL (Recognition of Prior Learning)</b> academically recognizes your work experience.<ul><li>Study period: <b>12 months (3 semesters)</b></li><li>Requirement: <b>at least 5 years</b> of work experience + portfolio</li><li>Tuition: ± IDR 966k/month</li></ul>" } },
+      a: { id: "<b>RPL (Rekognisi Pembelajaran Lampau)</b> mengakui pengalaman kerja Anda secara akademik.<ul><li>Masa studi: <b>12 bulan (3 semester)</b></li><li>Syarat: ijazah S1, lulus S1 minimal 2 tahun, pengalaman kerja <b>minimal 5 tahun</b></li><li>UKT: ± Rp966 ribu/bulan</li></ul><a href='/penerimaan/#berkas-rpl'>Formulir pendaftaran RPL</a>",
+           en: "<b>RPL (Recognition of Prior Learning)</b> academically recognizes your work experience.<ul><li>Study period: <b>12 months (3 semesters)</b></li><li>Requirements: bachelor's degree, at least 2 years since graduation, <b>at least 5 years</b> of work experience</li><li>Tuition: ± IDR 966k/month</li></ul><a href='/en/admission/#berkas-rpl'>RPL application forms</a>" } },
     { id: "reguler",
       q: { id: "Apa bedanya Reguler dan RPL?", en: "Regular vs RPL?" },
       k: { id: ["reguler", "regular", "beda", "perbedaan", "bandingkan", "jalur", "pilih jalur"],
@@ -145,6 +145,18 @@
            en: ["consult", "consultation", "talk to admissions", "speak to someone", "contact me", "call me back", "consultation form"] },
       a: { id: "Bisa! Isi formulir <a href='/penerimaan/#kontak'>Konsultasi PMB</a> di bagian bawah Beranda atau halaman Penerimaan: nama, nomor WhatsApp, dan jalur (Reguler/RPL). Tombol <b>Minta Konsultasi</b> langsung membuka WhatsApp tim PMB dengan pesan yang sudah terisi, dan data Anda tidak disimpan di situs. Atau chat langsung " + wa(WA1, "0877 2355 5665") + ". Layanan pendaftaran Rabu–Ahad, 08.00–16.00 WIB.",
            en: "Yes! Fill in the <a href='/en/admission/#kontak'>consultation form</a> at the bottom of the Home or Admission page: name, WhatsApp number, and pathway (Regular/RPL). The <b>Request a Consultation</b> button opens WhatsApp to the admissions team with a pre-filled message; nothing is stored on the site. Or message " + wa(WA1, "+62 877 2355 5665") + " directly. Registration service: Wednesday–Sunday, 08.00–16.00 WIB." } },
+    { id: "berkasrpl",
+      q: { id: "Formulir apa saja untuk daftar RPL?", en: "Which forms do RPL applicants need?" },
+      k: { id: ["formulir rpl", "form rpl", "berkas rpl", "dokumen rpl", "formulir pendaftaran rpl", "form pendaftaran rpl", "form 03.1", "form 031", "formulir permohonan", "permohonan rpl", "riwayat hidup", "daftar riwayat hidup", "cv rpl", "form 07", "unduh formulir", "download formulir", "formulir apa saja", "berkas apa saja", "lampiran rpl"],
+           en: ["rpl form", "rpl forms", "rpl documents", "application form rpl", "form 03.1", "cv form", "curriculum vitae", "form 07", "download form", "download forms", "which forms", "rpl attachments"] },
+      a: { id: "Pendaftar RPL menyiapkan <b>4 formulir</b>:<ol><li>Formulir Pendaftaran Sekolah Pascasarjana</li><li>Formulir Permohonan RPL (Form 03.1): centang mata kuliah yang diajukan</li><li>Daftar Riwayat Hidup (Form 07): pegawai tetap perlu tanda tangan atasan langsung</li><li>Evaluasi Diri RPL (Form 03.2): <b>bisa diisi online</b></li></ol>Lampiran: fotokopi ijazah S1 dan transkrip dilegalisir (SKL tidak diterima), KTP, Kartu Keluarga, pas foto, bukti bayar pendaftaran, dan bukti pendukung tiap capaian. <a href='/penerimaan/#berkas-rpl'>Unduh formulirnya di sini</a>",
+           en: "RPL applicants prepare <b>4 forms</b>:<ol><li>Graduate School Registration Form</li><li>RPL Application Form (Form 03.1): tick the courses you submit</li><li>Curriculum Vitae (Form 07): permanent employees need their supervisor's signature</li><li>RPL Self-Evaluation (Form 03.2): <b>can be completed online</b></li></ol>Attachments: legalised copies of your bachelor's certificate and transcript (graduation letters not accepted), ID card, family card, photos, proof of registration fee, and evidence for each outcome. <a href='/en/admission/#berkas-rpl'>Download the forms here</a>" } },
+    { id: "evaluasidiri",
+      q: { id: "Bagaimana mengisi Evaluasi Diri RPL?", en: "How do I complete the RPL Self-Evaluation?" },
+      k: { id: ["evaluasi diri", "form evaluasi", "formulir evaluasi", "form 03.2", "form 032", "asesmen mandiri", "penilaian diri", "isi online", "unggah bukti", "upload bukti", "kirim bukti", "portofolio", "bukti rpl", "capaian pembelajaran", "cpmk", "form word"],
+           en: ["self evaluation", "self-evaluation", "self assessment", "form 03.2", "upload evidence", "submit evidence", "evidence", "portfolio", "learning outcomes", "fill in online"] },
+      a: { id: "Evaluasi Diri (Form 03.2) adalah penilaian mandiri atas capaian tiap mata kuliah yang Anda ajukan lewat RPL, disertai bukti.<ul><li><b>Isi online</b> (±15–25 menit): pilih mata kuliah, unggah bukti sekali, lalu nilai tiap capaian: Sangat baik, Baik, atau Tidak pernah</li><li>Isian tersimpan otomatis di perangkat Anda, bisa dilanjutkan nanti</li><li>Bila lebih nyaman, unduh versi Word, isi di laptop, lalu unggah</li></ul>File PDF, JPG, PNG, atau Word maks. 10 MB per file. Tanpa login dan tanpa biaya. Bukti diverifikasi asesor: valid, autentik, terkini, dan memadai. <a href='/penerimaan/#berkas-rpl'>Buka Evaluasi Diri</a>",
+           en: "The Self-Evaluation (Form 03.2) is your own rating of each learning outcome of the courses you submit for RPL, with supporting evidence.<ul><li><b>Fill in online</b> (about 15–25 minutes): choose your courses, upload evidence once, then rate each outcome: Very good, Good, or Never</li><li>Your answers are saved on your device, so you can continue later</li><li>Prefer Word? Download it, fill it in on a laptop, then upload it</li></ul>PDF, JPG, PNG or Word files up to 10 MB each. No login, no cost. Assessors check that evidence is valid, authentic, current and sufficient. <a href='/en/admission/#berkas-rpl'>Open the Self-Evaluation</a>" } },
     { id: "visimisi",
       q: { id: "Apa visi dan misi MM?", en: "What are the vision and mission?" },
       k: { id: ["visi", "misi", "tujuan prodi", "visi misi", "2035", "cita-cita"],
@@ -420,7 +432,8 @@
           : "<b>Regular</b>: for bachelor's graduates from any field, " + esc(s.reg || "-") + ", tuition ± " + esc(p.cur(b.reg)) + "/month.<br><b>RPL</b>: requires " + esc(s.syaratRpl || "work experience") + ", " + esc(s.rpl || "-") + ", tuition ± " + esc(p.cur(b.rpl)) + "/month.<br>Both use hybrid classes (online & on campus).");
         setA("rpl", (id ? "<b>RPL (Rekognisi Pembelajaran Lampau)</b> mengakui pengalaman kerja Anda secara akademik." : "<b>RPL (Recognition of Prior Learning)</b> academically recognizes your work experience.") +
           "<ul><li>" + (id ? "Masa studi" : "Study period") + ": <b>" + esc(s.rpl || "-") + "</b></li>" + (s.syaratRpl ? "<li>" + (id ? "Syarat" : "Requirement") + ": " + esc(s.syaratRpl) + "</li>" : "") +
-          "<li>" + (id ? "UKT" : "Tuition") + ": ± " + esc(p.cur(b.rpl)) + p.mon + "</li></ul>");
+          "<li>" + (id ? "UKT" : "Tuition") + ": ± " + esc(p.cur(b.rpl)) + p.mon + "</li></ul>" +
+          (id ? "<a href='/penerimaan/#berkas-rpl'>Formulir pendaftaran RPL</a>" : "<a href='/en/admission/#berkas-rpl'>RPL application forms</a>"));
       }
     }
     if (d.pmb) setA("jadwalpmb", (id ? "Jadwal PMB:" : "Admission schedule:") + "<ul>" + d.pmb.map(function (g) {
@@ -491,8 +504,8 @@
 
   var CHIPS = ["biaya", "rpl", "syarat", "jadwalpmb", "jadwalkuliah", "kurikulum", "tugasakhir", "dosen", "alumni", "kerjasama", "berita", "kontak"];
   var CHIP_LABEL = EN
-    ? { biaya: "💰 Tuition", rpl: "⚡ RPL, 1 year", syarat: "📋 Requirements", jadwalpmb: "📅 Admission dates", jadwalkuliah: "🕒 Class schedule", kurikulum: "📚 Curriculum", tugasakhir: "🎓 Final project", dosen: "👩‍🏫 Lecturers", alumni: "📈 Alumni", kerjasama: "🌏 Partnerships", berita: "📰 Latest news", kontak: "📞 Contact" }
-    : { biaya: "💰 Biaya kuliah", rpl: "⚡ RPL 1 tahun", syarat: "📋 Syarat daftar", jadwalpmb: "📅 Jadwal PMB", jadwalkuliah: "🕒 Jadwal kuliah", kurikulum: "📚 Kurikulum", tugasakhir: "🎓 Tugas akhir", dosen: "👩‍🏫 Dosen", alumni: "📈 Alumni", kerjasama: "🌏 Kerja sama", berita: "📰 Berita terbaru", kontak: "📞 Kontak" };
+    ? { biaya: "💰 Tuition", rpl: "⚡ RPL, 1 year", berkasrpl: "📝 RPL forms", evaluasidiri: "✅ Self-evaluation", syarat: "📋 Requirements", jadwalpmb: "📅 Admission dates", jadwalkuliah: "🕒 Class schedule", kurikulum: "📚 Curriculum", tugasakhir: "🎓 Final project", dosen: "👩‍🏫 Lecturers", alumni: "📈 Alumni", kerjasama: "🌏 Partnerships", berita: "📰 Latest news", kontak: "📞 Contact" }
+    : { biaya: "💰 Biaya kuliah", rpl: "⚡ RPL 1 tahun", berkasrpl: "📝 Formulir RPL", evaluasidiri: "✅ Evaluasi Diri", syarat: "📋 Syarat daftar", jadwalpmb: "📅 Jadwal PMB", jadwalkuliah: "🕒 Jadwal kuliah", kurikulum: "📚 Kurikulum", tugasakhir: "🎓 Tugas akhir", dosen: "👩‍🏫 Dosen", alumni: "📈 Alumni", kerjasama: "🌏 Kerja sama", berita: "📰 Berita terbaru", kontak: "📞 Kontak" };
   var GREETS = EN ? ["hi", "hello", "hey", "good morning", "good afternoon", "good evening"] : ["halo", "hai", "hi", "hello", "assalamualaikum", "pagi", "siang", "sore", "malam", "permisi"];
   var THANKS = EN ? ["thanks", "thank you", "thx", "cheers"] : ["terima kasih", "makasih", "thanks", "trims", "thx", "nuhun"];
 
