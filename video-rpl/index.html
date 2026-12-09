@@ -1,0 +1,287 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Daftar RPL MM UNIKU</title><style>
+@font-face{font-family:P;font-weight:500;src:url(poppins-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(poppins-latin-600-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(poppins-latin-700-normal.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(poppins-latin-900-normal.woff2)}
+:root{--mk:#3E2A20;--mo:#6B4A3A;--br:#A8703F;--bl:#D3A06C;--cr:#F4EADB;--c2:#FBF6EE;--tx:#3E2A20}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:P}
+#st{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(1200px 900px at 80% 10%,#FFF8EC,var(--cr) 60%,#EBDCC6);color:var(--tx)}
+.sc{position:absolute;inset:0;visibility:hidden}
+.dark{background:linear-gradient(180deg,var(--mo),var(--mk))}
+.sw1{position:absolute;left:-300px;right:-300px;height:560px;background:var(--mo);transform:rotate(-12deg)}
+.sw2{position:absolute;left:-300px;right:-300px;height:60px;background:var(--bl);transform:rotate(-12deg)}
+.logo{position:absolute;top:120px;left:70px;display:flex;align-items:center;gap:22px;z-index:6}
+.logo b{font-weight:900;font-size:76px;letter-spacing:-6px;color:var(--mk);font-style:italic}
+.logo b i{color:var(--br)}
+.logo span{border-left:3px solid var(--br);padding-left:20px;font-size:26px;line-height:1.25;font-weight:600;color:var(--mo)}
+.logo.lt b{color:var(--c2)}.logo.lt b i{color:var(--bl)}.logo.lt span{color:var(--cr)}
+.chip{display:flex;align-items:center;gap:20px;background:#fff;border:2px solid #E2D2BA;border-radius:999px;padding:16px 28px;font-size:38px;font-weight:700}
+.chip i{width:60px;height:60px;border-radius:50%;background:var(--mk);color:var(--bl);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px;flex:none}
+.card{background:var(--c2);border-radius:44px;box-shadow:0 24px 60px rgba(62,42,32,.18);border:2px solid #EADCC6}
+.badge{width:120px;height:120px;border-radius:50%;background:var(--mk);color:var(--bl);font-weight:900;font-size:68px;display:flex;align-items:center;justify-content:center;border:6px solid var(--bl);flex:none}
+.mk{position:absolute;z-index:2;filter:drop-shadow(0 20px 30px rgba(62,42,32,.25))}
+.head{position:absolute;top:330px;left:80px;right:80px;display:flex;gap:30px;align-items:center;z-index:3}
+.head h2{font-size:68px;font-weight:900;line-height:1.08}
+.head h2 span{color:var(--br)}
+/* progres langkah */
+#prog{position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center;gap:0;z-index:7;visibility:hidden}
+#prog .d{width:66px;height:66px;border-radius:50%;background:var(--c2);border:4px solid var(--bl);color:var(--mo);font-weight:900;font-size:32px;display:flex;align-items:center;justify-content:center}
+#prog .d.on{background:var(--mk);color:var(--bl)}
+#prog .l{width:120px;height:6px;background:#E2D2BA;margin-top:30px;position:relative}
+#prog .l b{position:absolute;inset:0;background:var(--br);transform-origin:left;transform:scaleX(0)}
+/* subtitle */
+#sub{position:absolute;left:70px;right:70px;bottom:250px;text-align:center;font-size:38px;font-weight:700;color:var(--c2);background:rgba(40,27,20,.88);padding:20px 28px;border-radius:22px;line-height:1.35;z-index:20;visibility:hidden}
+#wipe{position:absolute;left:-400px;right:-400px;height:2600px;top:2200px;transform:rotate(-12deg);z-index:30;pointer-events:none}
+#wipe i{display:block;height:80px;background:var(--bl)}
+#wipe b{display:block;height:2440px;background:var(--mo)}
+#wipe u{display:block;height:80px;background:var(--br)}
+/* laptop */
+.lap{position:absolute;top:660px;left:90px;right:90px;height:560px;background:#2B201A;border-radius:34px 34px 10px 10px;padding:24px}
+.lap .scr{background:#fff;height:100%;border-radius:16px;padding:34px 44px;position:relative;overflow:hidden}
+.dots{display:flex;gap:12px;margin-bottom:28px}.dots i{width:22px;height:22px;border-radius:50%;background:#E3B3A0}.dots i:nth-child(2){background:var(--bl)}.dots i:nth-child(3){background:#B9C9A8}
+.btn{display:inline-block;background:var(--br);color:#fff;font-size:42px;font-weight:800;padding:20px 50px;border-radius:999px}
+.cur{position:absolute;font-size:84px;z-index:4}
+/* berkas */
+.form{position:absolute;width:560px;height:300px;background:#fff;border-radius:24px;box-shadow:0 18px 40px rgba(62,42,32,.2);padding:30px 34px;border:2px solid #EADCC6}
+.form b{display:block;font-size:34px;font-weight:800;line-height:1.15}
+.form small{display:block;font-size:24px;color:var(--br);font-weight:800;letter-spacing:.08em;margin-bottom:10px}
+.form i{display:block;height:14px;border-radius:7px;background:#EFE4D2;margin-top:16px}
+.folder{position:absolute;left:180px;top:870px;width:720px;height:440px;z-index:3}
+.folder .bk{position:absolute;inset:0;top:40px;background:var(--br);border-radius:30px}
+.folder .tab{position:absolute;left:0;top:0;width:280px;height:90px;background:var(--br);border-radius:30px 30px 0 0}
+.folder .fr{position:absolute;left:0;right:0;bottom:0;height:300px;background:var(--bl);border-radius:30px;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;color:var(--mk);font-style:italic;box-shadow:0 -6px 0 rgba(0,0,0,.05)}
+/* ponsel */
+.ph{position:absolute;left:270px;top:560px;width:540px;height:860px;background:#2B201A;border-radius:70px;padding:22px;box-shadow:0 30px 70px rgba(62,42,32,.35)}
+.ph .scr{background:var(--c2);height:100%;border-radius:52px;padding:70px 36px 30px;overflow:hidden}
+.ph h4{font-size:40px;font-weight:900}.ph p{font-size:24px;color:var(--mo);font-weight:600;margin:4px 0 22px}
+.row{display:flex;align-items:center;gap:18px;background:#fff;border:2px solid #EADCC6;border-radius:20px;padding:18px 20px;margin-bottom:16px}
+.row .ck{width:46px;height:46px;border-radius:12px;border:3px solid var(--bl);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:30px}
+.row .ck.on{background:var(--br);border-color:var(--br)}
+.row span{display:block;height:14px;border-radius:7px;background:#EFE4D2;flex:1}
+.up{margin-top:22px;background:var(--mk);color:var(--bl);text-align:center;font-size:32px;font-weight:800;padding:22px;border-radius:999px}
+.save{position:absolute;right:120px;top:600px;background:#fff;border:2px solid #EADCC6;border-radius:999px;padding:12px 24px;font-size:28px;font-weight:800;color:var(--br);box-shadow:0 10px 24px rgba(62,42,32,.15);z-index:4}
+.side{position:absolute;display:flex;flex-direction:column;gap:18px;z-index:4}
+.side .chip{font-size:29px;padding:12px 24px 12px 14px;box-shadow:0 10px 24px rgba(62,42,32,.15)}
+.side .chip i{width:50px;height:50px;font-size:26px}
+</style></head><body><div id="st">
+
+<!-- 1 hook -->
+<section class="sc" id="s1">
+ <div class="sw1" style="top:1180px"></div><div class="sw2" style="top:1130px"></div>
+ <div class="logo"><b>M<i>M</i></b><span>Magister Manajemen<br>Universitas Kuningan</span></div>
+ <img class="mk" src="maskot-tunjuk.png" style="left:40px;top:300px;width:1000px">
+ <div class="pn" style="position:absolute;z-index:3;left:60px;right:60px;top:830px;background:var(--mk);border-radius:40px;padding:46px 60px 100px;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.25)">
+  <div class="t1" style="font-size:110px;font-weight:900;color:var(--c2);line-height:1;font-style:italic">Mau daftar</div>
+  <div class="t2" style="font-size:230px;font-weight:900;color:var(--bl);line-height:.95;font-style:italic;letter-spacing:-6px">RPL?</div>
+ </div>
+ <div class="gp" style="position:absolute;z-index:4;left:360px;top:1270px;background:var(--br);color:var(--c2);font-size:96px;font-weight:900;font-style:italic;padding:6px 60px 14px;border-radius:24px;transform:rotate(-6deg);box-shadow:0 18px 40px rgba(0,0,0,.25)">Gampang!</div>
+</section>
+
+<!-- 2 syarat + 3 langkah -->
+<section class="sc" id="s2">
+ <div class="sw1" style="top:1520px"></div>
+ <div class="logo"><b>M<i>M</i></b><span>Magister Manajemen<br>Universitas Kuningan</span></div>
+ <div class="ttl" style="position:absolute;top:330px;left:80px;font-size:64px;font-weight:800;line-height:1.05;z-index:3">Cukup<br><span class="n3" style="display:inline-block;font-size:200px;color:var(--br);font-weight:900;font-style:italic">3</span><br><span style="font-size:96px;font-weight:900">Langkah</span></div>
+ <img class="mk" src="maskot-tiga.png" style="right:-30px;top:290px;width:640px">
+ <div class="card cd" style="position:absolute;z-index:3;left:70px;right:70px;top:960px;padding:44px 50px;display:grid;gap:24px">
+  <div style="font-size:30px;font-weight:800;letter-spacing:.14em;color:var(--br)">SYARAT RPL</div>
+  <div class="chip"><i>🎓</i>Ijazah S1</div>
+  <div class="chip"><i>📅</i>Lulus S1 minimal 2 tahun</div>
+  <div class="chip"><i>💼</i>Pengalaman kerja min. 5 tahun</div>
+ </div>
+</section>
+
+<!-- 3 langkah 1 -->
+<section class="sc" id="s3">
+ <div class="head"><div class="badge">1</div><h2>Daftar online di<br><span>PMB UNIKU</span></h2></div>
+ <div class="lap"><div class="scr">
+  <div class="dots"><i></i><i></i><i></i></div>
+  <div style="font-size:64px;font-weight:900;color:var(--mk)">PMB UNIKU</div>
+  <div class="prg" style="font-size:36px;font-weight:600;color:var(--mo);margin:8px 0 34px">Program: <b class="mm">Magister Manajemen</b></div>
+  <div class="btn">Daftar Sekarang</div>
+  <div class="cur" style="left:380px;top:330px">👆</div>
+ </div></div>
+ <div style="position:absolute;top:1200px;left:40px;right:40px;height:36px;background:#5A4336;border-radius:0 0 40px 40px"></div>
+ <div class="url" style="position:absolute;top:1300px;left:0;right:0;display:flex;justify-content:center"><div class="chip" style="background:var(--mk);color:var(--c2);border:0">🌐 pmb.uniku.ac.id</div></div>
+</section>
+
+<!-- 4 langkah 2 -->
+<section class="sc" id="s4">
+ <div class="head"><div class="badge">2</div><h2>Siapkan<br><span>berkas</span></h2></div>
+ <div class="form f1" style="left:120px;top:600px;transform:rotate(-6deg)"><small>FORMULIR</small><b>Pendaftaran Sekolah Pascasarjana</b><i></i><i style="width:70%"></i></div>
+ <div class="form f2" style="left:400px;top:640px;transform:rotate(4deg)"><small>FORM 03.1</small><b>Permohonan RPL</b><i></i><i style="width:60%"></i><i style="width:80%"></i></div>
+ <div class="form f3" style="left:260px;top:700px;transform:rotate(-1deg)"><small>FORM 07</small><b>Daftar Riwayat Hidup</b><i></i><i style="width:75%"></i></div>
+ <div class="folder"><div class="tab"></div><div class="bk"></div><div class="fr">Berkas RPL</div></div>
+ <div class="side lam" style="left:0;right:0;top:1340px;flex-direction:row;flex-wrap:wrap;justify-content:center;padding:0 60px">
+  <div class="chip"><i>📜</i>Ijazah &amp; transkrip legalisir</div>
+  <div class="chip"><i>🪪</i>KTP &amp; KK</div>
+  <div class="chip"><i>📷</i>Pas foto</div>
+ </div>
+</section>
+
+<!-- 5 langkah 3 -->
+<section class="sc" id="s5">
+ <div class="head"><div class="badge">3</div><h2>Isi Evaluasi Diri<br><span>online</span></h2></div>
+ <div class="ph"><div class="scr">
+  <h4>Evaluasi Diri RPL</h4><p>Capaian mata kuliah yang diajukan</p>
+  <div class="row"><div class="ck">✓</div><span></span></div>
+  <div class="row"><div class="ck">✓</div><span style="flex:.8"></span></div>
+  <div class="row"><div class="ck">✓</div><span></span></div>
+  <div class="row"><div class="ck">✓</div><span style="flex:.7"></span></div>
+  <div class="up">⬆ Unggah bukti</div>
+ </div></div>
+ <div class="side s5c" style="left:80px;top:1450px">
+  <div class="chip"><i>⏱</i>±15–25 menit</div>
+ </div>
+ <div class="side s5d" style="right:80px;top:1450px">
+  <div class="chip"><i>💾</i>Tersimpan otomatis</div>
+ </div>
+</section>
+
+<!-- 6 biaya -->
+<section class="sc" id="s6">
+ <div class="sw1" style="top:-300px"></div><div class="sw2" style="top:250px"></div>
+ <div class="b1" style="position:absolute;top:350px;left:0;right:0;text-align:center">
+  <div style="font-size:52px;font-weight:700;color:var(--mo)">Kuliah selesai dalam</div>
+  <div style="font-size:220px;font-weight:900;font-style:italic;line-height:.95;color:var(--mk)">12 <span style="color:var(--br)">Bulan</span></div>
+ </div>
+ <div class="card b2" style="position:absolute;left:80px;right:80px;top:730px;padding:56px 50px;text-align:center">
+  <div style="font-size:34px;font-weight:800;letter-spacing:.12em;color:var(--br)">TOTAL BIAYA KULIAH RPL</div>
+  <div style="font-size:124px;font-weight:900;color:var(--mk);letter-spacing:-3px;margin:6px 0 20px">Rp<span class="num">21.550.000</span></div>
+  <div class="ang" style="display:inline-block;background:var(--br);color:var(--c2);font-size:58px;font-weight:900;font-style:italic;padding:8px 50px 14px;border-radius:999px;transform:rotate(-3deg)">bisa diangsur</div>
+ </div>
+ <div class="b3" style="position:absolute;left:170px;right:170px;top:1210px;background:var(--mk);color:var(--c2);border-radius:30px;padding:30px 40px;text-align:center;font-size:40px;font-weight:700;line-height:1.3">Gelombang 1 ditutup<br><span style="color:var(--bl);font-size:62px;font-weight:900">26 Februari 2027</span></div>
+</section>
+
+<!-- 7 penutup -->
+<section class="sc dark" id="s7">
+ <div class="logo lt"><b>M<i>M</i></b><span>Magister Manajemen<br>Universitas Kuningan</span></div>
+ <div class="c1" style="position:absolute;left:0;right:0;top:290px;text-align:center;font-size:58px;font-weight:800;color:var(--c2);line-height:1.2">Semua langkahnya<br>ada di <span style="color:var(--bl)">satu halaman</span></div>
+ <img class="mk" src="maskot-jempol.png" style="left:90px;top:420px;width:900px">
+ <div style="position:absolute;z-index:3;left:70px;right:70px;top:970px;display:grid;gap:20px">
+  <div class="c2" style="background:var(--bl);color:var(--mk);border-radius:999px;padding:24px;text-align:center;font-size:52px;font-weight:900">mm.uniku.ac.id/penerimaan</div>
+  <div class="card c3" style="display:flex;align-items:center;gap:26px;padding:24px 34px;border-radius:30px">
+   <div class="badge" style="width:92px;height:92px;font-size:42px;border-width:4px">🎧</div>
+   <div style="font-size:36px;font-weight:700;line-height:1.25">Ada pertanyaan?<br><span style="color:var(--br);font-weight:900">Tanya Help Desk MM</span> di web</div>
+  </div>
+  <div class="card c4" style="display:flex;align-items:center;gap:26px;padding:24px 34px;border-radius:30px">
+   <div class="badge" style="width:92px;height:92px;font-size:42px;border-width:4px">✆</div>
+   <div style="font-size:36px;font-weight:700;line-height:1.25">WhatsApp PMB<br><span style="color:var(--br);font-weight:900;font-size:50px">0877 2355 5665</span></div>
+  </div>
+ </div>
+ <div class="c5" style="position:absolute;left:0;right:0;top:225px;text-align:center;color:var(--bl);font-size:30px;font-weight:700">Terakreditasi Baik Sekali · LAMEMBA</div>
+</section>
+
+<div id="prog"><div class="d">1</div><div class="l"><b></b></div><div class="d">2</div><div class="l"><b></b></div><div class="d">3</div></div>
+<div id="sub"></div>
+<div id="wipe"><i></i><b></b><u></u></div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+// Durasi tiap klip narasi (detik) - diisi dari file suara
+var VO=window.VO||[3.6,6.2,4.4,4.3,6.0,8.4,8.6];
+var LEAD=0.4,GAP=0.45,TAIL=2.4;
+var S=[],t=LEAD;for(var i=0;i<VO.length;i++){S.push(+t.toFixed(3));t+=VO[i]+GAP}
+var END=+(S[6]+VO[6]+TAIL).toFixed(3);
+// subtitle per adegan, dibagi per kalimat (waktu proporsional jumlah huruf)
+var SUB=[
+ ["Mau daftar jalur RPL di Magister Manajemen UNIKU?","Gampang, kok."],
+ ["Syaratnya: ijazah S1, lulus minimal dua tahun,","dan pengalaman kerja lima tahun.","Sisanya, cukup tiga langkah."],
+ ["Satu, buat akun dan daftar online di PMB UNIKU.","Pilih Magister Manajemen."],
+ ["Dua, unduh formulirnya,","lalu siapkan ijazah, transkrip, dan lampirannya."],
+ ["Tiga, isi Evaluasi Diri secara online.","Sekitar 15 sampai 25 menit, tersimpan otomatis."],
+ ["Kuliah dua belas bulan.","Total biayanya Rp21.550.000, dan bisa diangsur.","Gelombang satu ditutup 26 Februari."],
+ ["Semua langkahnya ada di satu halaman:","mm.uniku.ac.id, menu Penerimaan.","Ada pertanyaan? Tanya Help Desk MM, atau WhatsApp kami."]
+];
+var cues=[];
+SUB.forEach(function(parts,i){var tot=parts.join('').length,tt=S[i];parts.forEach(function(p){var d=VO[i]*p.length/tot;cues.push([tt,tt+d+(p===parts[parts.length-1]?GAP*0.8:0),p]);tt+=d})});
+var subEl=document.getElementById('sub');
+function setSub(t){var c=null;for(var k=0;k<cues.length;k++){if(t>=cues[k][0]&&t<cues[k][1]){c=cues[k];break}}
+ if(c){if(subEl.textContent!==c[2])subEl.textContent=c[2];subEl.style.visibility='visible'}else subEl.style.visibility='hidden'}
+
+var tl=gsap.timeline({paused:true});
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+function show(id,at){tl.set('#'+id,{visibility:'visible'},at)}
+function hide(id,at){tl.set('#'+id,{visibility:'hidden'},at)}
+function wipe(at){ // transisi menyapu dari bawah ke atas; ganti adegan di tengah
+ tl.fromTo('#wipe',{top:2200},{top:-2900,duration:0.9,ease:'power2.inOut'},at-0.45);
+}
+// adegan 1
+show('s1',0);
+tl.from('#s1 .logo',{y:-40,opacity:0,duration:.5},0.1)
+  .from('#s1 .mk',{y:300,opacity:0,duration:.8,ease:'back.out(1.4)'},0.15)
+  .from('#s1 .pn',{x:-1100,duration:.6,ease:'power3.out'},0.55)
+  .from('#s1 .t2',{scale:0,transformOrigin:'20% 60%',duration:.5,ease:'back.out(2)'},0.9)
+  .from('#s1 .gp',{scale:0,rotation:-30,duration:.5,ease:'back.out(2.2)'},S[0]+VO[0]*0.62)
+  .from('#s1 .sw1,#s1 .sw2',{x:-1400,duration:.7,ease:'power2.out'},0.2);
+tl.to('#s1 .mk',{y:-14,duration:1.1,yoyo:true,repeat:3,ease:'sine.inOut'},1.0);
+// adegan 2
+wipe(S[1]-0.1); hide('s1',S[1]-0.1); show('s2',S[1]-0.1);
+var a=S[1];
+tl.from('#s2 .ttl',{x:-500,opacity:0,duration:.6,ease:'power3.out'},a+0.2)
+  .from('#s2 .mk',{x:500,opacity:0,duration:.7,ease:'back.out(1.3)'},a+0.3)
+  .from('#s2 .cd',{y:400,opacity:0,duration:.6,ease:'power3.out'},a+0.5);
+$$('#s2 .chip').forEach(function(c,k){tl.from(c,{x:-80,opacity:0,duration:.4,ease:'back.out(2)'},a+VO[1]*[0.06,0.22,0.38][k]+0.3)});
+tl.from('#s2 .n3',{scale:3,opacity:0,duration:.5,ease:'back.out(2)'},a+VO[1]*0.8)
+  .to('#s2 .mk',{y:-14,duration:1,yoyo:true,repeat:5,ease:'sine.inOut'},a+1);
+// adegan 3-5 + progres
+wipe(S[2]-0.1); hide('s2',S[2]-0.1); show('s3',S[2]-0.1); tl.set('#prog',{visibility:'visible'},S[2]-0.1);
+var D=$$('#prog .d'),L=$$('#prog .l b');
+tl.from('#prog',{y:-60,opacity:0,duration:.4},S[2]+0.1).set(D[0],{attr:{class:'d on'}},S[2]+0.1);
+a=S[2];
+tl.from('#s3 .badge',{scale:0,rotation:-90,duration:.5,ease:'back.out(2)'},a+0.15)
+  .from('#s3 h2',{x:200,opacity:0,duration:.5},a+0.25)
+  .from('#s3 .lap',{y:600,opacity:0,duration:.7,ease:'power3.out'},a+0.35)
+  .from('#s3 .url',{scale:0,duration:.4,ease:'back.out(2)'},a+1.2)
+  .from('#s3 .cur',{x:300,y:200,opacity:0,duration:.7,ease:'power2.out'},a+VO[2]*0.45)
+  .to('#s3 .btn',{scale:.92,duration:.12,yoyo:true,repeat:1},a+VO[2]*0.45+0.7)
+  .to('#s3 .mm',{backgroundColor:'#F3E3C8',duration:.3},a+VO[2]*0.7);
+wipe(S[3]-0.1); hide('s3',S[3]-0.1); show('s4',S[3]-0.1);
+a=S[3];
+tl.to(L[0],{scaleX:1,duration:.5},a).set(D[1],{attr:{class:'d on'}},a+0.45)
+  .from('#s4 .badge',{scale:0,rotation:-90,duration:.5,ease:'back.out(2)'},a+0.15)
+  .from('#s4 h2',{x:200,opacity:0,duration:.5},a+0.25)
+  .from('#s4 .folder',{y:700,duration:.6,ease:'power3.out'},a+0.3)
+  .from('#s4 .f1',{y:-900,rotation:-30,duration:.5,ease:'power2.out'},a+0.6)
+  .from('#s4 .f2',{y:-900,rotation:30,duration:.5,ease:'power2.out'},a+0.85)
+  .from('#s4 .f3',{y:-900,rotation:-10,duration:.5,ease:'power2.out'},a+1.1);
+$$('#s4 .lam .chip').forEach(function(c,k){tl.from(c,{y:60,opacity:0,duration:.4,ease:'back.out(2)'},a+VO[3]*0.45+k*0.35)});
+wipe(S[4]-0.1); hide('s4',S[4]-0.1); show('s5',S[4]-0.1);
+a=S[4];
+tl.to(L[1],{scaleX:1,duration:.5},a).set(D[2],{attr:{class:'d on'}},a+0.45)
+  .from('#s5 .badge',{scale:0,rotation:-90,duration:.5,ease:'back.out(2)'},a+0.15)
+  .from('#s5 h2',{x:200,opacity:0,duration:.5},a+0.25)
+  .from('#s5 .ph',{y:900,rotation:8,duration:.7,ease:'power3.out'},a+0.3);
+$$('#s5 .ck').forEach(function(c,k){tl.set(c,{attr:{class:'ck on'}},a+1.1+k*0.35).from(c,{scale:.4,duration:.25,ease:'back.out(3)'},a+1.1+k*0.35)});
+tl.to('#s5 .up',{scale:1.06,duration:.2,yoyo:true,repeat:1},a+2.7)
+  .from('#s5 .s5c',{x:-600,opacity:0,duration:.5,ease:'back.out(1.6)'},a+VO[4]*0.5)
+  .from('#s5 .s5d',{x:600,opacity:0,duration:.5,ease:'back.out(1.6)'},a+VO[4]*0.75);
+// adegan 6
+wipe(S[5]-0.1); hide('s5',S[5]-0.1); tl.set('#prog',{visibility:'hidden'},S[5]-0.1); show('s6',S[5]-0.1);
+a=S[5];
+tl.from('#s6 .sw1,#s6 .sw2',{x:1400,duration:.6},a)
+  .from('#s6 .b1',{scale:.5,opacity:0,duration:.6,ease:'back.out(1.8)'},a+0.2)
+  .from('#s6 .b2',{y:500,opacity:0,duration:.6,ease:'power3.out'},a+VO[5]*0.1);
+var ctr={v:0};tl.to(ctr,{v:21550000,duration:1.2,ease:'power2.out',onUpdate:function(){$('#s6 .num').textContent=Math.round(ctr.v/1000)*1000>0?(Math.round(ctr.v/50000)*50000).toLocaleString('id-ID'):'0'}},a+VO[5]*0.1+0.3);
+tl.set('#s6 .num',{textContent:'21.550.000'},a+VO[5]*0.1+1.55)
+  .from('#s6 .ang',{scale:0,rotation:-20,duration:.5,ease:'back.out(2.4)'},a+VO[5]*0.5)
+  .from('#s6 .b3',{y:300,opacity:0,duration:.5,ease:'power3.out'},a+VO[5]*0.72);
+// adegan 7
+wipe(S[6]-0.1); hide('s6',S[6]-0.1); show('s7',S[6]-0.1);
+a=S[6];
+tl.from('#s7 .logo',{y:-40,opacity:0,duration:.5},a+0.1)
+  .from('#s7 .c1',{y:-60,opacity:0,duration:.5},a+0.2)
+  .from('#s7 .mk',{y:400,opacity:0,duration:.8,ease:'back.out(1.4)'},a+0.3)
+  .from('#s7 .c2',{scale:0,duration:.5,ease:'back.out(2)'},a+VO[6]*0.25)
+  .from('#s7 .c3',{x:-1000,duration:.5,ease:'power3.out'},a+VO[6]*0.55)
+  .from('#s7 .c4',{x:1000,duration:.5,ease:'power3.out'},a+VO[6]*0.8)
+  .from('#s7 .c5',{opacity:0,duration:.6},a+VO[6]*0.9)
+  .to('#s7 .mk',{y:-14,duration:1,yoyo:true,repeat:7,ease:'sine.inOut'},a+1.2);
+tl.set({},{},END);
+window.__END=END;window.__S=S;
+window.__seek=function(t){tl.seek(t,false);setSub(t)};
+// pratinjau di browser
+if(!/render/.test(location.search)){var t0=performance.now();(function loop(){var t=((performance.now()-t0)/1000)%END;window.__seek(t);requestAnimationFrame(loop)})()}
+</script></body></html>
