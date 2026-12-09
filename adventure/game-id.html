@@ -1,0 +1,212 @@
+<!-- MM ADVENTURE START -->
+<div id="mmadv" data-img="img/" aria-live="polite">
+  <div class="mma-top">
+    <div class="mma-brand"><span class="mma-dot"></span>Hybrid Adventure <b>MM UNIKU</b></div>
+    <ol class="mma-steps" aria-label="Kemajuan"><li class="on">Tujuan</li><li>Jelajah</li><li>Kasus</li><li>Hasil</li></ol>
+  </div>
+  <div class="mma-stage">
+    <div class="mma-hero"><img class="mma-masc" alt="Maskot MM UNIKU" src=""><span class="mma-shadow"></span></div>
+    <div class="mma-panel"></div>
+  </div>
+  <p class="mma-foot">Permainan pengenalan program, bukan bagian dari seleksi penerimaan. Tidak ada data pribadi yang diminta.</p>
+</div>
+<style>
+#mmadv{--g:#C9A23F;--gd:#8A6A1F;--c:#231E15;--cr:#FAF6EC;--ln:#E8DDC3;--mut:#6B604C;font-family:"Plus Jakarta Sans","Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--c);background:radial-gradient(1200px 500px at 15% 0%,#fff 0%,var(--cr) 55%,#F3EAD3 100%);border-radius:28px;padding:22px clamp(16px,3vw,36px) 16px;max-width:1120px;margin:24px auto;box-shadow:0 30px 60px -30px rgba(35,30,21,.35);overflow:hidden;overflow:clip;position:relative;box-sizing:border-box}
+#mmadv *{box-sizing:border-box}
+#mmadv:before{content:"";position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,63,.22),transparent 70%);pointer-events:none}
+#mmadv .mma-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+#mmadv .mma-brand{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px}
+#mmadv .mma-brand b{color:var(--c)}
+#mmadv .mma-dot{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(201,162,63,.25)}
+#mmadv .mma-steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;counter-reset:s}
+#mmadv .mma-steps li{counter-increment:s;font-size:12px;font-weight:700;padding:6px 10px 6px 6px;border-radius:999px;background:#fff;border:1px solid var(--ln);color:#A39678;display:flex;align-items:center;gap:6px}
+#mmadv .mma-steps li:before{content:counter(s);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--ln);color:#fff;font-size:11px}
+#mmadv .mma-steps li.on{color:var(--c);border-color:var(--g)}
+#mmadv .mma-steps li.on:before{background:var(--g);color:var(--c)}
+#mmadv .mma-steps li.done:before{content:"✓";background:var(--c);color:var(--g)}
+#mmadv .mma-stage{display:grid;grid-template-columns:minmax(180px,30%) 1fr;gap:clamp(12px,3vw,40px);align-items:end;min-height:520px}
+#mmadv .mma-hero{position:relative;align-self:end;display:flex;justify-content:center;padding-bottom:8px}
+#mmadv .mma-masc{height:min(470px,62vh);width:auto;max-width:100%;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 18px 18px rgba(35,30,21,.18));animation:mmaIn .55s cubic-bezier(.2,.9,.3,1.2) both,mmaBob 3.6s ease-in-out .6s infinite}
+#mmadv .mma-shadow{position:absolute;bottom:4px;left:50%;width:62%;height:18px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(35,30,21,.28),transparent 70%)}
+@keyframes mmaIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes mmaBob{50%{transform:translateY(-6px)}}
+#mmadv .mma-panel{align-self:center;animation:mmaUp .45s ease both}
+@keyframes mmaUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#mmadv .mma-say{position:relative;background:#fff;border:1px solid var(--ln);border-radius:22px;padding:18px 22px;font-size:clamp(16px,1.6vw,19px);line-height:1.55;box-shadow:0 14px 30px -22px rgba(35,30,21,.5);margin-bottom:16px}
+#mmadv .mma-say:before{content:"";position:absolute;left:-9px;bottom:26px;width:16px;height:16px;background:#fff;border-left:1px solid var(--ln);border-bottom:1px solid var(--ln);transform:rotate(45deg)}
+#mmadv .mma-say small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gd);margin-bottom:4px}
+#mmadv h2.mma-h{font-size:clamp(24px,3vw,38px);line-height:1.15;margin:0 0 6px;font-weight:800;letter-spacing:-.01em;color:var(--c)}
+#mmadv h2.mma-h em{font-style:normal;color:var(--gd)}
+#mmadv .mma-sub{color:var(--mut);margin:0 0 16px;font-size:15px;line-height:1.55}
+#mmadv .mma-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mmadv .mma-opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--ln);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.4;font-weight:600;transition:transform .15s,border-color .15s,box-shadow .15s}
+#mmadv .mma-opt:hover,#mmadv .mma-opt:focus-visible{border-color:var(--g);transform:translateY(-2px);box-shadow:0 12px 24px -16px rgba(138,106,31,.6)}
+#mmadv .mma-opt .mma-ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--cr);display:grid;place-items:center;font-size:18px}
+#mmadv .mma-opt span small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:2px}
+#mmadv .mma-opt.ok{border-color:#3C8A55;background:#F2FAF4}
+#mmadv .mma-opt.no{border-color:#C9A23F;background:#FFF9EA;opacity:.85}
+#mmadv .mma-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--c);color:#F4E3B5;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;transition:transform .15s,background .15s}
+#mmadv .mma-btn:hover,#mmadv .mma-btn:focus-visible{background:#000;transform:translateY(-1px)}
+#mmadv .mma-btn.gold{background:var(--g);color:var(--c)}
+#mmadv .mma-btn.gold:hover{background:#D9B452}
+#mmadv .mma-btn.line{background:transparent;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+#mmadv .mma-btn[disabled]{opacity:.4;pointer-events:none}
+#mmadv .mma-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+#mmadv .mma-map{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;border-radius:22px;background:#231E15;background-image:radial-gradient(rgba(201,164,106,.18) 1px,transparent 1px);background-size:18px 18px}
+#mmadv .mma-spot{all:unset;cursor:pointer;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#3A3122 center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(201,164,106,.35);transition:transform .2s}
+#mmadv .mma-spot:hover,#mmadv .mma-spot:focus-visible{transform:scale(1.025);box-shadow:inset 0 0 0 2px var(--g)}
+#mmadv .mma-spot:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,30,21,.05) 30%,rgba(35,30,21,.88))}
+#mmadv .mma-spot b{position:absolute;left:12px;bottom:10px;z-index:2;color:#fff;font-size:15px;line-height:1.2}
+#mmadv .mma-spot b small{display:block;color:#C9A46A;font-weight:600;font-size:12px}
+#mmadv .mma-pin{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border-radius:50%;background:var(--g);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:14px;animation:mmaPulse 1.8s ease-out infinite}
+#mmadv .mma-spot.seen .mma-pin{background:#fff;animation:none}
+@keyframes mmaPulse{0%{box-shadow:0 0 0 0 rgba(201,162,63,.7)}100%{box-shadow:0 0 0 14px rgba(201,162,63,0)}}
+#mmadv .mma-spot.hd{background:linear-gradient(135deg,#3A3122,#231E15)}
+#mmadv .mma-spot.hd i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:44px;opacity:.9}
+#mmadv .mma-prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin-top:12px}
+#mmadv .mma-bar{flex:1;height:8px;border-radius:9px;background:var(--ln);overflow:hidden}
+#mmadv .mma-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gd),var(--g));transition:width .4s}
+#mmadv .mma-card{background:#fff;border:1px solid var(--ln);border-radius:22px;overflow:hidden;box-shadow:0 20px 40px -28px rgba(35,30,21,.6)}
+#mmadv .mma-card figure{margin:0;position:relative}
+#mmadv .mma-card figure img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover}
+#mmadv .mma-card figcaption{position:absolute;left:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(35,30,21,.7);padding:3px 8px;border-radius:6px}
+#mmadv .mma-card .mma-in{padding:16px 20px 18px}
+#mmadv .mma-card h3{margin:0 0 8px;font-size:20px}
+#mmadv .mma-card ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+#mmadv .mma-card li{position:relative;padding-left:22px;font-size:15px;line-height:1.5}
+#mmadv .mma-card li:before{content:"";position:absolute;left:3px;top:.55em;width:9px;height:9px;border-radius:3px;background:var(--g);transform:rotate(45deg)}
+#mmadv .mma-note{font-size:13px;color:var(--mut);background:var(--cr);border-radius:12px;padding:9px 12px;margin-top:10px;line-height:1.5}
+#mmadv .mma-badges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+#mmadv .mma-badge{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#F4E3B5;border-radius:999px;padding:6px 12px 6px 6px;font-size:13px;font-weight:700;animation:mmaPop .5s cubic-bezier(.2,.9,.3,1.4) both}
+#mmadv .mma-badge i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-size:13px}
+@keyframes mmaPop{from{transform:scale(.5);opacity:0}}
+#mmadv .mma-result{background:#231E15;color:#F4ECD8;border-radius:22px;padding:20px 22px;position:relative;overflow:hidden}
+#mmadv .mma-result:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:28px solid rgba(201,162,63,.15)}
+#mmadv .mma-result small{color:#C9A46A;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+#mmadv .mma-result h3{font-size:clamp(22px,2.6vw,30px);margin:4px 0 6px;color:#fff}
+#mmadv .mma-result p{margin:0;line-height:1.55;font-size:15px;color:#E9DFC7}
+#mmadv .mma-foot{font-size:12px;color:#A39678;text-align:center;margin:14px 0 0}
+#mmadv .mma-toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:9;background:var(--c);color:#F4E3B5;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;animation:mmaPop .4s both;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media (max-width:760px){
+ #mmadv{border-radius:20px;margin:12px 8px;padding:14px 14px 12px}
+ #mmadv .mma-steps li{font-size:0;padding:4px}
+ #mmadv .mma-steps li:before{font-size:11px}
+ #mmadv .mma-stage{grid-template-columns:1fr;min-height:0;gap:0}
+ #mmadv .mma-hero{order:0;justify-content:flex-start;height:150px;margin-bottom:-10px;padding:0 0 0 6px}
+ #mmadv .mma-masc{height:150px}
+ #mmadv .mma-shadow{left:60px;width:90px;transform:none}
+ #mmadv .mma-say{margin-left:0}
+ #mmadv .mma-say:before{left:34px;top:-9px;bottom:auto;border:0;border-left:1px solid var(--ln);border-top:1px solid var(--ln)}
+ #mmadv .mma-opts{grid-template-columns:1fr}
+ #mmadv .mma-map{gap:8px;padding:8px}
+ #mmadv .mma-spot b{font-size:13px;left:9px;bottom:7px}
+ #mmadv .mma-btn{padding:12px 18px}
+ #mmadv .mma-row .mma-btn{flex:1 1 auto;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){#mmadv *{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function(){
+var R=document.getElementById('mmadv'); if(!R||R.dataset.ready) return; R.dataset.ready=1;
+var IMG=R.getAttribute('data-img')||'', M=R.querySelector('.mma-masc'), P=R.querySelector('.mma-panel'), ST=R.querySelectorAll('.mma-steps li');
+var S={goal:null,seen:{},caseOk:false,badges:[]};
+function T(n,p){try{if(window.gtag)window.gtag('event','adv_'+n,p||{});}catch(e){}}
+function pose(n){M.style.animation='none';M.offsetHeight;M.style.animation='';M.src=IMG+n+'.webp';M.alt='Maskot MM UNIKU ('+n+')';}
+function step(i){ST.forEach(function(li,k){li.className=k<i?'done':(k===i?'on':'');});}
+function show(h){P.style.animation='none';P.offsetHeight;P.style.animation='';P.innerHTML=h;var f=P.querySelector('button');if(f&&window.matchMedia('(min-width:761px)').matches)try{f.focus({preventScroll:true});}catch(e){}}
+function on(sel,fn){P.querySelectorAll(sel).forEach(function(b){b.addEventListener('click',function(){fn(b);});});}
+function badge(id,ic,label){if(S.badges.some(function(b){return b.id===id}))return;S.badges.push({id:id,ic:ic,label:label});var t=document.createElement('div');t.className='mma-toast';t.textContent=ic+' Lencana baru: '+label;R.appendChild(t);setTimeout(function(){t.remove();},2200);T('lencana',{lencana:id});}
+function top(){R.scrollTop=0;var y=R.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)R.scrollIntoView({behavior:'smooth',block:'start'});}
+
+var GOALS=[
+ {id:'karier',ic:'📈',t:'Naik karier',d:'Promosi dan peran yang lebih strategis'},
+ {id:'bisnis',ic:'🏪',t:'Membesarkan usaha',d:'Bisnis sendiri atau keluarga'},
+ {id:'pemimpin',ic:'🧭',t:'Menjadi pemimpin',d:'Memimpin tim dan perubahan'},
+ {id:'akademik',ic:'📚',t:'Mendalami ilmu',d:'Riset, mengajar, atau konsultan'}];
+
+function s1(){step(0);pose('sambut');show(
+ '<div class="mma-say"><small>MM_helper</small>Halo! Saya pemandu perjalananmu di Magister Manajemen UNIKU. Sekitar 3 menit, 4 langkah, dan semua jawabanmu tidak disimpan.</div>'+
+ '<h2 class="mma-h">Apa yang ingin kamu <em>capai</em>?</h2><p class="mma-sub">Pilih satu. Ceritanya akan menyesuaikan.</p>'+
+ '<div class="mma-opts">'+GOALS.map(function(g){return '<button class="mma-opt" data-g="'+g.id+'"><span class="mma-ic">'+g.ic+'</span><span>'+g.t+'<small>'+g.d+'</small></span></button>';}).join('')+'</div>');
+ on('[data-g]',function(b){S.goal=b.getAttribute('data-g');T('tujuan',{tujuan:S.goal});s2();});
+ T('mulai');}
+
+var SPOTS={
+ kelas:{n:'Kelas Hybrid',s:'Kuliah sambil bekerja',img:'foto-kelas',cap:'International Workshop 2026, 15 Nov 2026',pose:'tablet',
+  say:'Banyak mahasiswa kami tetap bekerja. Karena itu kelasnya hybrid dan dijadwalkan di akhir pekan.',
+  li:['Kuliah hybrid, daring dan luring','Jumat 14.00–18.30 WIB, Sabtu dan Minggu 08.00–15.30 WIB','54 SKS dengan sistem pembelajaran terintegrasi','3 konsentrasi: Manajemen SDM, Pemasaran, dan Keuangan'],
+  link:['/program/','Lihat kurikulum']},
+ rpl:{n:'Jalur RPL',s:'Pengalaman kerja dihargai',img:'foto-rpl',cap:'FGD RPL, 2 Des 2026',pose:'tunjuk',
+  say:'Pengalaman kerjamu bisa diakui sebagai bagian dari studi lewat Rekognisi Pembelajaran Lampau.',
+  li:['Masa studi 12 bulan','Syarat: pengalaman kerja minimal 5 tahun dan lulus S1 minimal 2 tahun','Ijazah S1 wajib dilampirkan','Tesis tetap wajib'],
+  note:'Kelayakan RPL diputuskan oleh tim asesor setelah berkas diperiksa.',link:['/penerimaan/#berkas-rpl','Lihat berkas RPL']},
+ tesis:{n:'Riset & Tugas Akhir',s:'5 pilihan bentuk',img:'foto-tesis',cap:'Sidang tesis, 30 Okt 2026',pose:'jalan',
+  say:'Di Jalur Reguler, tugas akhir tidak harus tesis. Ada lima bentuk yang bisa dipilih sesuai pedoman.',
+  li:['Tesis','Publikasi ilmiah','Karya atau prototipe','Proyek pemberdayaan masyarakat','Prestasi lomba akademik'],
+  note:'Setiap bentuk punya syarat sendiri. Untuk Jalur RPL, tesis tetap wajib.',link:['/program/#pedoman-tugas-akhir','Baca pedoman']},
+ help:{n:'Help Desk',s:'Tanya kapan saja',img:null,pose:'headset',
+  say:'Ada yang belum jelas? MM_helper siap menjawab di pojok kanan bawah setiap halaman web ini.',
+  li:['Tanya biaya, jadwal, syarat, atau jalur yang cocok','Percakapan disimpan tanpa identitas','Layanan pendaftaran di kampus Rabu–Minggu, 08.00–16.00 WIB'],
+  helpdesk:1}};
+var ORDER=['kelas','rpl','tesis','help'];
+
+function s2(){step(1);pose('tunjuk');var n=Object.keys(S.seen).length;show(
+ '<div class="mma-say"><small>Jelajah</small>Klik setiap titik di peta untuk melihat isinya. Buka minimal 2 titik untuk lanjut, atau semuanya untuk lencana Penjelajah.</div>'+
+ '<div class="mma-map">'+ORDER.map(function(k){var s=SPOTS[k];return '<button class="mma-spot'+(s.img?'':' hd')+(S.seen[k]?' seen':'')+'" data-s="'+k+'"'+(s.img?' style="background-image:url('+IMG+s.img+'.webp)"':'')+'>'+(s.img?'':'<i>🎧</i>')+'<span class="mma-pin">'+(S.seen[k]?'✓':'+')+'</span><b>'+s.n+'<small>'+s.s+'</small></b></button>';}).join('')+'</div>'+
+ '<div class="mma-prog"><span>'+n+'/4 titik</span><span class="mma-bar"><i style="width:'+(n*25)+'%"></i></span><button class="mma-btn gold" data-next'+(n<2?' disabled':'')+'>Lanjut →</button></div>');
+ on('[data-s]',function(b){spot(b.getAttribute('data-s'));});
+ on('[data-next]',function(){s3();});}
+
+function spot(k){var s=SPOTS[k];S.seen[k]=1;pose(s.pose);T('titik',{titik:k});
+ if(Object.keys(S.seen).length===4)badge('penjelajah','🧭','Penjelajah');
+ show('<div class="mma-say"><small>'+s.n+'</small>'+s.say+'</div><div class="mma-card">'+
+ (s.img?'<figure><img src="'+IMG+s.img+'.webp" alt="'+s.cap+'" loading="lazy"><figcaption>'+s.cap+'</figcaption></figure>':'')+
+ '<div class="mma-in"><ul>'+s.li.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+(s.note?'<div class="mma-note">'+s.note+'</div>':'')+'</div></div>'+
+ '<div class="mma-row"><button class="mma-btn" data-back>← Kembali ke peta</button>'+
+ (s.helpdesk?'<button class="mma-btn line" data-hd>Coba tanya MM_helper</button>':'<a class="mma-btn line" href="'+s.link[0]+'" target="_blank" rel="noopener" data-lk>'+s.link[1]+' ↗</a>')+'</div>');
+ on('[data-back]',function(){s2();top();});
+ on('[data-hd]',function(){helpdesk('titik');});
+ P.querySelectorAll('[data-lk]').forEach(function(a){a.addEventListener('click',function(){T('tautan',{ke:a.getAttribute('href')});});});
+ top();}
+
+function helpdesk(from){T('cta',{ke:'helpdesk',dari:from});var l=document.querySelector('.mmh-launch');if(l){l.click();}else{location.href='/?tanya=1';}}
+
+var CASE={q:'Kedai kopi milik Bu Rina di Kuningan mulai sepi sejak kafe waralaba buka di dekatnya. Omzet turun 20% dalam tiga bulan. Sebagai manajernya, apa langkah pertamamu?',
+ o:[{t:'Turunkan harga sampai lebih murah dari pesaing',f:'Perang harga menggerus margin, dan pesaing besar biasanya lebih tahan lama. Harga boleh disesuaikan, tapi bukan langkah pertama.',ok:0},
+    {t:'Pelajari dulu data pelanggan: siapa yang pindah, kenapa, dan apa keunggulan kedai yang tidak dimiliki pesaing',f:'Tepat. Keputusan yang baik dimulai dari diagnosis. Setelah tahu alasannya, kedai bisa membangun keunggulan yang sulit ditiru, misalnya rasa lokal, layanan personal, atau komunitas.',ok:1},
+    {t:'Pasang iklan besar-besaran di media sosial',f:'Promosi tanpa tahu masalahnya berisiko membuang anggaran. Kalau pelanggan pergi karena pengalaman di kedai, iklan tidak menyelesaikannya.',ok:0}]};
+
+function s3(){step(2);pose('pikir');show(
+ '<div class="mma-say"><small>Kasus manajemen</small>'+CASE.q+'</div>'+
+ '<div class="mma-opts" style="grid-template-columns:1fr">'+CASE.o.map(function(o,i){return '<button class="mma-opt" data-o="'+i+'"><span class="mma-ic">'+'ABC'[i]+'</span><span>'+o.t+'</span></button>';}).join('')+'</div><div class="mma-fb"></div>');
+ on('[data-o]',function(b){var i=+b.getAttribute('data-o'),o=CASE.o[i];T('kasus',{jawaban:'ABC'[i],tepat:o.ok});
+  P.querySelectorAll('[data-o]').forEach(function(x){x.disabled=true;x.style.pointerEvents='none';var j=+x.getAttribute('data-o');if(CASE.o[j].ok)x.classList.add('ok');else if(j===i)x.classList.add('no');});
+  if(o.ok){S.caseOk=true;pose('jempol');badge('strategis','♟️','Ahli Strategi');}
+  P.querySelector('.mma-fb').innerHTML='<div class="mma-say" style="margin-top:14px"><small>'+(o.ok?'Keputusan bagus':'Pertimbangkan lagi')+'</small>'+o.f+(o.ok?'':' Jawaban yang paling kuat ditandai hijau.')+' <br><span style="color:var(--mut);font-size:14px">Cara berpikir seperti ini dilatih di MM lewat studi kasus dan Kuliah Lapangan.</span></div><div class="mma-row"><button class="mma-btn gold" data-next>Lihat hasil →</button></div>';
+  on('[data-next]',function(){s4();});
+  var n=P.querySelector('[data-next]');if(n)try{n.focus({preventScroll:true});}catch(e){} });
+ top();}
+
+var PROF={karier:['Profesional yang Naik Kelas','Kamu mencari bekal untuk peran yang lebih strategis. Konsentrasi Manajemen SDM atau Keuangan bisa jadi titik awal yang kuat.'],
+ bisnis:['Wirausaha Strategis','Kamu ingin usaha tumbuh dengan keputusan yang terukur. Konsentrasi Manajemen Pemasaran atau Keuangan dekat dengan kebutuhanmu.'],
+ pemimpin:['Pemimpin Perubahan','Kamu ingin menggerakkan orang dan organisasi. Konsentrasi Manajemen SDM membahas kepemimpinan dan pengelolaan tim.'],
+ akademik:['Peneliti Manajemen','Kamu tertarik pada ilmu dan riset. Pilihan tugas akhir seperti tesis atau publikasi ilmiah cocok untuk arah ini.']};
+
+function s4(){step(3);pose('toga');badge('pemimpin','🎓','Calon Magister');var p=PROF[S.goal||'karier'];T('selesai',{tujuan:S.goal,titik:Object.keys(S.seen).length,kasus:S.caseOk});
+ show('<div class="mma-result"><small>Profil perjalananmu</small><h3>'+p[0]+'</h3><p>'+p[1]+'</p>'+
+ '<div class="mma-badges">'+S.badges.map(function(b){return '<span class="mma-badge"><i>'+b.ic+'</i>'+b.label+'</span>';}).join('')+'</div></div>'+
+ '<div class="mma-say" style="margin-top:14px"><small>Satu pertanyaan terakhir</small>Sudah bekerja minimal 5 tahun dan lulus S1 minimal 2 tahun lalu?<div class="mma-row" style="margin-top:10px"><button class="mma-btn line" data-p="rpl">Ya, sudah</button><button class="mma-btn line" data-p="reg">Belum</button></div><div class="mma-path"></div></div>'+
+ '<div class="mma-row"><a class="mma-btn gold" href="/penerimaan/#daftar" data-c="daftar">Daftar dalam 3 langkah</a><button class="mma-btn" data-hd>Tanya Help Desk</button><a class="mma-btn line" href="/penerimaan/#kontak" data-c="konsultasi">Konsultasi via WhatsApp</a></div>'+
+ '<div class="mma-row" style="margin-top:8px"><button class="mma-btn line" data-again style="font-size:13px;padding:9px 16px">↺ Main lagi</button></div>');
+ on('[data-p]',function(b){var r=b.getAttribute('data-p');T('jalur',{jalur:r});P.querySelectorAll('[data-p]').forEach(function(x){x.style.background=x===b?'var(--c)':'';x.style.color=x===b?'#F4E3B5':'';});
+  P.querySelector('.mma-path').innerHTML='<div class="mma-note" style="background:#FFF7E2;margin-top:12px">'+(r==='rpl'?'<b>Jalur RPL</b> mungkin cocok: 12 bulan, tesis tetap wajib. Ini bukan jaminan. Kelayakan diputuskan tim asesor setelah berkas diperiksa.':'<b>Jalur Reguler</b> cocok untukmu: mulai 18 bulan, untuk lulusan S1 dari semua bidang, dengan 5 pilihan bentuk tugas akhir.')+'</div>';});
+ P.querySelectorAll('[data-c]').forEach(function(a){a.addEventListener('click',function(){T('cta',{ke:a.getAttribute('data-c'),dari:'hasil'});});});
+ on('[data-hd]',function(){helpdesk('hasil');});
+ on('[data-again]',function(){S={goal:null,seen:{},caseOk:false,badges:[]};T('ulang');s1();top();});
+ top();}
+
+['sambut','tunjuk','pikir','headset','tablet','jalan','jempol','toga'].forEach(function(n){var i=new Image();i.src=IMG+n+'.webp';});
+s1();
+})();
+</script>
+<!-- MM ADVENTURE END -->
