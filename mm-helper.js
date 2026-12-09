@@ -145,6 +145,12 @@
            en: ["contact", "phone", "call", "number", "whatsapp", "wa", "email", "address", "location", "where", "campus", "instagram", "social media", "youtube", "tiktok", "follow"] },
       a: { id: "📍 Kampus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan<br>☎️ (0232) 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WA " + wa(WA1, "0877 2355 5665") + " · " + wa(WA2, "0877 2438 3301") + "<br>📱 Medsos MM UNIKU: <a href='https://www.youtube.com/@MM_UNIKU' target='_blank' rel='noopener'>YouTube @MM_UNIKU</a> · <a href='https://www.instagram.com/mm_uniku/' target='_blank' rel='noopener'>Instagram @mm_uniku</a> · <a href='https://www.tiktok.com/@mm_uniku' target='_blank' rel='noopener'>TikTok @mm_uniku</a><br>Pascasarjana: Instagram & TikTok pascasarjana_uniku · Facebook Pascasarjana UNIKU",
            en: "📍 Campus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan, West Java, Indonesia<br>☎️ +62 232 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WhatsApp " + wa(WA1, "+62 877 2355 5665") + " · " + wa(WA2, "+62 877 2438 3301") + "<br>📱 MM UNIKU social media: <a href='https://www.youtube.com/@MM_UNIKU' target='_blank' rel='noopener'>YouTube @MM_UNIKU</a> · <a href='https://www.instagram.com/mm_uniku/' target='_blank' rel='noopener'>Instagram @mm_uniku</a> · <a href='https://www.tiktok.com/@mm_uniku' target='_blank' rel='noopener'>TikTok @mm_uniku</a>" } },
+    { id: "game",
+      q: { id: "Ada game MM?", en: "Is there an MM game?" },
+      k: { id: ["game", "gim", "permainan", "main game", "mainan", "simulasi kuliah", "petualangan", "adventure", "lorong"],
+           en: ["game", "play", "adventure", "simulation"] },
+      a: { id: "Sebelum bertanya, mau main dulu? 🎮 Game 3 menit ini menunjukkan alur kuliah sampai wisuda.<br><b>Anda sekarang di posisi mana: baru lulus S1, sedang meniti karier, atau sudah lama bekerja?</b> Jalani gamenya, lalu lihat jalur yang paling pas: Reguler atau RPL.<div class='mmh-chips mmh-game'><a class='mmh-chip' href='/adventure/?posisi=baru' data-pos='baru'>Baru lulus S1</a><a class='mmh-chip' href='/adventure/?posisi=karier' data-pos='karier'>Sedang meniti karier</a><a class='mmh-chip' href='/adventure/?posisi=lama' data-pos='lama'>Sudah lama bekerja</a></div>",
+           en: "Before you ask, want to play first? 🎮 This 3-minute game (in Indonesian) walks you through study life up to graduation.<div class='mmh-chips mmh-game'><a class='mmh-chip' href='/adventure/' data-pos=''>Play the game</a></div>" } },
     { id: "konsultasi",
       q: { id: "Bisa konsultasi dengan tim PMB?", en: "Can I talk to the admissions team?" },
       k: { id: ["konsultasi", "konsul", "konsultasi pmb", "ngobrol dengan tim", "bicara dengan tim", "tanya langsung", "minta dihubungi", "dihubungi", "dihubungin", "formulir konsultasi", "hubungi saya"],
@@ -561,7 +567,7 @@
     { re: /(kan ada kamu|kenapa (tanya|nanya) tim|ngapain (tanya|nanya) tim|kok (suruh )?(tanya|nanya) tim)/, a: ["Betul, saya siap bantu 24 jam 😊 Tapi untuk hal yang belum ada di data saya, tim PMB lebih tahu, karena saya tidak mau mengarang jawaban. Coba tanyakan lagi dengan kalimat lain, atau pilih topik:"], all: true, pri: true },
     { re: /(asyik banget|asik banget|seru juga|lucu juga|kocak)/, a: ["Hehe, terima kasih 😄 Saya terus belajar biar makin asyik. Kalau ada jawaban yang belum pas, tulis saja dengan kalimat lain ya."] },
     { re: /(buah apa|buah buah apa|hewan apa|binatang apa|sayur apa|kenapa ayam|tebak tebakan|tebakan dong|main tebak)/, a: ["Wah, tebak-tebakan! Saya angkat tangan dulu 😅 Apa jawabannya? Gantian ya: <b>manajer apa yang paling sabar?</b> Manajer risiko, karena selalu siap menghadapi kemungkinan terburuk 😄", "Hmm, saya menyerah 🙈 Kasih tahu jawabannya dong! Gantian: <b>kenapa mahasiswa MM jago main catur?</b> Karena tiap langkah selalu pakai strategi ♟️😄"] },
-    { re: /^ (bosan|bosen|bosan ah|bosen ah|bete|gabut|suntuk) $/, a: ["Bosan? Sini saya hibur 😄 Mau pantun, tebak-tebakan, atau lelucon manajemen? Tinggal ketik saja!", "Gabut ya? Coba ketik \"pantun dong\" atau \"lelucon dong\", dijamin minimal senyum tipis 😁"] },
+    { re: /^ (bosan|bosen|bosan ah|bosen ah|bete|gabut|suntuk) $/, a: ["Bosan? Sini saya hibur 😄 Mau pantun, tebak-tebakan, lelucon manajemen, atau main game MM 3 menit?", "Gabut ya? Coba ketik \"pantun dong\" atau \"lelucon dong\", atau main game MM sebentar 🎮"], go: ["game"] },
     { re: /(pantun)/, a: ["Buah mangga buah kedondong,<br>Dimakan sambil duduk di taman.<br>Ayo daftar MM dong,<br>Biar jadi manajer idaman 😄", "Pergi ke Kuningan naik delman,<br>Pulangnya bawa tape ketan.<br>Ingin karier makin mapan,<br>Kuliah MM jangan ditahan-tahan 🎓", "Ke pasar beli kain batik,<br>Pulangnya mampir minum kopi.<br>Ilmu manajemen sungguh menarik,<br>Bikin karier makin berseri ✨", "Burung pipit terbang ke dahan,<br>Hinggap sebentar di pohon jati.<br>Kuliah sambil kerja bukan beban,<br>Akhir pekan belajar, hari kerja berbakti 💼", "Air jernih di Telaga Remis,<br>Ikan berenang di sela batu.<br>Kalau ingin jadi manajer yang strategis,<br>Ayo ke MM UNIKU 😄"], go: ["syarat", "jadwalpmb"] },
     { re: /(jomblo|jomlo|pacar|gebetan|jodoh|cinta|sayang kamu|naksir|baper|kangen|mantan|nikah sama|pdkt|taaruf)/, a: ["Hati saya sudah terpaut pada brosur PMB 💛 Tapi tenang, di kelas MM banyak yang ketemu relasi baru, minimal relasi bisnis 😄", "Status saya: setia pada FAQ 😄 Kalau Anda, mau setia pada rencana karier? Saya bantu mulai dari sini."], go: ["alumni", "kerjasama"] },
     { re: /(capek|cape|lelah|stres|stress|pusing|galau|sedih|bosan|bosen|bete|suntuk|mumet|burnout|overthinking)/, a: ["Kirim kopi virtual dulu ☕ Langkah kecil tetap langkah maju. Kalau sudah siap, saya bantu susun rencana studinya.", "Tarik napas dulu 🌿 Banyak mahasiswa MM juga sambil bekerja, makanya kuliahnya di akhir pekan. Pelan-pelan, pasti bisa."], go: ["jadwalkuliah"] },
@@ -815,7 +821,7 @@
   function guide(res) {
     if (!res || typeof res.html !== "string" || res.kind === "safety") return res;
     var txt = res.html.replace(/<[^>]+>/g, " ");
-    var aboutRpl = (res.id && RPL_IDS.indexOf(res.id) > -1 && /\bRPL\b/.test(txt)) || (res.kind !== "smalltalk" && res.kind !== "fun" && /\bRPL\b/.test(txt));
+    var aboutRpl = res.id !== "game" && ((res.id && RPL_IDS.indexOf(res.id) > -1 && /\bRPL\b/.test(txt)) || (res.kind !== "smalltalk" && res.kind !== "fun" && /\bRPL\b/.test(txt)));
     if (aboutRpl && res.id !== "berkasrpl" && res.id !== "evaluasidiri" && res.html.indexOf("mmh-rplcta") < 0) {
       res.html += RPL_CTA;
       res.go = (res.go || []).filter(function (g) { return g !== "berkasrpl" && g !== "evaluasidiri"; }).concat(["berkasrpl", "evaluasidiri"]).slice(0, 4);
@@ -936,6 +942,7 @@
 ".mmh-chips{display:flex;flex-wrap:wrap;gap:6px}" +
 ".mmh-chip{border:1px solid var(--c2);color:var(--c2);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;margin:0;line-height:1.3}" +
 ".mmh-chip:hover{background:var(--c2);color:#fff}" +
+"a.mmh-chip{display:inline-block;text-decoration:none!important}" +
 ".mmh-menu{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mmh-menu .mmh-chip{text-align:left;border-radius:12px;padding:8px 10px;font-weight:600}" +
 ".mmh-note{font-size:11px;color:#8794a3;text-align:center}" +
 ".mmh-rate{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:#7a8796}.mmh-rate button{border:0;background:none;cursor:pointer;font-size:14px;padding:2px 4px;margin:0;line-height:1;opacity:.75}.mmh-rate button:hover{opacity:1;transform:scale(1.15)}" +
@@ -1024,12 +1031,28 @@
       var res = f ? guide({ html: f.a, id: f.id, kind: "faq", chip: true }) : answer(q);
       res.q = q; bot(res);
     }
+    // Tawaran game: sekali per pengunjung dalam 7 hari, tidak di halaman game, tidak bagi yang sudah main
+    function offerGame() {
+      if (EN || /^\/adventure\//.test(location.pathname)) return;
+      var now = Date.now(), last = 0, played = null;
+      try { last = +localStorage.getItem("mmh-game") || 0; played = localStorage.getItem("mm-adv"); } catch (e) { return; }
+      if (played || now - last < 7 * 864e5) return;
+      try { localStorage.setItem("mmh-game", String(now)); } catch (e) { }
+      var f = FAQ.filter(function (x) { return x.id === "game"; })[0]; if (!f) return;
+      add(f.a, "bot");
+      logQ("tawaran-game", "", "game");
+    }
+    log.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest(".mmh-game a");
+      if (a) logQ("tombol", "game:" + (a.getAttribute("data-pos") || "main"), "game");
+    });
     root.querySelector(".mmh-launch").onclick = function () {
       root.classList.add("open"); input.focus();
       if (!started) {
         started = true;
         add(ME.name ? UI.hello.replace(/^(Halo|Hi) 👋/, "$1 lagi, " + esc(ME.name) + "! 👋").replace(" lagi,", EN ? " again," : " lagi,") : UI.hello, "bot");
         chips(true);
+        try { offerGame(); } catch (e) { }
         if (LOG) { var nt = document.createElement("div"); nt.className = "mmh-note"; nt.textContent = EN ? "Chats are saved anonymously to help MM_helper learn." : "Percakapan disimpan tanpa identitas untuk melatih MM_helper."; log.appendChild(nt); }
         log.scrollTop = 0;
       }
