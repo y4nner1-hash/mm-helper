@@ -248,8 +248,9 @@ function aEnd(){S.seen.aula=1;badge('magister','Calon Magister');var g=S.path[2]
  certWire('akhir');on('[data-hd]',function(){helpdesk('hasil');});on('[data-again]',function(){T('ulang');start(true);});
  SH.querySelectorAll('[data-c="konsultasi"]').forEach(function(a){a.addEventListener('click',function(){T('cta',{ke:'konsultasi',dari:'hasil'});});});}
 function certBlock(){return '<div class="k-cert"><div class="k-img"><img alt="Sertifikat Penjelajah MM"></div><div class="k-side"><h3 class="w-h" style="margin:0">Sertifikat Penjelajah MM</h3>'+
- '<label class="k-lb">Nama di sertifikat <small>(opsional)</small><input type="text" maxlength="36" placeholder="Tulis namamu" autocomplete="name"></label><p class="k-pv">Nama hanya dipakai untuk gambar ini di perangkatmu. Tidak dikirim atau disimpan di mana pun.</p>'+
+ '<label class="k-lb">Nama di sertifikat <small>(opsional)</small><input type="text" maxlength="36" placeholder="Tulis namamu" autocomplete="name"></label><p class="k-pv">Nama hanya dipakai untuk gambar ini di perangkatmu. Nama tidak dikirim ke mana pun, kecuali kamu sendiri menekan tombol WhatsApp ke tim PMB.</p>'+
  '<div class="k-acts"><button class="w-btn" data-sh>Bagikan</button><a class="w-btn line" data-wa target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(shareTx())+'">Kirim ke WhatsApp</a><button class="w-btn line" data-dl>Simpan gambar untuk IG</button></div>'+
+ '<div class="k-pmb"><b>Ingin dihubungi tim PMB?</b><span>Kirim pesan WhatsApp ke tim PMB. Nomormu akan terlihat oleh tim saat pesan terkirim.</span><a class="w-btn line" data-pmb target="_blank" rel="noopener" href="https://wa.me/6287723555665">💬 Minta dihubungi tim PMB</a></div>'+
  '<a class="w-btn gold k-daftar" href="/penerimaan/#daftar" data-c="daftar">Daftar dalam 3 langkah →</a></div></div>';}
 function shareTx(){return 'Saya menjelajahi Lorong MM UNIKU lewat rute '+routeTxt()+' dan mengumpulkan '+haveN()+' dari '+KN+' Kartu MM. Coba pilih pintumu sendiri: '+URL_G;}
 function certWire(from){S.certShown=true;T('sertifikat',{aksi:'lihat',dari:from});var nm='',cv=null,IMGE=SH.querySelector('.k-img img'),INP=SH.querySelector('.k-lb input');
@@ -257,6 +258,7 @@ function certWire(from){S.certShown=true;T('sertifikat',{aksi:'lihat',dari:from}
  draw();INP.addEventListener('input',function(){clearTimeout(draw.t);nm=INP.value.trim();draw.t=setTimeout(draw,250);});
  on('[data-dl]',function(){T('sertifikat',{aksi:'simpan'});if(cv)saveCv(cv,'sertifikat-penjelajah-mm.png');});
  on('[data-sh]',function(){if(cv)shareCv(cv,'sertifikat-penjelajah-mm.png','Sertifikat Penjelajah MM',shareTx(),'sertifikat');});
+ var PMB=SH.querySelector('[data-pmb]');function pmbUp(){PMB.href='https://wa.me/6287723555665?text='+encodeURIComponent('Halo tim PMB MM UNIKU, saya '+(nm||'[nama]')+'. Saya baru menyelesaikan game Lorong MM lewat rute '+routeTxt()+'. Saya ingin dihubungi untuk informasi pendaftaran.');}pmbUp();INP.addEventListener('input',function(){nm=INP.value.trim();pmbUp();});PMB.addEventListener('click',function(){pmbUp();T('sertifikat',{aksi:'pmb'});});
  SH.querySelector('[data-wa]').addEventListener('click',function(){T('sertifikat',{aksi:'wa'});});
  SH.querySelector('[data-c="daftar"]').addEventListener('click',function(){T('cta',{ke:'daftar',dari:'sertifikat'});});}
 function saveCv(cv,fn){cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);},'image/png');}
