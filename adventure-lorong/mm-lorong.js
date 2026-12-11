@@ -28,8 +28,8 @@ var FK={
  'cicil':[330,'Dapat dicicil 3 kali per semester: sebelum FRS, UTS, dan UAS.'],
  'lapangan':[328,'Mahasiswa berdiskusi dengan pimpinan instansi pemerintah dan pelaku usaha di lokasi mereka.'],
  'global':[328,'Dr. Dede Djuniardi, dosen MM sekaligus Kepala KUIKH UNIKU, mendampingi 60 pelaku UKM dalam Hong Kong Business Collaboration Mission 2026.'],
- 'dosen-gb':[332,'2 Guru Besar'],
- 'dosen-dr':[332,'dan 7 dosen bergelar doktor'],
+ 'dosen-gb':[332,'1 Guru Besar'],
+ 'dosen-dr':[332,'dan 6 dosen bergelar doktor'],
  'layanan':[330,'Layanan pendaftaran Rabu–Minggu, 08.00–16.00 WIB.']};
 var F={};Object.keys(FK).forEach(function(k){F[k]=FK[k][1];});var FSRC='cadangan';
 function f(k){return F[k]||'';}
