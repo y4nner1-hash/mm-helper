@@ -276,10 +276,11 @@ usaha:['Usahamu bisa tumbuh lebih jauh dengan strategi yang tepat.','Dari usaha 
 pemimpin:['Perubahan besar dimulai dari satu pemimpin yang berani.','Pemimpin yang baik membawa timnya ikut melangkah.','Gerakkan orang, bukan hanya program.','Saatnya memimpin perubahan di tempatmu.','Organisasi berubah ketika pemimpinnya bertumbuh.'],
 umum:['Petualanganmu baru dimulai.','Pintu berikutnya kamu yang memilih.','Belajar lagi adalah keputusan yang berani.']};
 function kata(){if(!S.kata){var g=S.path.filter(function(r){return KATA[r];}).pop()||'umum',a=KATA[g].concat(KATA.umum);S.kata=a[Math.floor(Math.random()*a.length)];}return S.kata;}
-function cDraw(name,withImg,cb){cImg(function(im){var c=document.createElement('canvas'),W=1080,H=1350;c.width=W;c.height=H;var x=c.getContext('2d');
+var LOGO=null;function cLogo(cb){if(LOGO!==null)return cb(LOGO);var i=new Image();i.crossOrigin='anonymous';i.onload=function(){LOGO=i;cb(i);};i.onerror=function(){LOGO=false;cb(false);};i.src=IMG+'logo-mm.png?c=1';}
+function cDraw(name,withImg,cb){cLogo(function(lg){cImg(function(im){var c=document.createElement('canvas'),W=1080,H=1350;c.width=W;c.height=H;var x=c.getContext('2d');
  x.fillStyle='#FAF6EC';x.fillRect(0,0,W,H);x.strokeStyle='#C9A23F';x.lineWidth=14;x.strokeRect(40,40,W-80,H-80);x.strokeStyle='#8A6A1F';x.lineWidth=3;x.strokeRect(66,66,W-132,H-132);
- x.fillStyle='#231E15';x.fillRect(66,66,W-132,250);x.textAlign='center';x.fillStyle='#C9A46A';x.font='700 30px '+FNT;x.fillText('MAGISTER MANAJEMEN · UNIVERSITAS KUNINGAN',W/2,140);
- x.fillStyle='#FFFFFF';x.font='800 74px '+FNT;x.fillText('Sertifikat',W/2,224);x.fillStyle='#C9A23F';x.font='800 56px '+FNT;x.fillText('Penjelajah MM',W/2,288);
+ x.fillStyle='#231E15';x.fillRect(66,66,W-132,250);x.textAlign='center';if(withImg&&lg){var lh=62,lw=lg.width/lg.height*lh,pw=lw+48;x.fillStyle='#FFFFFF';rr(x,W/2-pw/2,86,pw,lh+24,16);x.fill();x.drawImage(lg,W/2-lw/2,98,lw,lh);}else{x.fillStyle='#C9A46A';x.font='700 30px '+FNT;x.fillText('MAGISTER MANAJEMEN · UNIVERSITAS KUNINGAN',W/2,140);}
+ x.fillStyle='#FFFFFF';x.font='800 74px '+FNT;x.fillText('Sertifikat',W/2,240);x.fillStyle='#C9A23F';x.font='800 56px '+FNT;x.fillText('Penjelajah MM',W/2,298);
  if(withImg&&im){var ih=300,iw=im.width/im.height*ih;x.drawImage(im,W-110-iw,340,iw,ih);}
  x.textAlign='left';x.fillStyle='#6B604C';x.font='600 30px '+FNT;x.fillText('Diberikan kepada',120,390);
  x.fillStyle='#231E15';var nm=name||'Penjelajah MM',fs=60;do{x.font='800 '+fs+'px '+FNT;fs-=2;}while(x.measureText(nm).width>590&&fs>30);x.fillText(nm,120,462);
@@ -293,7 +294,7 @@ function cDraw(name,withImg,cb){cImg(function(im){var c=document.createElement('
  x.fillStyle='#231E15';x.fillRect(66,1110,W-132,174);x.textAlign='center';x.fillStyle='#F4E3B5';x.font='700 32px '+FNT;x.fillText('Pilih pintumu sendiri di',W/2,1176);
  x.fillStyle='#C9A23F';x.font='800 44px '+FNT;x.fillText('mm.uniku.ac.id/adventure',W/2,1236);
  x.fillStyle='#8A6A1F';x.font='600 22px '+FNT;x.textAlign='right';x.fillText(new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),W-120,1094);
- safe(c,function(){if(withImg)cDraw(name,false,cb);else cb(c);},cb);});}
+ safe(c,function(){if(withImg)cDraw(name,false,cb);else cb(c);},cb);});});}
 function kDraw(id){var k=kart(id),c=document.createElement('canvas'),W=1080,H=1080;c.width=W;c.height=H;var x=c.getContext('2d');
  x.fillStyle='#231E15';x.fillRect(0,0,W,H);x.fillStyle='#C9A23F';rr(x,120,110,840,740,36);x.fill();x.fillStyle='#FAF6EC';rr(x,138,128,804,704,28);x.fill();
  x.textAlign='left';x.fillStyle='#8A6A1F';x.font='800 34px '+FNT;x.fillText('TAHUKAH KAMU?  ·  KARTU MM '+(KIDS.indexOf(id)+1)+'/'+KN,190,210);
