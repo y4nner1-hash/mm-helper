@@ -15,6 +15,7 @@ var Q=new URLSearchParams(location.search),POS=Q.get('posisi')||R.getAttribute('
 var FK={
  'akr-label':[330,'Akreditasi Baik Sekali'],
  'akr':[332,'Akreditasi LAMEMBA No. 2706/DE/A.5/AR.10/VIII/2025, berlaku s.d. Agustus 2030'],
+ 'akr-pt':[328,'Universitas Kuningan terakreditasi Baik Sekali (BAN-PT), berlaku s.d. 3 Mei 2028'],
  'kurikulum':[330,'Kurikulum lengkap 54 SKS dengan pilihan konsentrasi SDM, Pemasaran, atau Keuangan.'],
  'jadwal-jumat':[332,'Jumat 14.00–18.30 WIB'],
  'jadwal-pekan':[332,'Sabtu & Minggu 08.00–15.30 WIB'],
@@ -48,7 +49,7 @@ function loadF(){var key='mm-fakta-v1';try{var c=JSON.parse(sessionStorage.getIt
 /* Kartu MM: judul pendek tetap, isinya dari web. */
 var KARTU=[];
 function buildKartu(){KARTU=[
- {id:'akreditasi',t:f('akr-label'),d:f('akr')},
+ {id:'akreditasi',t:f('akr-label'),d:'Prodi: '+f('akr')+'. Kampus: '+f('akr-pt').replace(/\.$/,'')+'.'},
  {id:'kurikulum',t:'Kurikulum & konsentrasi',d:f('kurikulum')},
  {id:'hybrid',t:'Kuliah hybrid akhir pekan',d:f('jadwal-jumat')+' · '+f('jadwal-pekan')},
  {id:'tugasakhir',t:'Tugas akhir fleksibel',d:f('tugas-akhir')},
