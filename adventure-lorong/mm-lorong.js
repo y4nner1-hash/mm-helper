@@ -26,7 +26,7 @@ var HOT={baru:['kelas','tesis'],karier:['kelas','studi'],lama:['studi']}[POS]||[
 var deco='';
 [110,560,1030,1490,1950,2420,2830].forEach(function(x){deco+='<span class="w-lamp" style="left:'+x+'px"></span>';});
 deco+='<span class="w-win" style="left:480px"></span><span class="w-win" style="left:1860px"></span>';
-deco+='<span class="w-post gold" style="left:960px">Akreditasi Baik Sekali<small>LAMEMBA, berlaku sampai 2030</small></span>';
+deco+='<span class="w-post gold" style="left:960px">Akreditasi Baik Sekali<small>Prodi: LAMEMBA s.d. 2030 · Kampus: BAN-PT s.d. 2028</small></span>';
 deco+='<span class="w-post" style="left:1415px">54 SKS<small>3 konsentrasi</small></span>';
 deco+='<span class="w-post" style="left:2330px">Kuliah hybrid<small>Jumat sampai Minggu</small></span>';
 deco+='<span class="w-plant" style="left:660px"></span><span class="w-plant" style="left:1100px"></span><span class="w-plant" style="left:2000px"></span><span class="w-plant" style="left:2790px"></span>';

@@ -89,8 +89,8 @@
       q: { id: "Apa akreditasinya?", en: "Is it accredited?" },
       k: { id: ["akreditasi", "terakreditasi", "lamemba", "ban-pt", "banpt", "peringkat", "sinta", "unggul", "baik sekali"],
            en: ["accreditation", "accredited", "lamemba", "ban-pt", "ranking", "ranked", "rank", "sinta", "quality", "excellent"] },
-      a: { id: "Prodi MM UNIKU terakreditasi <b>Baik Sekali</b> oleh <b>LAMEMBA</b> (No. 2706/DE/A.5/AR.10/VIII/2025), berlaku sampai Agustus 2030.",
-           en: "MM UNIKU is accredited <b>Excellent (Baik Sekali)</b> by <b>LAMEMBA</b> (No. 2706/DE/A.5/AR.10/VIII/2025), valid until August 2030." } },
+      a: { id: "Prodi MM UNIKU terakreditasi <b>Baik Sekali</b> oleh <b>LAMEMBA</b> (No. 2706/DE/A.5/AR.10/VIII/2025), berlaku sampai Agustus 2030.<br>Kampus Universitas Kuningan terakreditasi <b>Baik Sekali</b> oleh <b>BAN-PT</b>, berlaku sampai 3 Mei 2028.<br><a href='/berita/?baca=344' target='_blank' rel='noopener'>Lihat sertifikat LAMEMBA</a>",
+           en: "MM UNIKU is accredited <b>Excellent (Baik Sekali)</b> by <b>LAMEMBA</b> (No. 2706/DE/A.5/AR.10/VIII/2025), valid until August 2030.<br>Universitas Kuningan as an institution is accredited <b>Excellent (Baik Sekali)</b> by <b>BAN-PT</b>, valid until 3 May 2028.<br><a href='/berita/?baca=344' target='_blank' rel='noopener'>See the LAMEMBA certificate</a>" } },
     { id: "konsentrasi",
       q: { id: "Ada konsentrasi apa saja?", en: "What concentrations are offered?" },
       k: { id: ["konsentrasi", "peminatan", "minat", "sdm", "pemasaran", "marketing", "keuangan", "finance", "human"],
@@ -205,6 +205,12 @@
            en: ["field lecture", "field lectures", "field trip", "site visit", "visit", "practice", "practical", "video", "videos"] },
       a: { id: "Dalam <b>kuliah lapangan</b>, mahasiswa berdiskusi langsung dengan pimpinan instansi dan pelaku usaha di lokasi mereka, misalnya Dinas PUTR Kuningan, Pemerintah Daerah, Kajene Forest, dan Minara Food Park.<br><a href='/program/#kuliah-lapangan' target='_blank' rel='noopener'>Tonton videonya</a>",
            en: "In <b>field lectures</b>, students talk directly with leaders of government offices and businesses on site, such as the Kuningan Public Works Office, the Regional Government, Kajene Forest, and Minara Food Park.<br><a href='/en/program/#kuliah-lapangan' target='_blank' rel='noopener'>Watch the videos</a>" } },
+    { id: "mutu",
+      q: { id: "Bagaimana mutu prodi dijaga?", en: "How is quality assured?" },
+      k: { id: ["penjaminan mutu", "mutu", "spmi", "lpm", "audit mutu", "ami", "ppepp", "kualitas prodi", "standar mutu", "kebijakan mutu"],
+           en: ["quality assurance", "quality assured", "assured", "assurance", "spmi", "lpm", "internal audit", "audit", "ppepp", "quality standards", "quality policy"] },
+      a: { id: "Mutu program dijaga melalui <b>Sistem Penjaminan Mutu Internal (SPMI)</b> Universitas Kuningan: Kebijakan SPMI 2026, siklus PPEPP (Penetapan, Pelaksanaan, Evaluasi, Pengendalian, Peningkatan), dan <b>Audit Mutu Internal</b> berkala oleh Lembaga Penjaminan Mutu (LPM).<br><a href='/program/#penjaminan-mutu' target='_blank' rel='noopener'>Lihat di halaman Program</a> · <a href='https://lpm.uniku.ac.id/spmi.php' target='_blank' rel='noopener'>SPMI di situs LPM</a>",
+           en: "Quality is assured through Universitas Kuningan's <b>Internal Quality Assurance System (SPMI)</b>: the 2026 SPMI Policy, the PPEPP cycle (set, implement, evaluate, control, improve), and regular <b>internal quality audits</b> by the Quality Assurance Office (LPM).<br><a href='/en/program/#penjaminan-mutu' target='_blank' rel='noopener'>See the Program page</a> · <a href='https://lpm.uniku.ac.id/spmi.php' target='_blank' rel='noopener'>SPMI on the LPM site</a>" } },
     { id: "pedoman",
       q: { id: "Di mana pedoman tugas akhir?", en: "Where are the final project guidelines?" },
       k: { id: ["pedoman", "panduan", "peraturan rektor", "aturan", "buku pedoman", "pdf", "unduh", "download", "format tesis", "sistematika"],
@@ -462,8 +468,8 @@
     if (d.fasilitas) setA("fasilitas", (id ? "Fasilitas:" : "Facilities:") + ul(d.fasilitas) + (id ? "Ditambah sistem pembelajaran terintegrasi: presensi daring, bimbingan via aplikasi, FRS/KRS online, serta materi dan RPS daring." : "Plus an integrated learning system: online attendance, app-based supervision, online course registration, and digital course materials."));
     if (d.kuliah) setA("jadwalkuliah", (id ? "Kuliah <b>hybrid di akhir pekan</b>, jadi bisa sambil bekerja:" : "<b>Weekend hybrid classes</b>, so you can keep working:") + ul(d.kuliah));
     if (a) setA("akreditasi", id
-      ? "Prodi MM UNIKU terakreditasi <b>" + esc(a.nilai) + "</b> oleh <b>" + esc(a.lembaga) + "</b>" + (a.no ? " (No. " + esc(a.no) + ")" : "") + (a.s_d ? ", berlaku sampai " + esc(a.s_d) : "") + "." + (a.sinta ? "<br>MM berada di <b>peringkat " + esc(a.sinta) + " SINTA Score</b> prodi di UNIKU." : "")
-      : "MM UNIKU is accredited <b>" + esc(a.nilai) + "</b> by <b>" + esc(a.lembaga) + "</b>" + (a.no ? " (No. " + esc(a.no) + ")" : "") + (a.s_d ? ", valid until " + esc(a.s_d) : "") + "." + (a.sinta ? "<br>MM is <b>ranked #" + esc(a.sinta) + " by SINTA Score</b> among UNIKU study programs." : ""));
+      ? "Prodi MM UNIKU terakreditasi <b>" + esc(a.nilai) + "</b> oleh <b>" + esc(a.lembaga) + "</b>" + (a.no ? " (No. " + esc(a.no) + ")" : "") + (a.s_d ? ", berlaku sampai " + esc(a.s_d) : "") + "." + (a.sinta ? "<br>MM berada di <b>peringkat " + esc(a.sinta) + " SINTA Score</b> prodi di UNIKU." : "") + "<br>Kampus Universitas Kuningan terakreditasi <b>Baik Sekali</b> oleh <b>BAN-PT</b>, berlaku sampai 3 Mei 2028.<br><a href='/berita/?baca=344' target='_blank' rel='noopener'>Lihat sertifikat LAMEMBA</a>"
+      : "MM UNIKU is accredited <b>" + esc(a.nilai) + "</b> by <b>" + esc(a.lembaga) + "</b>" + (a.no ? " (No. " + esc(a.no) + ")" : "") + (a.s_d ? ", valid until " + esc(a.s_d) : "") + "." + (a.sinta ? "<br>MM is <b>ranked #" + esc(a.sinta) + " by SINTA Score</b> among UNIKU study programs." : "") + "<br>Universitas Kuningan as an institution is accredited <b>Excellent (Baik Sekali)</b> by <b>BAN-PT</b>, valid until 3 May 2028.<br><a href='/berita/?baca=344' target='_blank' rel='noopener'>See the LAMEMBA certificate</a>");
     if (k) {
       setA("kontak", (id ? "Magister Manajemen, Sekolah Pascasarjana UNIKU<br>" : "Master of Management, UNIKU Graduate School<br>") +
         (k.addr ? "📍 " + esc(k.addr) + "<br>" : "") + (k.tel ? "☎️ " + esc(k.tel) + "<br>" : "") +
