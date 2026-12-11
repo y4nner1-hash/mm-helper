@@ -6,7 +6,7 @@
   <button class="f-tap" type="button" aria-label="Maju"></button>
   <div class="f-man"><div class="w-bub off"></div><img alt="Maskot MM UNIKU dari belakang" src=""></div>
   <div class="f-kw" aria-hidden="true"></div>
-  <div class="f-pins"></div>
+  <div class="f-pins"></div><div class="f-act"></div>
   <div class="f-hud"><img class="av" src="__CDN__/adventure-foto/img/sambut.webp" alt=""><div class="hx"><b>Penjelajah MM</b><div class="f-bar"><i></i></div><span class="f-lv">Kartu MM 0/9</span></div></div>
   <div class="f-loc"></div>
   <button class="f-mini" type="button" aria-label="Buka peta petualangan"></button>
@@ -276,23 +276,36 @@ html.mmw-sheet .mmh-launch{visibility:hidden!important}
  #mmw .s-tbl{font-size:13px}#mmw .s-tbl th,#mmw .s-tbl td{padding:6px 5px}
 }
 /* versi foto */
+#mmw .f-act{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);z-index:7;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(560px,92%);pointer-events:none}
+#mmw .f-view.moving .f-act{opacity:0}
+#mmw .f-a{all:unset;pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:var(--g);color:var(--c);font-weight:800;font-size:16px;padding:12px 22px 12px 12px;border-radius:999px;box-shadow:0 0 0 3px #FFF2C8,0 14px 28px -10px rgba(0,0,0,.7);min-height:28px}
+#mmw .f-a i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--c);color:var(--g);display:grid;place-items:center}
+#mmw .f-act .f-q{position:static;transform:none;pointer-events:none}
+#mmw .f-cho{display:grid;gap:10px;width:100%}
+#mmw .f-cho.n2{grid-template-columns:1fr 1fr}#mmw .f-cho.n3{grid-template-columns:1fr 1fr 1fr}
+#mmw .f-c{all:unset;pointer-events:auto;cursor:pointer;background:rgba(35,30,21,.92);color:#FFF6DE;border:2.5px solid var(--g);border-radius:16px;padding:14px 10px;text-align:center;font-size:15px;line-height:1.25;box-shadow:0 14px 28px -10px rgba(0,0,0,.7)}
+#mmw .f-c b{display:block}#mmw .f-c small{display:block;font-size:12px;color:var(--ag);margin-top:4px}
+#mmw .f-c:hover,#mmw .f-c:focus-visible{background:var(--g);color:var(--c)}#mmw .f-c:hover small{color:var(--c)}
+#mmw .f-c.hot{box-shadow:0 0 0 4px rgba(201,162,63,.45),0 0 28px 6px rgba(201,162,63,.55)}
+
 #mmw.f-root{max-width:1180px;background:#14110C}
 #mmw .w-foot{margin:8px 16px 12px;color:#A39678}
 #mmw .f-view{position:relative;aspect-ratio:16/9;max-height:80vh;width:100%;overflow:hidden;background:#231E15;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-#mmw .f-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease;transform-origin:50% 62%}
+#mmw .f-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .65s ease,transform .7s ease-out;transform-origin:50% 60%}
+#mmw .f-bg.pre{transform:scale(1.12);transition:none}
 #mmw .f-bg.on{opacity:1}
-#mmw .f-bg.zoom{transform:scale(1.32);transition:transform .9s ease-in,opacity .5s ease}
+#mmw .f-bg.zoom{transform:scale(1.45);transition:transform 1.5s cubic-bezier(.4,0,.6,1),opacity .65s ease}
 #mmw .f-shade{position:absolute;inset:0;background:linear-gradient(rgba(20,16,10,.45),transparent 22%,transparent 62%,rgba(20,16,10,.55));pointer-events:none}
 #mmw .f-tap{all:unset;position:absolute;left:0;right:0;top:18%;bottom:0;cursor:pointer;z-index:1}
 #mmw .f-man{position:absolute;left:50%;bottom:3%;height:47%;aspect-ratio:300/580;transform:translateX(-50%);z-index:3;pointer-events:none}
 #mmw .f-man img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 12px 10px rgba(0,0,0,.45))}
 #mmw .f-man:after{content:"";position:absolute;left:12%;right:12%;bottom:-2%;height:6%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%);z-index:-1}
 #mmw .f-man.walk img{animation:fBob .3s ease-in-out infinite alternate}
-@keyframes fBob{to{transform:translateY(-2.5%) scale(.985)}}
+@keyframes fBob{from{transform:translateY(0)}to{transform:translateY(-1.8%)}}
 #mmw .f-man .w-bub{bottom:102%;font-size:14px;max-width:230px}
 #mmw .f-view.moving .f-pins,#mmw .f-view.moving .f-kw{opacity:0}
 #mmw .f-pins{position:absolute;inset:0;z-index:4;pointer-events:none}
-#mmw .f-pin{all:unset;pointer-events:auto;position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:rgba(35,30,21,.88);color:#FFF6DE;border:2px solid var(--g);border-radius:999px;padding:8px 14px 8px 8px;font-size:14px;font-weight:800;box-shadow:0 10px 24px -8px rgba(0,0,0,.6);white-space:nowrap;animation:fPin 2s ease-in-out infinite}
+#mmw .f-pin{all:unset;pointer-events:auto;position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:rgba(35,30,21,.88);color:#FFF6DE;border:2px solid var(--g);border-radius:999px;padding:8px 14px 8px 8px;font-size:14px;font-weight:800;box-shadow:0 10px 24px -8px rgba(0,0,0,.6);white-space:nowrap;min-height:28px}
 #mmw .f-pin i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--g);color:var(--c);display:grid;place-items:center;font-size:14px}
 #mmw .f-pin.door{flex-direction:column;gap:4px;border-radius:16px;padding:12px 16px;text-align:center;background:rgba(35,30,21,.9);min-width:120px;white-space:normal;max-width:30%}
 #mmw .f-pin.door i{width:36px;height:36px;font-size:18px}
@@ -353,7 +366,11 @@ html.mmw-sheet .mmh-launch{visibility:hidden!important}
  #mmw .f-pin.door{width:30%;max-width:30%;min-width:0;padding:9px 6px;font-size:12px;line-height:1.2}
  #mmw .f-pin.door small{font-size:10px}
  #mmw .f-pin.door i{width:30px;height:30px;font-size:15px}
- #mmw .f-q{font-size:14px;top:19%;white-space:normal;width:86%;text-align:center}
+ #mmw .f-q{font-size:14px;white-space:normal;text-align:center}
+ #mmw .f-act{bottom:100px}
+ #mmw .f-c{font-size:13px;padding:12px 6px}#mmw .f-cho.n3{grid-template-columns:1fr}#mmw .f-cho.n3 .f-c{padding:10px 8px}
+ #mmw .f-a{font-size:14px}
+ #mmw .f-pin{display:none}
  #mmw .f-view .w-got{bottom:96px;top:auto;font-size:12.5px}
  #mmw .f-view .w-got .tx b{font-size:14px}
  #mmw .f-ai{left:auto;right:10px;top:98px;transform:none}

@@ -4,7 +4,7 @@ var R=document.getElementById('mmw');if(!R||R.dataset.ready)return;R.dataset.rea
 var IMG=R.getAttribute('data-img')||'';
 var V=R.querySelector('.f-view'),BG1=R.querySelector('.f-bg.a'),BG2=R.querySelector('.f-bg.b'),MAN=R.querySelector('.f-man img'),BUB=R.querySelector('.w-bub'),PINS=R.querySelector('.f-pins'),KW=R.querySelector('.f-kw');
 var OV=R.querySelector('.w-ov'),SH=R.querySelector('.w-sheet'),GOT=R.querySelector('.w-got'),MAP=R.querySelector('.f-mini'),BAR=R.querySelector('.f-bar i'),LV=R.querySelector('.f-lv'),LOC=R.querySelector('.f-loc'),AI=R.querySelector('.f-ai');
-var BGO=R.querySelector('.f-go'),BIN=R.querySelector('.f-int'),BBAG=R.querySelector('.f-bag');
+var ACT=R.querySelector('.f-act'),BGO=R.querySelector('.f-go'),BIN=R.querySelector('.f-int'),BBAG=R.querySelector('.f-bag');
 var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,SM=matchMedia('(max-width:760px)');
 function T(n,p){try{if(window.gtag)window.gtag('event','adv_'+n,p||{});}catch(e){}}
 function num(x){return x.toFixed(2).replace('.',',');}
@@ -101,28 +101,31 @@ function kUpd(){var n=haveN();BAR.style.width=(n/KN*100)+'%';LV.textContent='Kar
 function setBg(el,n){el.src=IMG+n.bg+'.webp';el.alt=n.t;}
 function show(snap){var n=node(),st=ST[S.st];LOC.innerHTML='<b>'+esc(n.t)+'</b>Babak '+st.bab+' · '+esc(st.n);AI.hidden=!n.ai;
  var pins=(n.h||[]).map(function(h,i){return '<button type="button" class="f-pin" data-h="'+h.id+'" style="left:'+(SM.matches?62:(70-i*8))+'%;top:'+(SM.matches?27+i*10:36+i*14)+'%"><i>'+h.ic+'</i>'+esc(h.n)+(S.seen[h.id]?' ✓':'')+'</button>';});
- if(n.ch){var q=CH[n.ch],k=q.o.length;pins=q.o.map(function(o,i){var x=k===2?[28,72][i]:[17,50,83][i];return '<button type="button" class="f-pin door'+(o.hot?' hot':'')+'" data-to="'+o.to+'" style="left:'+x+'%;top:40%"><i>🚪</i>'+esc(o.n)+'<small>'+esc(o.s)+'</small></button>';});
+ if(false){var q=CH[n.ch],k=q.o.length;pins=q.o.map(function(o,i){var x=k===2?[28,72][i]:[17,50,83][i];return '<button type="button" class="f-pin door'+(o.hot?' hot':'')+'" data-to="'+o.to+'" style="left:'+x+'%;top:40%"><i>🚪</i>'+esc(o.n)+'<small>'+esc(o.s)+'</small></button>';});
   pins.unshift('<div class="f-q">'+esc(q.q)+'</div>');}
- PINS.innerHTML=pins.join('');
+ PINS.innerHTML='';
+ var acts='';if(n.ch){var q2=CH[n.ch];acts='<div class="f-q">'+esc(q2.q)+'</div><div class="f-cho n'+q2.o.length+'">'+q2.o.map(function(o){return '<button type="button" class="f-c'+(o.hot?' hot':'')+'" data-to="'+o.to+'"><b>'+esc(o.n)+'</b><small>'+esc(o.s)+'</small></button>';}).join('')+'</div>';}
+ else if(n.h&&n.h.length)acts=n.h.map(function(h){return '<button type="button" class="f-a" data-h="'+h.id+'"><i>'+h.ic+'</i>'+(h.id==='aula'?'':'Masuk: ')+esc(h.n)+(S.seen[h.id]?' ✓':'')+'</button>';}).join('');
+ ACT.innerHTML=acts;
  var last=S.i>=st.s.length-1;BGO.disabled=last;BGO.classList.toggle('off',last);
- BIN.classList.toggle('pulse',!!(n.h&&n.h.length&&!n.h.every(function(h){return S.seen[h.id];}))||!!n.ch);
  drawMap();
  if(n.k&&S.got.indexOf(n.k)<0){KW.innerHTML='<span class="w-kartu f-kc" data-k="'+n.k+'"><b>MM</b><i>'+(KIDS.indexOf(n.k)+1)+'</i></span>';setTimeout(function(){kGet(n.k);},RM?0:700);}else KW.innerHTML='';
- if(n.say)say(n.say,3600);else if(n.ch)BUB.classList.add('off');else if(n.h&&n.h.length)say('Ketuk tanda ruangan atau tombol Interaksi.',2800);}
+ if(n.say)say(n.say,3600);else if(n.ch)BUB.classList.add('off');else if(n.h&&n.h.length)say('Ketuk tombol emas di bawah.',2800);}
 var FR=['b1','b2','b3','b4'];FR.concat(['b-diam']).forEach(function(n){var i=new Image();i.src=IMG+n+'.webp';});
-function walk(cb){if(RM){cb();return;}var k=0;S.busy=1;MAN.parentNode.classList.add('walk');var t=setInterval(function(){MAN.src=IMG+FR[k++%4]+'.webp';},150);
- setTimeout(function(){clearInterval(t);MAN.src=IMG+'b-diam.webp';MAN.parentNode.classList.remove('walk');S.busy=0;cb();},900);}
-function trans(fn){var cur=V.querySelector('.f-bg.on'),nxt=cur===BG1?BG2:BG1;GOT.hidden=true;KW.innerHTML='';PINS.innerHTML='';
- fn();setBg(nxt,node());V.classList.add('moving');cur.classList.add('zoom');
- walk(function(){});setTimeout(function(){nxt.classList.add('on');cur.classList.remove('on');},RM?0:420);
- setTimeout(function(){cur.classList.remove('zoom');V.classList.remove('moving');show();},RM?0:920);}
-function forward(){if(S.busy||!OV.hidden)return;var st=ST[S.st];if(S.i>=st.s.length-1){say(node().ch?'Pilih satu pintu dulu.':'Ketuk tanda ruangan untuk masuk.',2400);return;}T('maju',{babak:S.st,adegan:S.i+1});trans(function(){S.i++;});}
+var DUR=1500;function walk(cb){if(RM){cb();return;}var k=0;S.busy=1;MAN.parentNode.classList.add('walk');MAN.src=IMG+FR[0]+'.webp';var t=setInterval(function(){MAN.src=IMG+FR[++k%4]+'.webp';},DUR/10);
+ setTimeout(function(){clearInterval(t);MAN.src=IMG+'b-diam.webp';MAN.parentNode.classList.remove('walk');S.busy=0;cb();},DUR);}
+function trans(fn){var cur=V.querySelector('.f-bg.on'),nxt=cur===BG1?BG2:BG1;GOT.hidden=true;KW.innerHTML='';PINS.innerHTML='';ACT.innerHTML='';BUB.classList.add('off');
+ fn();setBg(nxt,node());nxt.classList.add('pre');V.classList.add('moving');void cur.offsetWidth;cur.classList.add('zoom');
+ walk(function(){});setTimeout(function(){nxt.classList.add('on');nxt.offsetWidth;nxt.classList.remove('pre');cur.classList.remove('on');},RM?0:DUR*.55);
+ setTimeout(function(){cur.classList.remove('zoom');V.classList.remove('moving');show();},RM?0:DUR+60);}
+function forward(){if(S.busy||!OV.hidden)return;var st=ST[S.st];if(S.i>=st.s.length-1){say(node().ch?'Pilih satu pintu dulu.':'Ketuk tombol emas di bawah untuk masuk.',2400);return;}T('maju',{babak:S.st,adegan:S.i+1});trans(function(){S.i++;});}
 function goStage(to){T('rute',{dari:S.st,ke:to});trans(function(){S.st=to;S.i=0;S.path.push(to);});}
 BGO.addEventListener('click',forward);
 R.querySelector('.f-tap').addEventListener('click',forward);
 BIN.addEventListener('click',function(){if(S.busy)return;var n=node();if(n.ch){say('Ketuk salah satu pintu pilihan.',2400);PINS.querySelectorAll('.door').forEach(function(d){d.classList.remove('flash');d.offsetWidth;d.classList.add('flash');});return;}
  var h=(n.h||[]).filter(function(h){return !S.seen[h.id];})[0]||(n.h||[])[0];if(h)act(h.id);else say('Tidak ada yang bisa dibuka di sini. Ketuk Maju.',2400);});
 BBAG.addEventListener('click',function(){T('album');album();});
+ACT.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||S.busy)return;if(b.dataset.to)return goStage(b.dataset.to);act(b.dataset.h);});
 PINS.addEventListener('click',function(e){var b=e.target.closest('.f-pin');if(!b||S.busy)return;if(b.dataset.to)return goStage(b.dataset.to);act(b.dataset.h);});
 function act(id){T('pintu',{ruang:id,babak:S.st});if(id==='aula'){S.end=1;drawMap();return aEnd();}if(id==='strategi')return sIntro();if(id==='pimpin')return aCase();rInfo(id);}
 function say(t,ms){BUB.textContent=t;BUB.classList.remove('off');clearTimeout(say.t);say.t=setTimeout(function(){BUB.classList.add('off');},ms||3200);}
@@ -300,7 +303,7 @@ function album(){var n=haveN();
 function start(again){reset();kUpd();GOT.hidden=true;S.end=0;BG1.classList.add('on');BG2.classList.remove('on');setBg(BG1,node());MAN.src=IMG+'b-diam.webp';show();BUB.classList.add('off');
  var n=haveN();
  open(head('sambut','MM UNIKU Hybrid Adventure',again?'Ayo coba rute lain! Pilih pintu yang berbeda untuk menemukan kartu baru.':'Halo! Ayo jelajahi Sekolah Pascasarjana UNIKU bersama saya.')+
- '<ul class="w-li" style="margin:4px 0 6px"><li>Ketuk <b>Maju</b> (atau ketuk layar) untuk berjalan. Ketuk tanda ruangan atau <b>Interaksi</b> untuk masuk.</li><li>Ada 3 babak. Di akhir setiap babak, kamu memilih pintu.</li><li>Kartu MM masuk ke <b>Ransel</b>'+(n?' (sudah ada '+n+'/'+KN+')':'')+'. Setiap rute punya kartu berbeda.</li><li>Di Aula Wisuda kamu mendapat Sertifikat Penjelajah untuk dibagikan.</li></ul>'+
+ '<ul class="w-li" style="margin:4px 0 6px"><li>Ketuk <b>Maju</b> (atau ketuk layar) untuk berjalan. Ketuk tombol emas di bawah untuk masuk ruangan atau memilih pintu.</li><li>Ada 3 babak. Di akhir setiap babak, kamu memilih pintu.</li><li>Kartu MM masuk ke <b>Ransel</b>'+(n?' (sudah ada '+n+'/'+KN+')':'')+'. Setiap rute punya kartu berbeda.</li><li>Di Aula Wisuda kamu mendapat Sertifikat Penjelajah untuk dibagikan.</li></ul>'+
  '<div class="w-row"><button class="w-btn gold" data-go>Mulai petualangan →</button></div>');
  on('[data-go]',function(){close();say(node().say,3600);});
  T('mulai',{posisi:POS,ulang:!!again,kartu:n,versi:'foto'});try{localStorage.setItem('mm-adv','1');}catch(e){}}
