@@ -76,7 +76,7 @@ var ST={
 var CH={jalur:{q:'Kamu sekarang di posisi mana?',o:[{to:'reguler',n:'Baru lulus / meniti karier',s:'Jalur Reguler',hot:POS==='baru'||POS==='karier'},{to:'rpl',n:'Sudah lama bekerja',s:'Jalur RPL',hot:POS==='lama'}]},
  goal:{q:'Apa yang ingin kamu capai?',o:[{to:'karier',n:'Naik karier',s:'Peran lebih strategis'},{to:'usaha',n:'Membesarkan usaha',s:'Bisnis sendiri atau keluarga'},{to:'pemimpin',n:'Memimpin perubahan',s:'Menggerakkan tim'}]}};
 var ROUTE_N={reguler:'Reguler',rpl:'RPL',karier:'Naik Karier',usaha:'Membesarkan Usaha',pemimpin:'Memimpin Perubahan'};
-var S;function reset(){S={st:'lobi',i:0,path:['lobi'],busy:0,seen:{},badges:[],caseOk:false,got:[],certShown:false};}
+var S;function reset(){S={st:'lobi',i:0,kata:'',path:['lobi'],busy:0,seen:{},badges:[],caseOk:false,got:[],certShown:false};}
 var HAVE={};try{(JSON.parse(localStorage.getItem('mm-kartu')||'[]')||[]).forEach(function(k){if(KIDS.indexOf(k)>-1)HAVE[k]=1;});}catch(e){}
 function saveHave(){try{localStorage.setItem('mm-kartu',JSON.stringify(Object.keys(HAVE)));}catch(e){}}
 function haveN(){return Object.keys(HAVE).length;}
@@ -271,6 +271,11 @@ function cImg(cb){if(CIMG!==null)return cb(CIMG);var i=new Image();i.crossOrigin
 function cWrap(x,t,cx,y,maxw,lh,max){var w=String(t).split(' '),line='',out=[];w.forEach(function(s){var tr=line?line+' '+s:s;if(x.measureText(tr).width>maxw&&line){out.push(line);line=s;}else line=tr;});out.push(line);if(max&&out.length>max){out=out.slice(0,max);out[max-1]+='…';}out.forEach(function(l,k){x.fillText(l,cx,y+k*lh);});return out.length;}
 function rr(x,a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h);}
 function safe(c,again,cb){try{c.toDataURL();cb(c);}catch(e){again();}}
+var KATA={karier:['Langkah berikutnya dalam kariermu dimulai dari sini.','Peran yang lebih strategis menunggumu.','Saatnya naik kelas, dari pelaksana ke pengambil keputusan.','Kariermu layak dirancang, bukan dibiarkan mengalir.','Ilmu yang tepat membuka pintu jabatan berikutnya.'],
+usaha:['Usahamu bisa tumbuh lebih jauh dengan strategi yang tepat.','Dari usaha kecil ke bisnis yang tertata.','Keputusan bisnis yang baik lahir dari analisis yang baik.','Bawa usahamu ke tahap berikutnya.','Wirausaha tangguh terus belajar.'],
+pemimpin:['Perubahan besar dimulai dari satu pemimpin yang berani.','Pemimpin yang baik membawa timnya ikut melangkah.','Gerakkan orang, bukan hanya program.','Saatnya memimpin perubahan di tempatmu.','Organisasi berubah ketika pemimpinnya bertumbuh.'],
+umum:['Petualanganmu baru dimulai.','Pintu berikutnya kamu yang memilih.','Belajar lagi adalah keputusan yang berani.']};
+function kata(){if(!S.kata){var g=S.path.filter(function(r){return KATA[r];}).pop()||'umum',a=KATA[g].concat(KATA.umum);S.kata=a[Math.floor(Math.random()*a.length)];}return S.kata;}
 function cDraw(name,withImg,cb){cImg(function(im){var c=document.createElement('canvas'),W=1080,H=1350;c.width=W;c.height=H;var x=c.getContext('2d');
  x.fillStyle='#FAF6EC';x.fillRect(0,0,W,H);x.strokeStyle='#C9A23F';x.lineWidth=14;x.strokeRect(40,40,W-80,H-80);x.strokeStyle='#8A6A1F';x.lineWidth=3;x.strokeRect(66,66,W-132,H-132);
  x.fillStyle='#231E15';x.fillRect(66,66,W-132,250);x.textAlign='center';x.fillStyle='#C9A46A';x.font='700 30px '+FNT;x.fillText('MAGISTER MANAJEMEN · UNIVERSITAS KUNINGAN',W/2,140);
@@ -284,6 +289,7 @@ function cDraw(name,withImg,cb){cImg(function(im){var c=document.createElement('
  got.forEach(function(id,i){var k=kart(id),col=i%2,row=Math.floor(i/2),bx=120+col*430,by=690+row*82;x.fillStyle='#FFFFFF';x.strokeStyle='#E8DDC3';x.lineWidth=2;rr(x,bx,by,410,70,14);x.fill();x.stroke();
   x.fillStyle='#231E15';x.beginPath();x.arc(bx+38,by+35,22,0,7);x.fill();x.fillStyle='#C9A23F';x.font='800 22px '+FNT;x.textAlign='center';x.fillText(String(KIDS.indexOf(id)+1),bx+38,by+43);
   x.textAlign='left';x.fillStyle='#231E15';x.font='700 25px '+FNT;cWrap(x,k.t,bx+74,by+44,320,30,1);});
+ var qy=got.length>4?950:880;x.fillStyle='#F4E3B5';rr(x,120,qy,840,100,18);x.fill();x.fillStyle='#C9A23F';x.fillRect(120,qy,10,100);x.textAlign='center';x.fillStyle='#231E15';x.font='italic 700 32px '+FNT;var ln=(function(){x.save();var n=0,w=String(kata()).split(' '),l='';w.forEach(function(t){var tr=l?l+' '+t:t;if(x.measureText(tr).width>760&&l){n++;l=t;}else l=tr;});x.restore();return n+1;})();cWrap(x,'“'+kata()+'”',W/2,qy+(ln>1?44:62),760,40,2);
  x.fillStyle='#231E15';x.fillRect(66,1110,W-132,174);x.textAlign='center';x.fillStyle='#F4E3B5';x.font='700 32px '+FNT;x.fillText('Pilih pintumu sendiri di',W/2,1176);
  x.fillStyle='#C9A23F';x.font='800 44px '+FNT;x.fillText('mm.uniku.ac.id/adventure',W/2,1236);
  x.fillStyle='#8A6A1F';x.font='600 22px '+FNT;x.textAlign='right';x.fillText(new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),W-120,1094);
