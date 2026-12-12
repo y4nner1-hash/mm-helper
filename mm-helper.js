@@ -8,7 +8,7 @@
   "use strict";
   var me = document.currentScript;
   var DIR = me ? me.src.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") : "";
-  var AVATAR = DIR + "mm-helper-avatar.jpg?v=2";
+  var AVATAR = DIR + "mm-helper-avatar-maskot.jpg";
   var EN = /^\/en(\/|$)/.test(location.pathname) || (me && me.getAttribute("data-lang") === "en");
   var LANG = EN ? "en" : "id";
   var WA1 = "6287723555665", WA2 = "6287724383301";
@@ -962,7 +962,21 @@
 ".mmh-form input:focus{border-color:var(--c2)}" +
 ".mmh-form button{background:var(--c);color:#fff;border:0;border-radius:50%;width:42px;height:42px;padding:0;cursor:pointer;font-size:17px;flex:none}" +
 "@media (max-width:480px){#mmh{right:12px;bottom:12px}#mmh.open{right:0;bottom:0;left:0;top:0}.mmh-panel{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0}.mmh-bubble{display:none}.mmh-launch .mmh-face{width:76px;height:76px}}" +
-"@media (prefers-reduced-motion:reduce){#mmh *{animation:none!important}}";
+".mmh-hide .mmh-launch{visibility:hidden}.mmh-pop .mmh-launch{animation:mmhPop .5s cubic-bezier(.3,1.6,.5,1) both}" +
+"#mmh-sapa,#mmh-sapa *{box-sizing:border-box;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}" +
+"#mmh-sapa{--c:#0b4f8a;--c2:#0e6bb8;position:fixed;right:12px;bottom:8px;z-index:2147483001;display:flex;align-items:flex-end;gap:4px;transition:transform 1.1s cubic-bezier(.5,0,.7,.4),opacity .9s .3s;transform-origin:100% 100%}" +
+"#mmh-sapa.pulang{transform:translate(10px,10px) scale(.3);opacity:0;pointer-events:none}" +
+".mmh-sb{position:relative;background:#fff;color:#1d2733;border-radius:16px 16px 4px 16px;padding:13px 14px 12px;box-shadow:0 10px 34px rgba(0,0,0,.25);width:290px;max-width:calc(100vw - 180px);margin-bottom:150px;animation:mmhPop .5s .5s ease-out both}" +
+".mmh-sb b{display:block;font-size:16px;margin:0 26px 4px 0;color:#1d2733}.mmh-sb p{margin:0 0 10px;font-size:14px;line-height:1.45;color:#4a5563}" +
+".mmh-sb .mmh-x2{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:19px;color:#8794a3;cursor:pointer;padding:0;margin:0}" +
+".mmh-sb .mmh-chip.u{background:var(--c,#0b4f8a);border-color:var(--c,#0b4f8a);color:#fff}" +
+".mmh-stg{position:relative;width:240px;height:300px;flex:none;animation:mmhRise .8s cubic-bezier(.2,.9,.3,1.2) both}" +
+".mmh-stg img{position:absolute;left:50%;bottom:0;height:96%;transform:translateX(-50%);transition:opacity .5s}" +
+".mmh-stg canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;cursor:pointer}" +
+".mmh-stg.on canvas{opacity:1}.mmh-stg.on img{opacity:0}" +
+"@keyframes mmhRise{from{transform:translateY(110%)}to{transform:none}}" +
+"@media (max-width:480px){.mmh-stg{width:140px;height:180px}.mmh-sb{margin-bottom:90px;max-width:calc(100vw - 160px);font-size:13px}.mmh-sb p{font-size:13.5px}}" +
+"@media (prefers-reduced-motion:reduce){#mmh *,#mmh-sapa,#mmh-sapa *{animation:none!important;transition:none!important}}";
 
   function face() { return "<div class='mmh-face'><img src='" + AVATAR + "' alt='MM_helper'></div>"; }
 
@@ -1078,6 +1092,53 @@
     }, 1200);
     (window.__mmdbg = window.__mmdbg || {}).tanya = TQ;
     root.querySelector("form").onsubmit = function (e) { e.preventDefault(); ask(input.value); input.value = ""; };
+
+    // Sapaan maskot 3D: beranda saja, sekali per kunjungan (sessionStorage), lalu masuk ke tombol help desk
+    function sapa() {
+      var home = /^\/(en\/?)?$/.test(location.pathname) || (me && me.getAttribute("data-sapa") === "paksa");
+      if (!home || TQ !== undefined) return;
+      try { if (sessionStorage.getItem("mmh-sapa") && !(me && me.getAttribute("data-sapa") === "paksa")) return; sessionStorage.setItem("mmh-sapa", "1"); } catch (e) { return; }
+      var P = EN ? "/en/admission/" : "/penerimaan/";
+      var S = EN ? { j: "Hello, welcome!", i: "I'm MM_helper, the UNIKU Master of Management mascot. Ask me anything, I'm right here.", o: [["Ask me", "tanya", 1], ["Study paths", P + "#jalur"], ["Register", P + "#daftar"]], x: "Close" }
+                 : { j: "Halo, selamat datang!", i: "Saya MM_helper, maskot Magister Manajemen UNIKU. Mau tanya apa saja, saya siap bantu.", o: [["Tanya saya", "tanya", 1], ["Jalur Reguler & RPL", P + "#jalur"], ["Daftar", P + "#daftar"]], x: "Tutup" };
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, cn = navigator.connection || {};
+      var can3d = !reduce && !cn.saveData && !/2g/.test(cn.effectiveType || "") && !(navigator.deviceMemory && navigator.deviceMemory < 2);
+      if (can3d) { try { var tc = document.createElement("canvas"); can3d = !!(tc.getContext("webgl2") || tc.getContext("webgl")); } catch (e) { can3d = false; } }
+      var box = document.createElement("div"); box.id = "mmh-sapa"; box.lang = LANG;
+      box.innerHTML = "<div class='mmh-sb' role='status'><button type='button' class='mmh-x2' aria-label='" + S.x + "'>×</button><b>" + S.j + "</b><p>" + S.i + "</p><div class='mmh-chips'></div></div>" +
+        "<div class='mmh-stg'><img src='" + DIR + "maskot/headset.webp' alt='MM_helper'></div>";
+      var stg = box.querySelector(".mmh-stg"), ch = box.querySelector(".mmh-chips"), api = null, tm = 0, hov = false, gone = false;
+      S.o.forEach(function (o) {
+        var el = document.createElement(o[1] === "tanya" ? "button" : "a"); el.className = "mmh-chip" + (o[2] ? " u" : ""); el.textContent = o[0];
+        if (o[1] === "tanya") { el.type = "button"; el.onclick = function () { logQ("sapa", o[0], "tanya"); pulang(true); }; }
+        else { el.href = o[1]; el.onclick = function () { logQ("sapa", o[0], o[1]); }; }
+        ch.appendChild(el);
+      });
+      function pulang(buka) {
+        if (gone) return; gone = true; clearTimeout(tm);
+        if (api) { api.face(0.9); api.walk(true); }
+        box.classList.add("pulang");
+        setTimeout(function () {
+          box.remove(); if (api) api.destroy();
+          root.classList.remove("mmh-hide"); root.classList.add("mmh-pop");
+          if (buka) root.querySelector(".mmh-launch").onclick();
+        }, reduce ? 0 : 1100);
+      }
+      function jadwal(ms) { clearTimeout(tm); tm = setTimeout(function () { hov ? jadwal(3000) : pulang(false); }, ms); }
+      box.querySelector(".mmh-x2").onclick = function () { pulang(false); };
+      box.addEventListener("pointerenter", function () { hov = true; });
+      box.addEventListener("pointerleave", function () { hov = false; });
+      root.classList.add("mmh-hide"); document.body.appendChild(box); jadwal(8000);
+      if (can3d) import(DIR + "maskot/maskot3d.min.js").then(function (m) {
+        if (gone) return;
+        api = m.mount(stg, { headset: true, onTap: function () { } }); stg.classList.add("on");
+        setTimeout(function () { if (api && !gone) api.wave(); }, 500);
+      }).catch(function () { });
+      DBG.sapa = can3d ? "3d" : "gambar";
+    }
+    var DBG = window.__mmdbg = window.__mmdbg || {};
+    function mulaiSapa() { try { sapa(); } catch (e) { root.classList.remove("mmh-hide"); } }
+    if (document.readyState === "complete") setTimeout(mulaiSapa, 600); else addEventListener("load", function () { setTimeout(mulaiSapa, 600); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
