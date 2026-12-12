@@ -59,6 +59,32 @@ function buildKartu(){KARTU=[
  {id:'global',t:'Kiprah internasional',d:f('global')},
  {id:'dosen',t:'Tim dosen',d:f('dosen-gb')+' '+f('dosen-dr')}];}
 buildKartu();
+/* DOSEN MM: siapa saja dosennya diambil dari SINTA (sinta/dosen.json di repo mm-helper, disinkron
+   otomatis setiap hari). Nama bergelar dan bidang keahlian diambil dari kartu Tim Dosen di web
+   (halaman Program, #tim-dosen). Daftar cadangan di bawah = salinan 12 Des 2026, dipakai bila keduanya gagal.
+   Keputusan Kaprodi (12 Des 2026): wajah dosen TIDAK ditampilkan. Dosen tampil sebagai siluet. */
+var DS_URL=R.getAttribute('data-dosen')||'https://cdn.jsdelivr.net/gh/y4nner1-hash/mm-helper@main/sinta/dosen.json';
+var DCAD=[['5990843','DIKDIK HARJADI','Prof. Dr. H. Dikdik Harjadi, M.Si.','Manajemen Pemasaran'],['5983637','LILI KARMELA FITRIANI','Dr. Hj. Lili Karmela Fitriani, M.Si.','Manajemen Pemasaran & Operasional'],
+ ['6661523','DEDE DJUNIARDI','Dr. Dede Djuniardi, M.M.','Manajemen Keuangan & Strategi'],['6798253','YANNERI ELFA KISWARA RAHMANTYA','Dr. Yanneri Elfa Kiswara Rahmantya, M.M.','Kepemimpinan, Inovasi & Kreativitas'],
+ ['6003739','HERMA WIHARNO','Dr. Herma Wiharno, M.Si.','Manajemen Keuangan'],['6686320','RINA MASRUROH','Dr. Rina Masruroh, S.E., M.E.Sy.','Manajemen SDM & Kewirausahaan']];
+var DOSEN=DCAD.map(function(a){return {id:a[0],sinta:a[1],nama:a[2],bidang:a[3]};});
+var KENAL={};try{(JSON.parse(localStorage.getItem('mm-dosen')||'[]')||[]).forEach(function(k){KENAL[k]=1;});}catch(e){}
+function kenalN(){return DOSEN.filter(function(d){return KENAL[d.id];}).length;}
+function dosen(id){return DOSEN.filter(function(d){return d.id===id;})[0];}
+function tcase(t){return String(t).toLowerCase().replace(/(^|[\s'-])(\S)/g,function(m,a,b){return a+b.toUpperCase();});}
+function tok(t){return String(t).toUpperCase().replace(/[^A-Z\s]/g,' ').split(/\s+/).filter(function(w){return w.length>2;});}
+function loadD(){if(!window.fetch||location.protocol==='file:')return;var key='mm-dosen-v2';
+ try{var c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<36e5){if(c.d&&c.d.length)DOSEN=c.d;return;}}catch(e){}
+ var web=fetch('/wp-json/wp/v2/pages/328?_fields=content',{credentials:'omit'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+ var sin=fetch(DS_URL,{credentials:'omit'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+ Promise.all([sin,web]).then(function(v){var js=v[0],wb=[];
+  if(v[1]&&v[1].content&&window.DOMParser){var d=new DOMParser().parseFromString(v[1].content.rendered,'text/html'),sec=d.getElementById('tim-dosen');
+   if(sec)sec.querySelectorAll('b').forEach(function(b){var sp=[],e=b.nextElementSibling;while(e){if(e.tagName==='SPAN')sp.push(clean(e.textContent));e=e.nextElementSibling;}wb.push({nama:clean(b.textContent),bidang:sp[0]||''});});}
+  if(!js||!js.dosen||!js.dosen.length)return;
+  var out=js.dosen.map(function(s){var tk=tok(s.nama),w=wb.filter(function(x){var u=tok(x.nama);return tk.every(function(t){return u.indexOf(t)>-1;});})[0],cad=dosen(s.id);
+   return {id:s.id,sinta:s.nama,nama:w?w.nama:cad?cad.nama:tcase(s.nama),bidang:w?w.bidang:cad?cad.bidang:''};});
+  DOSEN=out;try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:out}));}catch(e){}});}
+
 var KN=9;function kart(id){return KARTU.filter(function(k){return k.id===id;})[0];}
 var KIDS=['akreditasi','kurikulum','hybrid','tugasakhir','rpl','biaya','lapangan','global','dosen'];
 
@@ -76,7 +102,7 @@ var ST={
 var CH={jalur:{q:'Kamu sekarang di posisi mana?',o:[{to:'reguler',n:'Baru lulus / meniti karier',s:'Jalur Reguler',hot:POS==='baru'||POS==='karier'},{to:'rpl',n:'Sudah lama bekerja',s:'Jalur RPL',hot:POS==='lama'}]},
  goal:{q:'Apa yang ingin kamu capai?',o:[{to:'karier',n:'Naik karier',s:'Peran lebih strategis'},{to:'usaha',n:'Membesarkan usaha',s:'Bisnis sendiri atau keluarga'},{to:'pemimpin',n:'Memimpin perubahan',s:'Menggerakkan tim'}]}};
 var ROUTE_N={reguler:'Reguler',rpl:'RPL',karier:'Naik Karier',usaha:'Membesarkan Usaha',pemimpin:'Memimpin Perubahan'};
-var S;function reset(){S={st:'lobi',i:0,kata:'',path:['lobi'],busy:0,seen:{},badges:[],caseOk:false,got:[],certShown:false};}
+var S;function reset(){S={st:'lobi',i:0,kata:'',path:['lobi'],busy:0,seen:{},badges:[],caseOk:false,got:[],certShown:false,dm:{},dq:null,dTepat:0,dTemu:0};}
 var HAVE={};try{(JSON.parse(localStorage.getItem('mm-kartu')||'[]')||[]).forEach(function(k){if(KIDS.indexOf(k)>-1)HAVE[k]=1;});}catch(e){}
 function saveHave(){try{localStorage.setItem('mm-kartu',JSON.stringify(Object.keys(HAVE)));}catch(e){}}
 function haveN(){return Object.keys(HAVE).length;}
@@ -103,14 +129,15 @@ function show(snap){var n=node(),st=ST[S.st];LOC.innerHTML='<b>'+esc(n.t)+'</b>B
  var pins=(n.h||[]).map(function(h,i){return '<button type="button" class="f-pin" data-h="'+h.id+'" style="left:'+(SM.matches?62:(70-i*8))+'%;top:'+(SM.matches?27+i*10:36+i*14)+'%"><i>'+h.ic+'</i>'+esc(h.n)+(S.seen[h.id]?' ✓':'')+'</button>';});
  if(false){var q=CH[n.ch],k=q.o.length;pins=q.o.map(function(o,i){var x=k===2?[28,72][i]:[17,50,83][i];return '<button type="button" class="f-pin door'+(o.hot?' hot':'')+'" data-to="'+o.to+'" style="left:'+x+'%;top:40%"><i>🚪</i>'+esc(o.n)+'<small>'+esc(o.s)+'</small></button>';});
   pins.unshift('<div class="f-q">'+esc(q.q)+'</div>');}
- PINS.innerHTML='';
+ PINS.innerHTML='';var dz=dHere();if(dz)PINS.innerHTML=dNpc(dz);
  var acts='';if(n.ch){var q2=CH[n.ch];acts='<div class="f-q">'+esc(q2.q)+'</div><div class="f-cho n'+q2.o.length+'">'+q2.o.map(function(o){return '<button type="button" class="f-c'+(o.hot?' hot':'')+'" data-to="'+o.to+'"><b>'+esc(o.n)+'</b><small>'+esc(o.s)+'</small></button>';}).join('')+'</div>';}
  else if(n.h&&n.h.length)acts=n.h.map(function(h){return '<button type="button" class="f-a" data-h="'+h.id+'"><i>'+h.ic+'</i>'+(h.id==='aula'?'':'Masuk: ')+esc(h.n)+(S.seen[h.id]?' ✓':'')+'</button>';}).join('');
+ if(dz&&!n.end)acts+='<button type="button" class="f-a f-ad" data-dsn="'+dz.id+'"><i>👋</i>'+(S.dm[dKey()+'_ok']?'Dosen MM ✓':'Sapa dosen MM')+'</button>';
  ACT.innerHTML=acts;
  var last=S.i>=st.s.length-1;BGO.disabled=last;BGO.classList.toggle('off',last);
  drawMap();
  if(n.k&&S.got.indexOf(n.k)<0){KW.innerHTML='<span class="w-kartu f-kc" data-k="'+n.k+'"><b>MM</b><i>'+(KIDS.indexOf(n.k)+1)+'</i></span>';setTimeout(function(){kGet(n.k);},RM?0:700);}else KW.innerHTML='';
- if(n.say)say(n.say,3600);else if(n.ch)BUB.classList.add('off');else if(n.h&&n.h.length)say('Ketuk tombol emas di bawah.',2800);}
+ if(n.say)say(n.say,3600);else if(dz&&!S.dm[dKey()+'_ok'])say('Ada dosen MM di sini. Kenali beliau!',3000);else if(n.ch)BUB.classList.add('off');else if(n.h&&n.h.length)say('Ketuk tombol emas di bawah.',2800);}
 var FR=['b1','b2','b3','b4'];FR.concat(['b-diam']).forEach(function(n){var i=new Image();i.src=IMG+n+'.webp';});
 var DUR=1500;function walk(cb){if(RM){cb();return;}var k=0;S.busy=1;MAN.parentNode.classList.add('walk');MAN.src=IMG+FR[0]+'.webp';var t=setInterval(function(){MAN.src=IMG+FR[++k%4]+'.webp';},DUR/10);
  setTimeout(function(){clearInterval(t);MAN.src=IMG+'b-diam.webp';MAN.parentNode.classList.remove('walk');S.busy=0;cb();},DUR);}
@@ -122,12 +149,33 @@ function forward(){if(S.busy||!OV.hidden)return;var st=ST[S.st];if(S.i>=st.s.len
 function goStage(to){T('rute',{dari:S.st,ke:to});trans(function(){S.st=to;S.i=0;S.path.push(to);});}
 BGO.addEventListener('click',forward);
 R.querySelector('.f-tap').addEventListener('click',forward);
-BIN.addEventListener('click',function(){if(S.busy)return;var n=node();if(n.ch){say('Ketuk salah satu pintu pilihan.',2400);PINS.querySelectorAll('.door').forEach(function(d){d.classList.remove('flash');d.offsetWidth;d.classList.add('flash');});return;}
+BIN.addEventListener('click',function(){if(S.busy)return;var n=node(),dz=dHere();if(dz&&!S.dm[dKey()+'_ok'])return dMeet(dz.id);if(n.ch){say('Ketuk salah satu pintu pilihan.',2400);PINS.querySelectorAll('.door').forEach(function(d){d.classList.remove('flash');d.offsetWidth;d.classList.add('flash');});return;}
  var h=(n.h||[]).filter(function(h){return !S.seen[h.id];})[0]||(n.h||[])[0];if(h)act(h.id);else say('Tidak ada yang bisa dibuka di sini. Ketuk Maju.',2400);});
 BBAG.addEventListener('click',function(){T('album');album();});
-ACT.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||S.busy)return;if(b.dataset.to)return goStage(b.dataset.to);act(b.dataset.h);});
-PINS.addEventListener('click',function(e){var b=e.target.closest('.f-pin');if(!b||S.busy)return;if(b.dataset.to)return goStage(b.dataset.to);act(b.dataset.h);});
+ACT.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||S.busy)return;if(b.dataset.dsn)return dMeet(b.dataset.dsn);if(b.dataset.to)return goStage(b.dataset.to);act(b.dataset.h);});
+PINS.addEventListener('click',function(e){var dd=e.target.closest('.f-dsn');if(dd&&!S.busy)return dMeet(dd.dataset.dsn);var b=e.target.closest('.f-pin');if(!b||S.busy)return;if(b.dataset.to)return goStage(b.dataset.to);act(b.dataset.h);});
 function act(id){T('pintu',{ruang:id,babak:S.st});if(id==='aula'){S.end=1;drawMap();return aEnd();}if(id==='strategi')return sIntro();if(id==='pimpin')return aCase();rInfo(id);}
+/* Kenali Dosen MM: satu dosen per adegan, urutan acak, yang belum dikenal didahulukan. */
+function dKey(){return S.st+':'+S.i;}
+function dHere(){var k=dKey();if(S.dm[k]===undefined){if(!S.dq){var a=DOSEN.slice().sort(function(){return Math.random()-.5;});S.dq=a.filter(function(d){return !KENAL[d.id];}).concat(a.filter(function(d){return KENAL[d.id];})).map(function(d){return d.id;});}
+  var n=node();S.dm[k]=(n.end||!S.dq.length)?'':S.dq.shift();}return S.dm[k]?dosen(S.dm[k]):null;}
+var SIL='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="19"/><path d="M14 100c0-24 16-38 36-38s36 14 36 38z"/></svg>';
+function dAva(d,cls,ok){return '<span class="'+cls+(ok?' ok':'')+'">'+SIL+'<b>'+(ok?'✓':'?')+'</b></span>';}
+function dClue(d){return d.bidang?'Beliau mengampu bidang <b>'+esc(d.bidang)+'</b>.':'';}
+function dNpc(d){var ok=S.dm[dKey()+'_ok'];return '<button type="button" class="f-dsn'+(ok?' ok':'')+'" data-dsn="'+d.id+'" aria-label="Sapa dosen MM">'+dAva(d,'av',ok)+'<span class="nm">'+(ok?esc(d.nama.split(',')[0]):'Siapa beliau?')+'</span></button>';}
+function dMeet(id){var d=dosen(id);if(!d)return;var k=dKey();T('dosen',{aksi:'sapa',dosen:id});
+ if(S.dm[k+'_ok'])return dCard(d,null);
+ if(!d.bidang){S.dm[k+'_ok']=1;KENAL[id]=1;try{localStorage.setItem('mm-dosen',JSON.stringify(Object.keys(KENAL)));}catch(e){}return dCard(d,true);}
+ var bl=d.bidang.toLowerCase(),lain=DOSEN.filter(function(x){var xb=(x.bidang||'').toLowerCase();return x.id!==id&&xb&&xb.indexOf(bl)<0&&bl.indexOf(xb)<0;}).sort(function(){return Math.random()-.5;}).slice(0,2),opt=lain.concat([d]).sort(function(){return Math.random()-.5;});
+ open(head('sambut','Kenali Dosen MM','Kamu berpapasan dengan dosen MM yang misterius. '+dClue(d)+' Siapa beliau?')+
+  '<div class="d-q">'+dAva(d,'d-big')+'<div class="d-opts">'+opt.map(function(o){return '<button type="button" class="w-opt" data-pick="'+o.id+'">'+esc(o.nama)+'</button>';}).join('')+'</div></div>');
+ on('[data-pick]',function(b){var ok=b.getAttribute('data-pick')===id;S.dm[k+'_ok']=1;S.dTemu++;if(ok)S.dTepat++;var baru=!KENAL[id];KENAL[id]=1;try{localStorage.setItem('mm-dosen',JSON.stringify(Object.keys(KENAL)));}catch(e){}
+  T('dosen',{aksi:'tebak',dosen:id,tepat:ok,baru:baru,kenal:kenalN()});if(kenalN()>=DOSEN.length)badge('kenal-dosen','Kenal Semua Dosen');dCard(d,ok);show.quiet=1;});}
+function dCard(d,ok){var n=kenalN();
+ open(head(ok===false?'pikir':'jempol','Dosen MM · kenal '+n+'/'+DOSEN.length,ok===null?'Ini dosen yang sudah kamu kenal.':ok?'Tepat! Senang berkenalan.':'Belum tepat. Kenalan dulu, ya.')+
+  '<div class="d-card">'+dAva(d,'d-big',true)+'<div><b>'+esc(d.nama)+'</b>'+(d.bidang?'<span>'+esc(d.bidang)+'</span>':'')+'<small>Dosen Magister Manajemen UNIKU</small></div></div>'+
+  '<div class="w-row"><button class="w-btn" data-back>← Lanjut berjalan</button><a class="w-btn line" href="/program/#tim-dosen" target="_blank" rel="noopener">Tim dosen ↗</a></div>');
+ on('[data-back]',function(){close();var p=PINS.querySelector('.f-dsn');if(p)p.outerHTML=dNpc(d);var a=ACT.querySelector('.f-ad');if(a)a.innerHTML='<i>👋</i>Dosen MM ✓';});}
 function say(t,ms){BUB.textContent=t;BUB.classList.remove('off');clearTimeout(say.t);say.t=setTimeout(function(){BUB.classList.add('off');},ms||3200);}
 
 /* kartu */
@@ -243,6 +291,7 @@ function aEnd(){S.seen.aula=1;badge('magister','Calon Magister');var g=S.path[2]
  T('selesai',{rute:S.path.join('>'),kartu:n,kasus:S.caseOk,posisi:POS});
  open('<div class="w-head res"><img src="'+IMG+'toga.webp" alt=""><div class="w-res" style="flex:1"><small>Sampai di Aula Wisuda · Rute '+esc(routeTxt())+'</small><h3>'+p[0]+'</h3><p>'+p[1]+' '+(jal==='rpl'?'Jalur RPL mungkin cocok: '+esc(f('rpl-masa').replace(/^Masa studi:\s*/,''))+'. Kelayakan diputuskan tim asesor setelah berkas diperiksa.':'Jalur Reguler: '+esc(f('reg-masa').replace(/^Masa studi:\s*/,''))+', untuk lulusan S1 dari semua bidang.')+'</p><div class="w-badges">'+S.badges.map(function(b){return '<span>'+b.label+'</span>';}).join('')+'</div></div></div>'+
  '<div class="w-note k-end"><b>Kartu MM: '+n+'/'+KN+'.</b> '+(n<KN?'Kartu lain ada di rute berbeda. Main lagi dan pilih pintu lain untuk melengkapinya.':'Semua kartu lengkap. Kamu Penjelajah MM sejati!')+'</div>'+
+ '<div class="w-note k-end"><b>Dosen MM: kenal '+kenalN()+'/'+DOSEN.length+'.</b> '+(S.dTemu?'Tebakan tepat '+S.dTepat+' dari '+S.dTemu+' dosen di rute ini. ':'')+(kenalN()<DOSEN.length?'Main lagi untuk bertemu dosen lainnya.':'Kamu sudah mengenal semua dosen MM!')+'</div>'+
  certBlock()+
  '<div class="w-row"><button class="w-btn line" data-again>↺ Coba rute lain</button><button class="w-btn" data-hd>Tanya Help Desk</button><a class="w-btn line" href="/penerimaan/#kontak" data-c="konsultasi">Konsultasi via WhatsApp</a></div>');
  certWire('akhir');on('[data-hd]',function(){helpdesk('hasil');});on('[data-again]',function(){T('ulang');start(true);});
@@ -306,17 +355,18 @@ function kDraw(id){var k=kart(id),c=document.createElement('canvas'),W=1080,H=10
 function album(){var n=haveN();
  open(head('jempol','Kartu MM '+n+'/'+KN,n===KN?'Lengkap! Semua kartu sudah kamu kumpulkan.':'Kartu terambil otomatis saat dilewati. Setiap rute punya kartu yang berbeda.')+
  '<div class="k-grid">'+KIDS.map(function(id,i){var k=kart(id),g=HAVE[id];return '<div class="k-c'+(g?' on':'')+'"><span class="no">'+(i+1)+'</span>'+(g?'<b>'+esc(k.t)+'</b><p>'+esc(k.d)+'</p><button type="button" class="sh" data-k="'+id+'">Bagikan</button>':'<b>?</b><p>Belum ditemukan. Coba rute lain.</p>')+'</div>';}).join('')+'</div>'+
+ '<h3 class="w-h" style="margin:18px 0 8px;font-size:18px">Dosen MM · kenal '+kenalN()+'/'+DOSEN.length+'</h3><div class="d-grid">'+DOSEN.map(function(d){var g=KENAL[d.id];return '<div class="d-c'+(g?' on':'')+'">'+dAva(d,'av',g)+'<b>'+(g?esc(d.nama):'Belum dikenal')+'</b>'+(g&&d.bidang?'<small>'+esc(d.bidang)+'</small>':'')+'</div>';}).join('')+'</div>'+
  '<div class="w-row"><button class="w-btn" data-back>← Kembali ke lorong</button></div>');
  on('[data-back]',close);on('[data-k]',function(b){var id=b.getAttribute('data-k'),k=kart(id);T('kartu_bagikan',{kartu:id});shareCv(kDraw(id),'kartu-mm-'+id+'.png','Kartu MM: '+k.t,'Tahukah kamu? '+k.t+': '+k.d+' Jelajahi Lorong MM UNIKU: '+URL_G,'kartu_bagikan');});}
 
 function start(again){reset();kUpd();GOT.hidden=true;S.end=0;BG1.classList.add('on');BG2.classList.remove('on');setBg(BG1,node());MAN.src=IMG+'b-diam.webp';show();BUB.classList.add('off');
  var n=haveN();
  open(head('sambut','MM UNIKU Hybrid Adventure',again?'Ayo coba rute lain! Pilih pintu yang berbeda untuk menemukan kartu baru.':'Halo! Ayo jelajahi Sekolah Pascasarjana UNIKU bersama saya.')+
- '<ul class="w-li" style="margin:4px 0 6px"><li>Ketuk <b>Maju</b> (atau ketuk layar) untuk berjalan. Ketuk tombol emas di bawah untuk masuk ruangan atau memilih pintu.</li><li>Ada 3 babak. Di akhir setiap babak, kamu memilih pintu.</li><li>Kartu MM masuk ke <b>Ransel</b>'+(n?' (sudah ada '+n+'/'+KN+')':'')+'. Setiap rute punya kartu berbeda.</li><li>Di Aula Wisuda kamu mendapat Sertifikat Penjelajah untuk dibagikan.</li></ul>'+
+ '<ul class="w-li" style="margin:4px 0 6px"><li>Ketuk <b>Maju</b> (atau ketuk layar) untuk berjalan. Ketuk tombol emas di bawah untuk masuk ruangan atau memilih pintu.</li><li>Ada 3 babak. Di akhir setiap babak, kamu memilih pintu.</li><li>Kartu MM masuk ke <b>Ransel</b>'+(n?' (sudah ada '+n+'/'+KN+')':'')+'. Setiap rute punya kartu berbeda.</li><li>Di sepanjang jalan ada <b>dosen MM</b>. Sapa dan tebak siapa beliau.</li><li>Di Aula Wisuda kamu mendapat Sertifikat Penjelajah untuk dibagikan.</li></ul>'+
  '<div class="w-row"><button class="w-btn gold" data-go>Mulai petualangan →</button></div>');
  on('[data-go]',function(){close();say(node().say,3600);});
  T('mulai',{posisi:POS,ulang:!!again,kartu:n,versi:'foto'});try{localStorage.setItem('mm-adv','1');}catch(e){}}
 ['sambut','tunjuk','pikir','headset','jempol','toga'].forEach(function(n){var i=new Image();i.src=IMG+n+'.webp';});
 R.restart=function(p){POS=p;start();};
-loadF();start();
+loadF();loadD();start();
 })();
