@@ -976,7 +976,12 @@
 ".mmh-stg.on canvas{opacity:1}.mmh-stg.on img{opacity:0}" +
 "@keyframes mmhRise{from{transform:translateY(110%)}to{transform:none}}" +
 "@media (max-width:480px){.mmh-stg{width:140px;height:180px}.mmh-sb{margin-bottom:90px;max-width:calc(100vw - 160px);font-size:13px}.mmh-sb p{font-size:13.5px}}" +
-"@media (prefers-reduced-motion:reduce){#mmh *,#mmh-sapa,#mmh-sapa *{animation:none!important;transition:none!important}}";
+"#mmh-pend{position:fixed;right:398px;bottom:16px;width:220px;height:280px;z-index:2147483000;pointer-events:none;opacity:0;transform:translateY(30px) scale(.9);transform-origin:100% 100%;transition:opacity .4s,transform .6s cubic-bezier(.2,.9,.3,1.2)}" +
+"#mmh-pend.on{opacity:1;transform:none}#mmh-pend canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;cursor:pointer}" +
+"#mmh-pend.pulang{opacity:0;transform:translate(300px,40px) scale(.25);transition:transform .9s ease-in,opacity .7s .2s}" +
+"@media (max-width:760px){#mmh-pend{display:none}}" +
+"@media (max-width:480px){#mmh-pend{display:block;left:4px;right:auto;top:2px;bottom:auto;width:72px;height:88px;z-index:2147483002;transform-origin:50% 0}#mmh-pend.pulang{transform:scale(.3)}.mmh-pd .mmh-head>.mmh-face{visibility:hidden}}" +
+"@media (prefers-reduced-motion:reduce){#mmh *,#mmh-sapa,#mmh-sapa *,#mmh-pend{animation:none!important;transition:none!important}}";
 
   function face() { return "<div class='mmh-face'><img src='" + AVATAR + "' alt='MM_helper'></div>"; }
 
@@ -1030,6 +1035,7 @@
         else logQ(res.chip ? "tombol" : (res.kind || "lain"), res.q, (res.id || strip(res.html).slice(0, 20)) + (res.mood ? " ~" + res.mood : ""));
         if (v[0]) { res = { html: v[0], chips: false, kind: "found", q: res.q }; }
         t.innerHTML = res.html; log.scrollTop = log.scrollHeight;
+        if (PEND && root.classList.contains("open") && /fun|smalltalk|found|faq/.test(res.kind || "")) { try { if (Math.random() < 0.35 || res.kind === "fun") PEND.wave(); } catch (e) { } }
         if (res.chips) chips();
         else if (res.go) chips(false, res.go);
         if (LOG && (res.kind === "faq" || res.kind === "found")) rate(t, res);
@@ -1073,6 +1079,7 @@
     });
     root.querySelector(".mmh-launch").onclick = function () {
       root.classList.add("open"); input.focus();
+      try { pendamping(true); } catch (e) { }
       if (!started) {
         started = true;
         add(ME.name ? UI.hello.replace(/^(Halo|Hi) 👋/, "$1 lagi, " + esc(ME.name) + "! 👋").replace(" lagi,", EN ? " again," : " lagi,") : UI.hello, "bot");
@@ -1082,7 +1089,39 @@
         log.scrollTop = 0;
       }
     };
-    root.querySelector(".mmh-x").onclick = function () { root.classList.remove("open"); };
+    root.querySelector(".mmh-x").onclick = function () { root.classList.remove("open"); pendamping(false); };
+    // Pendamping 3D: setiap help desk dibuka, maskot keluar di samping jendela obrolan (ponsel: kecil di kepala obrolan)
+    var PEND = null, pendEl = null, pendLoad = null;
+    function bisa3d() {
+      var cn = navigator.connection || {};
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || cn.saveData || /2g/.test(cn.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory < 2)) return false;
+      try { var tc = document.createElement("canvas"); return !!(tc.getContext("webgl2") || tc.getContext("webgl")); } catch (e) { return false; }
+    }
+    function pendamping(on) {
+      if (!on) {
+        if (pendEl && pendEl.classList.contains("on")) {
+          if (PEND) { PEND.face(0.9); PEND.walk(true); }
+          pendEl.classList.add("pulang");
+          setTimeout(function () { if (!root.classList.contains("open")) { pendEl.classList.remove("on", "pulang"); root.classList.remove("mmh-pd"); if (PEND) { PEND.walk(false); PEND.face(null); } } }, 900);
+        }
+        return;
+      }
+      if (innerWidth > 760 && innerWidth < 900) return; // ruang sempit di samping panel
+      if (pendLoad === false) return;
+      if (!pendEl) {
+        if (!bisa3d()) { pendLoad = false; return; }
+        pendEl = document.createElement("div"); pendEl.id = "mmh-pend"; pendEl.setAttribute("aria-hidden", "true"); document.body.appendChild(pendEl);
+        pendLoad = import(DIR + "maskot/maskot3d.min.js").then(function (m) {
+          PEND = m.mount(pendEl, { headset: true }); return PEND;
+        }).catch(function () { pendLoad = false; });
+      }
+      Promise.resolve(pendLoad).then(function (a) {
+        if (!a || !root.classList.contains("open")) return;
+        pendEl.classList.remove("pulang"); pendEl.classList.add("on"); root.classList.add("mmh-pd");
+        a.walk(false); a.face(null); setTimeout(function () { a.wave(); }, 350);
+      });
+    }
+    API.pendamping = function () { return !!PEND; };
     // Tautan dari medsos: ?tanya=1 membuka MM_helper otomatis; ?tanya=<teks> sekaligus menanyakannya
     var TQ = (location.search.match(/[?&]tanya=([^&#]*)/) || [])[1];
     if (TQ !== undefined) setTimeout(function () {
