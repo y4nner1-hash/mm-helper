@@ -1138,7 +1138,7 @@
       if (!home || TQ !== undefined) return;
       try { if (sessionStorage.getItem("mmh-sapa") && !(me && me.getAttribute("data-sapa") === "paksa")) return; sessionStorage.setItem("mmh-sapa", "1"); } catch (e) { return; }
       var P = EN ? "/en/admission/" : "/penerimaan/";
-      var S = EN ? { j: "Hello, welcome!", i: "I'm Kang Emem, the UNIKU Master of Management mascot (MM, with the Sundanese greeting "Kang"). Ask me anything, I'm right here.", o: [["Ask me", "tanya", 1], ["Study paths", P + "#jalur"], ["Register", P + "#daftar"]], x: "Close" }
+      var S = EN ? { j: "Hello, welcome!", i: "I'm Kang Emem, the UNIKU Master of Management mascot (MM, with the Sundanese greeting Kang). Ask me anything, I'm right here.", o: [["Ask me", "tanya", 1], ["Study paths", P + "#jalur"], ["Register", P + "#daftar"]], x: "Close" }
                  : { j: "Halo, selamat datang!", i: "Saya Kang Emem, maskot Magister Manajemen UNIKU. Mau tanya apa saja, saya siap bantu.", o: [["Tanya saya", "tanya", 1], ["Jalur Reguler & RPL", P + "#jalur"], ["Daftar", P + "#daftar"]], x: "Tutup" };
       var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, cn = navigator.connection || {};
       var can3d = !reduce && !cn.saveData && !/2g/.test(cn.effectiveType || "") && !(navigator.deviceMemory && navigator.deviceMemory < 2);
