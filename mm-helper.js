@@ -1,5 +1,5 @@
 /*!
- * MM_helper — Help desk FAQ Magister Manajemen UNIKU (Bahasa Indonesia & English)
+ * Kang Emem — Help desk FAQ Magister Manajemen UNIKU (Bahasa Indonesia & English)
  * Bahasa mengikuti halaman: /en/... = English, selain itu Bahasa Indonesia.
  * Jawaban diperbarui otomatis dari halaman website (Beranda, Program, Penerimaan, Alumni) sesuai bahasanya.
  * Data hasil sinkron tersedia di window.MMHelper.data dan event "mmh:data" (dipakai mm-journey.js).
@@ -18,17 +18,17 @@
   var UI = {
     id: {
       bubble: "Ada yang bisa saya bantu? 👋", sub: "Help desk Magister Manajemen UNIKU", ph: "Tulis pertanyaan Anda…",
-      open: "Buka MM_helper", close: "Tutup", send: "Kirim", q: "Pertanyaan",
+      open: "Buka Kang Emem", close: "Tutup", send: "Kirim", q: "Pertanyaan",
       hello: "Halo 👋 Pilih topik di bawah, atau ketik pertanyaan apa saja tentang MM UNIKU.",
-      greet: "Halo! Saya <b>MM_helper</b>. Silakan tanya seputar Prodi Magister Manajemen UNIKU, misalnya biaya, jalur RPL, atau jadwal kuliah.",
+      greet: "Halo! Saya <b>Kang Emem</b>. Silakan tanya seputar Prodi Magister Manajemen UNIKU, misalnya biaya, jalur RPL, atau jadwal kuliah.",
       thanks: "Sama-sama! Semoga sukses melanjutkan studi magister. Ada lagi yang ingin ditanyakan? 😊",
       unknown: "Maaf, saya belum menemukan jawabannya di website. Coba pilih topik di bawah, atau tanyakan langsung ke tim PMB lewat WhatsApp " + wa(WA1, "0877 2355 5665") + "."
     },
     en: {
       bubble: "Need any help? 👋", sub: "Master of Management UNIKU help desk", ph: "Type your question…",
-      open: "Open MM_helper", close: "Close", send: "Send", q: "Question",
+      open: "Open Kang Emem", close: "Close", send: "Send", q: "Question",
       hello: "Hi 👋 Pick a topic below, or type any question about MM UNIKU.",
-      greet: "Hi! I'm <b>MM_helper</b>. Ask me about the UNIKU Master of Management program, such as tuition, the RPL pathway, or class schedules.",
+      greet: "Hi! I'm <b>Kang Emem</b>. Ask me about the UNIKU Master of Management program, such as tuition, the RPL pathway, or class schedules.",
       thanks: "You're welcome! Good luck with your master's studies. Anything else I can help with? 😊",
       unknown: "Sorry, I couldn't find that on our website. Pick a topic below, or contact the admissions team on WhatsApp " + wa(WA1, "+62 877 2355 5665") + "."
     }
@@ -550,7 +550,7 @@
     ? "I'm really sorry you're feeling this way. You don't have to carry it alone. Please reach out to someone you trust, or in Indonesia call the mental health line <b>119 ext. 8</b> (SEJIWA). If you're in immediate danger, call <b>112</b>. 💛"
     : "Saya ikut sedih Anda sedang merasa seberat ini. Anda tidak harus menanggungnya sendirian. Cobalah bicara dengan orang yang Anda percaya, atau hubungi layanan kesehatan jiwa <b>119 ext. 8</b> (SEJIWA). Bila dalam bahaya, segera hubungi <b>112</b>. 💛";
   var SMALL = EN ? [
-    { re: /\b(who are you|what are you|your name|are you (a )?(bot|robot|ai|human|real))\b/, a: ["I'm <b>MM_helper</b>, the virtual assistant of MM UNIKU. Not human, but I know our admission brochure by heart 😄", "Beep boop 🤖 I'm MM_helper. No coffee breaks, no days off, just answers about the Master of Management program."], go: ["biaya", "rpl"] },
+    { re: /\b(who are you|what are you|your name|are you (a )?(bot|robot|ai|human|real))\b/, a: ["I'm <b>Kang Emem</b>, the virtual assistant of MM UNIKU. Not human, but I know our admission brochure by heart 😄", "Beep boop 🤖 I'm Kang Emem. No coffee breaks, no days off, just answers about the Master of Management program."], go: ["biaya", "rpl"] },
     { re: /\b(how are you|how r u|hows it going|whats up|wassup)\b/, a: ["Battery at 100% and ready to help ⚡ How about you? Planning your master's?", "Great, thanks for asking! Even better if I can help you plan your next degree 😊"], go: ["rpl", "jadwalkuliah"] },
     { re: /\b(joke|jokes|funny|make me laugh|pun)\b/, a: ["What's the difference between a strategic plan and an ex? The plan gets reviewed every year. The ex just stays in the past 😄", "A good manager is like Wi-Fi: you barely notice them, but everyone feels connected 📶", "Why do MM students love SWOT? It's the only analysis where admitting weaknesses earns you points 😎"], go: ["kurikulum"] },
     { re: /\b(love|single|girlfriend|boyfriend|crush|date me|marry)\b/, a: ["My heart belongs to the admission brochure 💛 But many students do find great (business) partners in class!", "I'm in a committed relationship with our FAQ 😄 Want to meet it?"], go: ["alumni", "kerjasama"] },
@@ -566,7 +566,7 @@
     { re: /\b(bye|goodbye|see you|see ya|good night)\b/, a: ["See you! Good luck with your plans 👋", "Bye for now! I'm here 24/7 whenever you need me 😊"] },
     { re: /^ (ok|okay|sure|cool|nice|great|alright) $/, a: ["👍 Anything else?", "Great! Feel free to ask anything else 😊"] }
   ] : [
-    { re: /(kamu|anda|kau|lu|lo|elu|kakak|kak|min|mimin) (siapa|itu apa|robot|bot|ai|manusia|asli)|siapa (kamu|anda|kau|lu|lo|elu|nama ?mu|namamu)|nama (kamu|mu|anda)|namamu/, a: ["Saya <b>MM_helper</b>, asisten virtual Magister Manajemen UNIKU. Bukan manusia, tapi brosur PMB sudah saya hafal di luar kepala 😄", "Bip bup 🤖 Saya MM_helper. Tidak perlu ngopi, tidak kenal libur, siap menjawab seputar kuliah MM kapan saja."], go: ["biaya", "rpl"] },
+    { re: /(kamu|anda|kau|lu|lo|elu|kakak|kak|min|mimin) (siapa|itu apa|robot|bot|ai|manusia|asli)|siapa (kamu|anda|kau|lu|lo|elu|nama ?mu|namamu)|nama (kamu|mu|anda)|namamu/, a: ["Saya <b>Kang Emem</b>, asisten virtual Magister Manajemen UNIKU. Bukan manusia, tapi brosur PMB sudah saya hafal di luar kepala 😄", "Bip bup 🤖 Saya Kang Emem. Tidak perlu ngopi, tidak kenal libur, siap menjawab seputar kuliah MM kapan saja."], go: ["biaya", "rpl"] },
     { re: /(apa kabar|gimana kabar|bagaimana kabar|kabarnya gimana|kabar baik|kumaha damang|damang)/, a: ["Alhamdulillah sehat, baterai 100% ⚡ Bagaimana dengan Anda? Sedang merencanakan S2?", "Kabar baik! Apalagi kalau bisa bantu Anda menyiapkan kuliah magister 😊"], go: ["rpl", "jadwalkuliah"] },
     { re: /(lelucon|lucu|jokes?|lawak|ngelawak|candaan|receh|tebak tebakan|tebakan|ngebanyol|hibur)/, a: ["Apa bedanya rencana strategis dengan mantan? Rencana strategis dievaluasi tiap tahun, mantan cukup dikenang 😄", "Manajer yang baik itu seperti Wi-Fi: jarang kelihatan, tapi semua merasa terhubung 📶", "Kenapa mahasiswa MM suka analisis SWOT? Karena cuma di situ mengakui kelemahan justru dapat nilai 😎", "Tebak-tebakan: manajer apa yang paling sabar? Manajer antrean... eh, manajer risiko, karena selalu siap dengan kemungkinan terburuk 😅"], go: ["kurikulum"] },
     { re: /(bisa (tambah|makin|jadi) pinta?r|kamu belajar|belajar apa kamu|kamu bisa belajar|kamu makin pinta?r|kok bisa pinta?r)/, a: ["Bisa dong! 🤓 Setiap percakapan (tanpa identitas) ditinjau tim setiap minggu, lalu saya diajari jawaban yang lebih pas. Jadi makin sering ditanya, makin pintar. Mau coba tanya soal kuliah MM?"], go: ["biaya", "rpl"], pri: true },
@@ -766,7 +766,7 @@
     }
     return res;
   }
-  // Tanya balik: jawaban dari pengunjung atas pertanyaan MM_helper sebelumnya
+  // Tanya balik: jawaban dari pengunjung atas pertanyaan Kang Emem sebelumnya
   function followUp(raw, t) {
     if (!CTX) return null;
     var c = CTX; CTX = null;
@@ -983,7 +983,7 @@
 "@media (max-width:480px){#mmh-pend{display:block;left:4px;right:auto;top:2px;bottom:auto;width:72px;height:88px;z-index:2147483002;transform-origin:50% 0}#mmh-pend.pulang{transform:scale(.3)}.mmh-pd .mmh-head>.mmh-face{visibility:hidden}}" +
 "@media (prefers-reduced-motion:reduce){#mmh *,#mmh-sapa,#mmh-sapa *,#mmh-pend{animation:none!important;transition:none!important}}";
 
-  function face() { return "<div class='mmh-face'><img src='" + AVATAR + "' alt='MM_helper'></div>"; }
+  function face() { return "<div class='mmh-face'><img src='" + AVATAR + "' alt='Kang Emem'></div>"; }
 
   function init() {
     if (document.getElementById("mmh")) return;
@@ -991,8 +991,8 @@
     var root = document.createElement("div"); root.id = "mmh"; root.lang = LANG;
     root.innerHTML =
       "<button type='button' class='mmh-launch' aria-label='" + UI.open + "'><span class='mmh-bubble'>" + UI.bubble + "</span><span style='position:relative'>" + face() + "<i class='mmh-dot'></i></span></button>" +
-      "<div class='mmh-panel' role='dialog' aria-label='MM_helper'>" +
-      "<div class='mmh-head'>" + face() + "<div><b>MM_helper</b><small>" + UI.sub + "</small></div><button type='button' class='mmh-x' aria-label='" + UI.close + "'>×</button></div>" +
+      "<div class='mmh-panel' role='dialog' aria-label='Kang Emem'>" +
+      "<div class='mmh-head'>" + face() + "<div><b>Kang Emem</b><small>" + UI.sub + "</small></div><button type='button' class='mmh-x' aria-label='" + UI.close + "'>×</button></div>" +
       "<div class='mmh-log' aria-live='polite'></div>" +
       "<form class='mmh-form'><input placeholder='" + UI.ph + "' aria-label='" + UI.q + "'><button aria-label='" + UI.send + "'>➤</button></form></div>";
     document.body.appendChild(root);
@@ -1085,7 +1085,7 @@
         add(ME.name ? UI.hello.replace(/^(Halo|Hi) 👋/, "$1 lagi, " + esc(ME.name) + "! 👋").replace(" lagi,", EN ? " again," : " lagi,") : UI.hello, "bot");
         chips(true);
         try { offerGame(); } catch (e) { }
-        if (LOG) { var nt = document.createElement("div"); nt.className = "mmh-note"; nt.textContent = EN ? "Chats are saved anonymously to help MM_helper learn." : "Percakapan disimpan tanpa identitas untuk melatih MM_helper."; log.appendChild(nt); }
+        if (LOG) { var nt = document.createElement("div"); nt.className = "mmh-note"; nt.textContent = EN ? "Chats are saved anonymously to help Kang Emem learn." : "Percakapan disimpan tanpa identitas untuk melatih Kang Emem."; log.appendChild(nt); }
         log.scrollTop = 0;
       }
     };
@@ -1122,7 +1122,7 @@
       });
     }
     API.pendamping = function () { return !!PEND; };
-    // Tautan dari medsos: ?tanya=1 membuka MM_helper otomatis; ?tanya=<teks> sekaligus menanyakannya
+    // Tautan dari medsos: ?tanya=1 membuka Kang Emem otomatis; ?tanya=<teks> sekaligus menanyakannya
     var TQ = (location.search.match(/[?&]tanya=([^&#]*)/) || [])[1];
     if (TQ !== undefined) setTimeout(function () {
       root.querySelector(".mmh-launch").onclick();
@@ -1138,14 +1138,14 @@
       if (!home || TQ !== undefined) return;
       try { if (sessionStorage.getItem("mmh-sapa") && !(me && me.getAttribute("data-sapa") === "paksa")) return; sessionStorage.setItem("mmh-sapa", "1"); } catch (e) { return; }
       var P = EN ? "/en/admission/" : "/penerimaan/";
-      var S = EN ? { j: "Hello, welcome!", i: "I'm MM_helper, the UNIKU Master of Management mascot. Ask me anything, I'm right here.", o: [["Ask me", "tanya", 1], ["Study paths", P + "#jalur"], ["Register", P + "#daftar"]], x: "Close" }
-                 : { j: "Halo, selamat datang!", i: "Saya MM_helper, maskot Magister Manajemen UNIKU. Mau tanya apa saja, saya siap bantu.", o: [["Tanya saya", "tanya", 1], ["Jalur Reguler & RPL", P + "#jalur"], ["Daftar", P + "#daftar"]], x: "Tutup" };
+      var S = EN ? { j: "Hello, welcome!", i: "I'm Kang Emem, the UNIKU Master of Management mascot (MM, with the Sundanese greeting "Kang"). Ask me anything, I'm right here.", o: [["Ask me", "tanya", 1], ["Study paths", P + "#jalur"], ["Register", P + "#daftar"]], x: "Close" }
+                 : { j: "Halo, selamat datang!", i: "Saya Kang Emem, maskot Magister Manajemen UNIKU. Mau tanya apa saja, saya siap bantu.", o: [["Tanya saya", "tanya", 1], ["Jalur Reguler & RPL", P + "#jalur"], ["Daftar", P + "#daftar"]], x: "Tutup" };
       var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, cn = navigator.connection || {};
       var can3d = !reduce && !cn.saveData && !/2g/.test(cn.effectiveType || "") && !(navigator.deviceMemory && navigator.deviceMemory < 2);
       if (can3d) { try { var tc = document.createElement("canvas"); can3d = !!(tc.getContext("webgl2") || tc.getContext("webgl")); } catch (e) { can3d = false; } }
       var box = document.createElement("div"); box.id = "mmh-sapa"; box.lang = LANG;
       box.innerHTML = "<div class='mmh-sb' role='status'><button type='button' class='mmh-x2' aria-label='" + S.x + "'>×</button><b>" + S.j + "</b><p>" + S.i + "</p><div class='mmh-chips'></div></div>" +
-        "<div class='mmh-stg'><img src='" + DIR + "maskot/headset.webp' alt='MM_helper'></div>";
+        "<div class='mmh-stg'><img src='" + DIR + "maskot/headset.webp' alt='Kang Emem'></div>";
       var stg = box.querySelector(".mmh-stg"), ch = box.querySelector(".mmh-chips"), api = null, tm = 0, hov = false, gone = false;
       S.o.forEach(function (o) {
         var el = document.createElement(o[1] === "tanya" ? "button" : "a"); el.className = "mmh-chip" + (o[2] ? " u" : ""); el.textContent = o[0];

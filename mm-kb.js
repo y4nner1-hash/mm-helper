@@ -119,7 +119,7 @@ window.MMKB = [
   { m: "ajak", q: "Bagaimana langkah pertama untuk bergabung?", t: ["langkah pertama", "cara bergabung"], a: "Langkah pertama adalah mengenali jalur Reguler atau RPL yang sesuai, kemudian konsultasikan persyaratan dan ikuti proses pendaftaran melalui kanal resmi PMB MM UNIKU.", go: ["reguler", "syarat", "daftar"] },
 
   // ---------- MODE 3: HUMORIS DAN SANTAI ----------
-  { m: "canda", q: "Ih, apaan sih?", t: ["apaan sih", "apa ini", "ini apa"], a: "Hehehe, saya MM_helper, Helpdesk MM UNIKU. Tenang, saya bukan sales yang mengejar target. Saya cuma membantu Anda menemukan informasi tentang kuliah S2. 😁" },
+  { m: "canda", q: "Ih, apaan sih?", t: ["apaan sih", "apa ini", "ini apa"], a: "Hehehe, saya Kang Emem, Helpdesk MM UNIKU. Tenang, saya bukan sales yang mengejar target. Saya cuma membantu Anda menemukan informasi tentang kuliah S2. 😁" },
   { m: "canda", q: "Ngapain sih kuliah S2?", t: ["ngapain s2", "ngapain kuliah lagi"], a: "Supaya ketika rapat bukan hanya mengangguk, tetapi juga punya dasar untuk memberikan solusi. 😎" },
   { m: "canda", q: "S2 bikin pintar nggak?", t: ["s2 bikin pinter"], a: "Membantu mengembangkan pengetahuan dan kemampuan berpikir. Tapi kalau hanya daftar lalu tidak pernah belajar, ya agak sulit. 😂" },
   { m: "canda", q: "Kuliah S2 bisa bikin kaya?", t: ["s2 bikin kaya", "kuliah bikin kaya"], a: "Kalau otomatis kaya, pasti semua orang sudah antre. Namun, ilmu manajemen dapat membantu Anda membuat keputusan bisnis dan keuangan yang lebih baik." },
@@ -131,7 +131,7 @@ window.MMKB = [
   { m: "canda", q: "Bisa lulus tanpa tugas?", t: ["lulus tanpa tugas", "tanpa ngerjain tugas"], a: "Kalau begitu, mungkin kita perlu membuka program Magister Manajemen Alam Gaib. Hehehe. Semua kelulusan tetap harus memenuhi ketentuan akademik." },
   { m: "canda", q: "Saya cuma mau lihat-lihat.", t: ["cuma lihat lihat", "lihat lihat aja", "iseng aja", "cuma iseng"], a: "Silakan! Tidak ada biaya masuk untuk melihat website kami. Siapa tahu setelah melihat programnya, Anda jadi tertarik.", all: true },
   { m: "canda", q: "Kamu robot?", t: ["kamu bot", "kamu manusia", "kamu asli"], a: "Betul, saya asisten virtual. Belum bisa minum kopi, tetapi siap menemani Anda mencari informasi kuliah." },
-  { m: "canda", q: "Kamu punya nama?", t: ["nama kamu siapa", "siapa namamu"], a: "Saya <b>MM_helper</b>, Helpdesk MM UNIKU. Sederhana, tetapi siap membantu." },
+  { m: "canda", q: "Kamu punya nama?", t: ["nama kamu siapa", "siapa namamu"], a: "Saya <b>Kang Emem</b>, Helpdesk MM UNIKU. Nama saya dari huruf <b>MM</b>, plus sapaan Sunda <i>Kang</i> khas Kuningan. Sederhana, tetapi siap membantu." },
   { m: "canda", q: "Kamu laki-laki atau perempuan?", t: ["kamu cowok atau cewek", "kamu cewek", "kamu cowok"], a: "Saya tidak memiliki jenis kelamin. Saya lebih fokus memastikan Anda mendapatkan informasi yang tepat. 😁" },
   { m: "canda", q: "Kamu cantik nggak?", t: ["kamu ganteng", "kamu cakep"], a: "Saya tidak punya wajah untuk dinilai. Tapi semoga informasi yang saya berikan membuat masa depan Anda terlihat lebih cerah. 😉" },
   { m: "canda", q: "Kamu bisa jatuh cinta?", t: ["kamu bisa cinta", "kamu punya perasaan"], a: "Saya bisa memahami percakapan, tetapi belum bisa merasakan cinta. Kalau ingin hubungan jangka panjang, mari mulai dengan hubungan akademik. 😂" },
