@@ -174,14 +174,14 @@ function goStage(to){S.busy=1;T('rute',{dari:S.st,ke:to});FADE.classList.add('on
   setTimeout(function(){FADE.classList.remove('on');S.busy=0;say(ST[to].say,4200);},60);},RM?0:300);}
 
 var INFO={
- help:function(){return {pose:'headset',say:'Ada yang belum jelas? MM_helper siap menjawab di pojok kanan bawah setiap halaman web ini.',li:['Tanya biaya, jadwal, syarat, atau jalur yang cocok','Percakapan disimpan tanpa identitas',f('layanan')],hd:1};},
+ help:function(){return {pose:'headset',say:'Ada yang belum jelas? Kang Emem siap menjawab di pojok kanan bawah setiap halaman web ini.',li:['Tanya biaya, jadwal, syarat, atau jalur yang cocok','Percakapan disimpan tanpa identitas',f('layanan')],hd:1};},
  tesis:function(){return {pose:'pikir',img:'foto-tesis',cap:'Sidang tesis, 30 Okt 2026',say:'Tugas akhir tidak harus tesis. Pilih bentuk yang sesuai pedoman.',li:[f('tugas-akhir')],link:['/program/#pedoman-tugas-akhir','Baca pedoman']};},
  rplinfo:function(){return {pose:'sambut',img:'foto-rpl',cap:'FGD RPL, 2 Des 2026',say:'Jalur RPL mengakui pengalaman kerjamu.',li:[f('rpl-masa'),f('rpl-syarat'),f('rpl-biaya'),f('cicil')],note:'Kelayakan RPL diputuskan tim asesor setelah berkas diperiksa.',link:['/penerimaan/#jalur','Info Jalur RPL']};},
  lapangan:function(){return {pose:'tunjuk',say:'Kuliah tidak hanya di kelas. Ini salah satu cara belajar di MM.',li:[f('lapangan')],link:['/program/#kuliah-lapangan','Tonton videonya']};}};
 function rInfo(id){var s=INFO[id](),d=door(id);S.seen[id]=1;
  open(head(s.pose,esc(d.n),s.say)+'<div class="w-card">'+(s.img?'<figure><img src="'+IMG+s.img+'.webp" alt="'+s.cap+'" loading="lazy"><figcaption>'+s.cap+'</figcaption></figure>':'')+
  '<div class="in"><ul class="w-li">'+s.li.filter(Boolean).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+(s.note?'<div class="w-note">'+s.note+'</div>':'')+'</div></div>'+
- '<div class="w-row"><button class="w-btn" data-back>← Kembali ke lorong</button>'+(s.hd?'<button class="w-btn line" data-hd>Coba tanya MM_helper</button>':'<a class="w-btn line" href="'+s.link[0]+'" target="_blank" rel="noopener">'+s.link[1]+' ↗</a>')+'</div>');
+ '<div class="w-row"><button class="w-btn" data-back>← Kembali ke lorong</button>'+(s.hd?'<button class="w-btn line" data-hd>Coba tanya Kang Emem</button>':'<a class="w-btn line" href="'+s.link[0]+'" target="_blank" rel="noopener">'+s.link[1]+' ↗</a>')+'</div>');
  on('[data-back]',close);on('[data-hd]',function(){helpdesk('ruang');});}
 
 /* Ruang Strategi */
