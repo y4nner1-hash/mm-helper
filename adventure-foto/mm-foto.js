@@ -68,18 +68,19 @@ var DCAD=[['5990843','DIKDIK HARJADI','Prof. Dr. H. Dikdik Harjadi, M.Si.','Mana
  ['6661523','DEDE DJUNIARDI','Dr. Dede Djuniardi, M.M.','Manajemen Keuangan & Strategi'],['6798253','YANNERI ELFA KISWARA RAHMANTYA','Dr. Yanneri Elfa Kiswara Rahmantya, M.M.','Kepemimpinan, Inovasi & Kreativitas'],
  ['6003739','HERMA WIHARNO','Dr. Herma Wiharno, M.Si.','Manajemen Keuangan'],['6686320','RINA MASRUROH','Dr. Rina Masruroh, S.E., M.E.Sy.','Manajemen SDM & Kewirausahaan']];
 /* Petunjuk peran (dicek 12 Des 2026): Dikdik Rektor UNIKU 2019-2020 (uny.ac.id, widyatama.ac.id); Lili Dekan FEB
-   (feb.uniku.ac.id/struktural-2); Herma Dekan FE 2019-2020 (uniku.ac.id, kuninganmass.com); Dede, Yanneri, Rina dari web MM.
+   (feb.uniku.ac.id/struktural-2) + asesor LAMEMBA (lamemba.or.id pengumuman 005/2023, news.afebsi.or.id 25-3-2023); Dikdik reviewer
+   Trikonomika SINTA 2 (journal.unpas.ac.id/index.php/trikonomika/reviewer); Herma Dekan FE 2019-2020 (uniku.ac.id, kuninganmass.com); Dede, Yanneri, Rina dari web MM.
    Baris tambahan di kartu Tim Dosen web (span ke-3 dst.) ikut dipakai sebagai petunjuk. */
-var DPERAN={'5990843':['Pernah menjabat Rektor Universitas Kuningan.','Satu-satunya Guru Besar di tim dosen MM.'],'5983637':['Menjabat Dekan Fakultas Ekonomi dan Bisnis UNIKU.'],
+var DPERAN={'5990843':['Pernah menjabat Rektor Universitas Kuningan.','Satu-satunya Guru Besar di tim dosen MM.','Reviewer jurnal Trikonomika (Universitas Pasundan) yang terakreditasi SINTA 2.'],'5983637':['Menjabat Dekan Fakultas Ekonomi dan Bisnis UNIKU.','Asesor LAMEMBA, lembaga akreditasi prodi ekonomi, manajemen, bisnis, dan akuntansi.'],
  '6003739':['Pernah menjabat Dekan Fakultas Ekonomi UNIKU.'],'6661523':['Kepala KUIKH UNIKU yang mendampingi 60 pelaku UKM dalam misi bisnis ke Hong Kong.'],
- '6798253':['Ketua Program Studi Magister Manajemen saat ini.'],'6686320':['Wakil Direktur Sekolah Pascasarjana UNIKU.','Tenaga Ahli KUNCI BERSAMA (kerja sama 10 kabupaten/kota).']};
+ '6798253':['Kaprodi Magister Manajemen saat ini yang baik hati.'],'6686320':['Wakil Direktur Sekolah Pascasarjana UNIKU.','Tenaga Ahli KUNCI BERSAMA (kerja sama 10 kabupaten/kota).']};
 var DOSEN=DCAD.map(function(a){return {id:a[0],sinta:a[1],nama:a[2],bidang:a[3],peran:DPERAN[a[0]]||[]};});
 var KENAL={};try{(JSON.parse(localStorage.getItem('mm-dosen')||'[]')||[]).forEach(function(k){KENAL[k]=1;});}catch(e){}
 function kenalN(){return DOSEN.filter(function(d){return KENAL[d.id];}).length;}
 function dosen(id){return DOSEN.filter(function(d){return d.id===id;})[0];}
 function tcase(t){return String(t).toLowerCase().replace(/(^|[\s'-])(\S)/g,function(m,a,b){return a+b.toUpperCase();});}
 function tok(t){return String(t).toUpperCase().replace(/[^A-Z\s]/g,' ').split(/\s+/).filter(function(w){return w.length>2;});}
-function loadD(){if(!window.fetch||location.protocol==='file:')return;var key='mm-dosen-v3';
+function loadD(){if(!window.fetch||location.protocol==='file:')return;var key='mm-dosen-v4';
  try{var c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<36e5){if(c.d&&c.d.length)DOSEN=c.d;return;}}catch(e){}
  var web=fetch('/wp-json/wp/v2/pages/328?_fields=content',{credentials:'omit'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
  var sin=fetch(DS_URL,{credentials:'omit'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
@@ -169,7 +170,7 @@ function dHere(){var k=dKey();if(S.dm[k]===undefined){if(!S.dq){var a=DOSEN.slic
 var SIL='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="19"/><path d="M14 100c0-24 16-38 36-38s36 14 36 38z"/></svg>';
 function dAva(d,cls,ok){return '<span class="'+cls+(ok?' ok':'')+'">'+SIL+'<b>'+(ok?'✓':'?')+'</b></span>';}
 function dClues(d){var c=(d.peran||[]).map(function(p){return {t:p,k:'p'};});if(d.bidang)c.push({t:'Beliau mengampu bidang '+d.bidang+'.',k:'b'});return c;}
-var DKW=['Dekan','Rektor','Guru Besar','Kepala','Direktur','Ketua'];
+var DKW=['Dekan','Rektor','Guru Besar','Kepala','Direktur','Kaprodi','Asesor','Reviewer'];
 function dNpc(d){var ok=S.dm[dKey()+'_ok'];return '<button type="button" class="f-dsn'+(ok?' ok':'')+'" data-dsn="'+d.id+'" aria-label="Sapa dosen MM">'+dAva(d,'av',ok)+'<span class="nm">'+(ok?esc(d.nama.split(',')[0]):'Siapa beliau?')+'</span></button>';}
 function dMeet(id){var d=dosen(id);if(!d)return;var k=dKey();T('dosen',{aksi:'sapa',dosen:id});
  if(S.dm[k+'_ok'])return dCard(d,null);
