@@ -67,22 +67,29 @@ var DS_URL=R.getAttribute('data-dosen')||'https://cdn.jsdelivr.net/gh/y4nner1-ha
 var DCAD=[['5990843','DIKDIK HARJADI','Prof. Dr. H. Dikdik Harjadi, M.Si.','Manajemen Pemasaran'],['5983637','LILI KARMELA FITRIANI','Dr. Hj. Lili Karmela Fitriani, M.Si.','Manajemen Pemasaran & Operasional'],
  ['6661523','DEDE DJUNIARDI','Dr. Dede Djuniardi, M.M.','Manajemen Keuangan & Strategi'],['6798253','YANNERI ELFA KISWARA RAHMANTYA','Dr. Yanneri Elfa Kiswara Rahmantya, M.M.','Kepemimpinan, Inovasi & Kreativitas'],
  ['6003739','HERMA WIHARNO','Dr. Herma Wiharno, M.Si.','Manajemen Keuangan'],['6686320','RINA MASRUROH','Dr. Rina Masruroh, S.E., M.E.Sy.','Manajemen SDM & Kewirausahaan']];
-var DOSEN=DCAD.map(function(a){return {id:a[0],sinta:a[1],nama:a[2],bidang:a[3]};});
+/* Petunjuk peran (dicek 12 Des 2026): Dikdik Rektor UNIKU 2019-2020 (uny.ac.id, widyatama.ac.id); Lili Dekan FEB
+   (feb.uniku.ac.id/struktural-2); Herma Dekan FE 2019-2020 (uniku.ac.id, kuninganmass.com); Dede, Yanneri, Rina dari web MM.
+   Baris tambahan di kartu Tim Dosen web (span ke-3 dst.) ikut dipakai sebagai petunjuk. */
+var DPERAN={'5990843':['Pernah menjabat Rektor Universitas Kuningan.','Satu-satunya Guru Besar di tim dosen MM.'],'5983637':['Menjabat Dekan Fakultas Ekonomi dan Bisnis UNIKU.'],
+ '6003739':['Pernah menjabat Dekan Fakultas Ekonomi UNIKU.'],'6661523':['Kepala KUIKH UNIKU yang mendampingi 60 pelaku UKM dalam misi bisnis ke Hong Kong.'],
+ '6798253':['Ketua Program Studi Magister Manajemen saat ini.'],'6686320':['Wakil Direktur Sekolah Pascasarjana UNIKU.','Tenaga Ahli KUNCI BERSAMA (kerja sama 10 kabupaten/kota).']};
+var DOSEN=DCAD.map(function(a){return {id:a[0],sinta:a[1],nama:a[2],bidang:a[3],peran:DPERAN[a[0]]||[]};});
 var KENAL={};try{(JSON.parse(localStorage.getItem('mm-dosen')||'[]')||[]).forEach(function(k){KENAL[k]=1;});}catch(e){}
 function kenalN(){return DOSEN.filter(function(d){return KENAL[d.id];}).length;}
 function dosen(id){return DOSEN.filter(function(d){return d.id===id;})[0];}
 function tcase(t){return String(t).toLowerCase().replace(/(^|[\s'-])(\S)/g,function(m,a,b){return a+b.toUpperCase();});}
 function tok(t){return String(t).toUpperCase().replace(/[^A-Z\s]/g,' ').split(/\s+/).filter(function(w){return w.length>2;});}
-function loadD(){if(!window.fetch||location.protocol==='file:')return;var key='mm-dosen-v2';
+function loadD(){if(!window.fetch||location.protocol==='file:')return;var key='mm-dosen-v3';
  try{var c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<36e5){if(c.d&&c.d.length)DOSEN=c.d;return;}}catch(e){}
  var web=fetch('/wp-json/wp/v2/pages/328?_fields=content',{credentials:'omit'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
  var sin=fetch(DS_URL,{credentials:'omit'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
  Promise.all([sin,web]).then(function(v){var js=v[0],wb=[];
   if(v[1]&&v[1].content&&window.DOMParser){var d=new DOMParser().parseFromString(v[1].content.rendered,'text/html'),sec=d.getElementById('tim-dosen');
-   if(sec)sec.querySelectorAll('b').forEach(function(b){var sp=[],e=b.nextElementSibling;while(e){if(e.tagName==='SPAN')sp.push(clean(e.textContent));e=e.nextElementSibling;}wb.push({nama:clean(b.textContent),bidang:sp[0]||''});});}
+   if(sec)sec.querySelectorAll('b').forEach(function(b){var sp=[],e=b.nextElementSibling;while(e){if(e.tagName==='SPAN')sp.push(clean(e.textContent));e=e.nextElementSibling;}wb.push({nama:clean(b.textContent),bidang:sp[0]||'',extra:sp.slice(2)});});}
   if(!js||!js.dosen||!js.dosen.length)return;
   var out=js.dosen.map(function(s){var tk=tok(s.nama),w=wb.filter(function(x){var u=tok(x.nama);return tk.every(function(t){return u.indexOf(t)>-1;});})[0],cad=dosen(s.id);
-   return {id:s.id,sinta:s.nama,nama:w?w.nama:cad?cad.nama:tcase(s.nama),bidang:w?w.bidang:cad?cad.bidang:''};});
+   var pr=(DPERAN[s.id]||[]).slice();(w?w.extra:[]).forEach(function(x){x=x.replace(/\.?$/,'.');if(!pr.some(function(y){return y.indexOf(x.slice(0,20))>-1;}))pr.push(x);});
+   return {id:s.id,sinta:s.nama,nama:w?w.nama:cad?cad.nama:tcase(s.nama),bidang:w?w.bidang:cad?cad.bidang:'',peran:pr};});
   DOSEN=out;try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:out}));}catch(e){}});}
 
 var KN=9;function kart(id){return KARTU.filter(function(k){return k.id===id;})[0];}
@@ -161,13 +168,16 @@ function dHere(){var k=dKey();if(S.dm[k]===undefined){if(!S.dq){var a=DOSEN.slic
   var n=node();S.dm[k]=(n.end||!S.dq.length)?'':S.dq.shift();}return S.dm[k]?dosen(S.dm[k]):null;}
 var SIL='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="19"/><path d="M14 100c0-24 16-38 36-38s36 14 36 38z"/></svg>';
 function dAva(d,cls,ok){return '<span class="'+cls+(ok?' ok':'')+'">'+SIL+'<b>'+(ok?'✓':'?')+'</b></span>';}
-function dClue(d){return d.bidang?'Beliau mengampu bidang <b>'+esc(d.bidang)+'</b>.':'';}
+function dClues(d){var c=(d.peran||[]).map(function(p){return {t:p,k:'p'};});if(d.bidang)c.push({t:'Beliau mengampu bidang '+d.bidang+'.',k:'b'});return c;}
+var DKW=['Dekan','Rektor','Guru Besar','Kepala','Direktur','Ketua'];
 function dNpc(d){var ok=S.dm[dKey()+'_ok'];return '<button type="button" class="f-dsn'+(ok?' ok':'')+'" data-dsn="'+d.id+'" aria-label="Sapa dosen MM">'+dAva(d,'av',ok)+'<span class="nm">'+(ok?esc(d.nama.split(',')[0]):'Siapa beliau?')+'</span></button>';}
 function dMeet(id){var d=dosen(id);if(!d)return;var k=dKey();T('dosen',{aksi:'sapa',dosen:id});
  if(S.dm[k+'_ok'])return dCard(d,null);
- if(!d.bidang){S.dm[k+'_ok']=1;KENAL[id]=1;try{localStorage.setItem('mm-dosen',JSON.stringify(Object.keys(KENAL)));}catch(e){}return dCard(d,true);}
- var bl=d.bidang.toLowerCase(),lain=DOSEN.filter(function(x){var xb=(x.bidang||'').toLowerCase();return x.id!==id&&xb&&xb.indexOf(bl)<0&&bl.indexOf(xb)<0;}).sort(function(){return Math.random()-.5;}).slice(0,2),opt=lain.concat([d]).sort(function(){return Math.random()-.5;});
- open(head('sambut','Kenali Dosen MM','Kamu berpapasan dengan dosen MM yang misterius. '+dClue(d)+' Siapa beliau?')+
+ var cl=dClues(d);if(!cl.length){S.dm[k+'_ok']=1;KENAL[id]=1;try{localStorage.setItem('mm-dosen',JSON.stringify(Object.keys(KENAL)));}catch(e){}return dCard(d,true);}
+ var c=cl[Math.floor(Math.random()*cl.length)],bl=(d.bidang||'').toLowerCase(),kw=DKW.filter(function(w){return c.t.indexOf(w)>-1;}),
+  lain=DOSEN.filter(function(x){if(x.id===id)return false;if(c.k==='b'){var xb=(x.bidang||'').toLowerCase();return !xb||(xb.indexOf(bl)<0&&bl.indexOf(xb)<0);}
+   return !kw.some(function(w){return (x.peran||[]).join(' ').indexOf(w)>-1;});}).sort(function(){return Math.random()-.5;}).slice(0,2),opt=lain.concat([d]).sort(function(){return Math.random()-.5;});
+ open(head('sambut','Kenali Dosen MM','Kamu berpapasan dengan dosen MM yang misterius. Petunjuk: <b>'+esc(c.t)+'</b> Siapa beliau?')+
   '<div class="d-q">'+dAva(d,'d-big')+'<div class="d-opts">'+opt.map(function(o){return '<button type="button" class="w-opt" data-pick="'+o.id+'">'+esc(o.nama)+'</button>';}).join('')+'</div></div>');
  on('[data-pick]',function(b){var ok=b.getAttribute('data-pick')===id;S.dm[k+'_ok']=1;S.dTemu++;if(ok)S.dTepat++;var baru=!KENAL[id];KENAL[id]=1;try{localStorage.setItem('mm-dosen',JSON.stringify(Object.keys(KENAL)));}catch(e){}
   T('dosen',{aksi:'tebak',dosen:id,tepat:ok,baru:baru,kenal:kenalN()});if(kenalN()>=DOSEN.length)badge('kenal-dosen','Kenal Semua Dosen');dCard(d,ok);show.quiet=1;});}
