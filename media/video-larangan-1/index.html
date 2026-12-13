@@ -44,18 +44,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .board{position:absolute;left:60px;right:60px;top:300px;background:#fff;border:8px solid var(--ch);border-radius:30px;padding:26px;text-align:center;transform:rotate(-3deg);box-shadow:0 18px 0 var(--dg)}
 .board b{display:block;font-size:82px;font-weight:900;line-height:1;color:var(--red);font-style:italic}
 .spark{position:absolute;font-size:70px}
-.think{position:absolute;left:80px;top:1240px;background:#fff;border-radius:40px;padding:24px 34px;font-size:44px;font-weight:800;box-shadow:0 14px 30px rgba(35,30,21,.15);z-index:5}
+.think{position:absolute;left:80px;top:1420px;background:#fff;border-radius:40px;padding:24px 34px;font-size:44px;font-weight:800;box-shadow:0 14px 30px rgba(35,30,21,.15);z-index:5}
 .meter{display:inline-block;width:220px;height:34px;border-radius:17px;background:#EFE4CB;vertical-align:middle;margin-left:14px;overflow:hidden}
 .meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--g),var(--red));transform-origin:left}
 /* s3 */
-.row5{position:absolute;left:40px;right:40px;top:420px;display:flex;justify-content:space-between}
+.row5{position:absolute;left:40px;right:40px;top:420px;transform:scale(1.0);display:flex;justify-content:space-between}
 .mini{width:180px;height:220px;position:relative}
 .mini .rf{height:56px;background:repeating-linear-gradient(90deg,var(--g) 0 30px,var(--cr) 30px 60px);border-radius:12px 12px 22px 22px}
 .mini .bd{height:164px;background:#6B4F2E;border-radius:0 0 12px 12px;position:relative}
 .mini .bd:after{content:"";position:absolute;left:24px;width:60px;top:50px;bottom:0;background:#3B2C1A;border-radius:8px 8px 0 0}
 .mini u{position:absolute;top:-62px;left:50%;margin-left:-32px;width:64px;height:64px;border-radius:50%;background:var(--ch);color:var(--g);font-weight:900;font-size:34px;display:flex;align-items:center;justify-content:center;text-decoration:none}
-.ppl{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;gap:6px;font-size:40px}
-.chips{position:absolute;left:70px;right:70px;top:1020px;display:flex;flex-direction:column;gap:26px;align-items:center}
+.ppl{position:absolute;left:0;right:0;top:690px;display:flex;justify-content:center;gap:6px;font-size:40px}
+.chips{position:absolute;left:70px;right:70px;top:880px;display:flex;flex-direction:column;gap:26px;align-items:center}
 .chip{display:flex;align-items:center;gap:20px;background:#fff;border:3px solid #E6D7B4;border-radius:999px;padding:18px 34px 18px 18px;font-size:46px;font-weight:800;box-shadow:0 12px 26px rgba(35,30,21,.12)}
 .chip i{width:70px;height:70px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:40px;font-weight:900;flex:none}
 .chip s{text-decoration-thickness:6px;text-decoration-color:var(--red)}
@@ -65,7 +65,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 /* s4 */
 .when{position:absolute;left:70px;top:240px;font-size:58px;font-weight:900;color:var(--g);font-style:italic}
 .calc{position:absolute;left:110px;top:520px;width:380px;height:540px;background:#3B3426;border-radius:40px;padding:30px;box-shadow:0 20px 0 #17130D;z-index:3}
-.calc .scr{background:#B9C79A;border-radius:16px;height:120px;font-size:58px;font-weight:900;text-align:right;padding:24px;color:var(--red);font-family:monospace}
+.calc .scr{background:#B9C79A;border-radius:16px;height:120px;font-size:44px;font-weight:900;text-align:right;padding:24px;color:var(--red);font-family:monospace}
 .calc .ks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
 .calc .ks i{height:64px;border-radius:14px;background:#5A5140}
 .calc .ks i:nth-child(4n){background:var(--g)}
@@ -74,6 +74,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .bill b{display:block;font-size:30px;font-weight:900;color:var(--red);letter-spacing:.08em}
 .bill i{display:block;height:12px;border-radius:6px;background:#EFE4CB;margin-top:16px}
 .bill u{display:block;margin-top:22px;font-size:34px;font-weight:900;text-decoration:none}
+.arms i{position:relative}.arms i:after{content:"";position:absolute;right:-14px;top:-4px;width:60px;height:60px;border-radius:50%;background:#E8C29A}
 .machine{position:absolute;left:600px;top:820px;width:300px;height:380px;z-index:2}
 .machine .b{position:absolute;inset:0;top:60px;background:#9AA0A6;border-radius:30px;border:8px solid #555}
 .machine .t{position:absolute;left:40px;right:40px;top:0;height:80px;background:#777;border-radius:20px 20px 0 0}
@@ -89,7 +90,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .q1{background:var(--dg)}.q2{background:#7A5B4A}.q3{background:var(--g);color:var(--ch)}.q4{background:var(--ch)}
 .tot{margin-top:20px;background:var(--cr);border-radius:18px;padding:16px 22px;font-size:34px;font-weight:800;display:flex;justify-content:space-between}
 .tot b{color:var(--red);font-weight:900}
-.stamp{position:absolute;left:90px;top:1250px;border:12px solid var(--red);color:var(--red);font-weight:900;font-size:66px;padding:14px 34px;border-radius:24px;transform:rotate(-8deg);background:rgba(255,255,255,.8);z-index:6;text-align:center;line-height:1.05}
+.stamp{position:absolute;left:60px;top:1300px;border:12px solid var(--red);color:var(--red);font-weight:900;font-size:66px;padding:14px 34px;border-radius:24px;transform:rotate(-8deg);background:rgba(255,255,255,.8);z-index:6;text-align:center;line-height:1.05}
+.ro{background:var(--cr);border-radius:20px;padding:18px 22px;margin-bottom:16px}
+.tg{display:flex;gap:10px;margin-bottom:10px}.tg em{font-style:normal;font-size:24px;font-weight:800;color:#fff;padding:6px 16px;border-radius:999px}
+.tg .q3{color:var(--ch)}
+.lb{display:flex;justify-content:space-between;font-size:38px;font-weight:900}.lb b{color:var(--dg)}
+.br{height:22px;border-radius:11px;background:#E6D7B4;margin-top:8px;overflow:hidden}.br i{display:block;height:100%;background:var(--dg);transform-origin:left}
+.ie{display:flex;gap:22px;align-items:center;margin:6px 0 4px}
+.gd{display:grid;grid-template-columns:repeat(3,52px);gap:6px}.gd i{height:52px;border-radius:8px;background:#EFE4CB;font-style:normal;font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center}
+.gd i.on{background:var(--g);color:var(--ch)}
+.ie .tx{font-size:34px;font-weight:900;line-height:1.15}.ie .tx small{display:block;font-size:24px;color:var(--dg);font-weight:800}
 /* s6 */
 .lg{position:absolute;top:150px;left:50%;width:600px;margin-left:-300px;background:#fff;border-radius:30px;padding:24px 34px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:5}
 .lg img{width:100%;display:block}
@@ -111,23 +121,24 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 
 <section class="sc light" id="s2">
  <div class="tag"><i></i>LARANGAN MANAJER</div><div class="ep">#1</div>
- <div class="shop"><div class="rf"></div><div class="bd"></div><div class="nm">Kopi Pak Budi</div><div class="dr"></div><div class="wn"></div></div>
+ <div class="shop"><div class="rf"></div><div class="bd"></div><div class="nm">Kopi Mr. X</div><div class="dr"></div><div class="wn"></div></div>
  <div class="board" style="left:430px;right:40px;top:300px"><b>BUKA CABANG<br>KE-5!</b></div>
  <div class="spark s1" style="left:420px;top:250px">✨</div><div class="spark s2" style="left:960px;top:480px">✨</div>
  <svg class="budi" id="b2" viewBox="0 0 400 900" style="left:60px;top:500px;width:400px;height:900px">
-  <g id="budiG">
-  <rect x="120" y="560" width="62" height="300" rx="26" fill="#3B2C1A"/><rect x="218" y="560" width="62" height="300" rx="26" fill="#3B2C1A"/>
-  <ellipse cx="146" cy="862" rx="52" ry="22" fill="#231E15"/><ellipse cx="254" cy="862" rx="52" ry="22" fill="#231E15"/>
-  <path d="M90 330 Q200 290 310 330 L330 600 Q200 630 70 600Z" fill="#E9E1CF"/>
-  <path d="M140 330 L260 330 L270 610 L130 610Z" fill="#8A6A1F"/><rect x="175" y="420" width="50" height="46" rx="8" fill="#C9A23F"/>
-  <path d="M95 340 Q30 420 60 520" stroke="#E9E1CF" stroke-width="54" fill="none" stroke-linecap="round"/>
-  <g id="armR"><path d="M305 340 Q380 300 360 200" stroke="#E9E1CF" stroke-width="54" fill="none" stroke-linecap="round"/><circle cx="360" cy="190" r="32" fill="#F1C9A0"/></g>
-  <circle cx="60" cy="530" r="30" fill="#F1C9A0"/>
-  <rect x="180" y="270" width="40" height="50" fill="#F1C9A0"/>
-  <ellipse cx="200" cy="200" rx="100" ry="110" fill="#F1C9A0"/>
-  <path d="M100 180 Q110 80 200 82 Q300 80 302 180 Q280 120 200 125 Q120 120 100 180Z" fill="#3B2C1A"/>
-  <path d="M150 238 Q175 222 200 236 Q225 222 250 238 Q225 252 200 244 Q175 252 150 238Z" fill="#3B2C1A"/>
+  <g id="mrxG">
+  <rect x="120" y="560" width="62" height="300" rx="26" fill="#231E15"/><rect x="218" y="560" width="62" height="300" rx="26" fill="#231E15"/>
+  <ellipse cx="146" cy="862" rx="52" ry="22" fill="#0F0C08"/><ellipse cx="254" cy="862" rx="52" ry="22" fill="#0F0C08"/>
+  <path d="M90 330 Q200 290 310 330 L330 600 Q200 630 70 600Z" fill="#2E2719"/>
+  <path d="M170 330 L230 330 L200 420Z" fill="#FAF6EC"/><path d="M193 340 L207 340 L214 470 L200 490 L186 470Z" fill="#C9A23F"/>
+  <path d="M120 420 L280 420 L290 610 L110 610Z" fill="#E9DCC0"/><text x="200" y="540" text-anchor="middle" font-family="P" font-weight="900" font-size="64" fill="#8A6A1F">X</text>
+  <path d="M95 340 Q30 420 60 520" stroke="#2E2719" stroke-width="54" fill="none" stroke-linecap="round"/>
+  <circle cx="60" cy="530" r="30" fill="#E8C29A"/>
+  <rect x="180" y="270" width="40" height="50" fill="#E8C29A"/>
+  <ellipse cx="200" cy="200" rx="100" ry="110" fill="#E8C29A"/>
+  <path d="M110 170 L290 170 L290 205 Q200 222 110 205Z" fill="#231E15"/>
+  <path d="M82 120 L318 120 L300 140 L100 140Z" fill="#231E15"/><path d="M128 120 Q132 40 200 38 Q268 40 272 120Z" fill="#231E15"/><rect x="128" y="96" width="144" height="16" fill="#C9A23F"/>
   </g>
+  <g id="armR"><path d="M305 340 Q380 300 360 200" stroke="#2E2719" stroke-width="54" fill="none" stroke-linecap="round"/><circle cx="360" cy="190" r="32" fill="#E8C29A"/></g>
  </svg>
  <div class="think">Feeling: <span class="meter"><i></i></span> 💯</div>
 </section>
@@ -149,11 +160,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 <section class="sc light" id="s4">
  <div class="tag"><i></i>LARANGAN MANAJER</div><div class="ep">#1</div>
  <div class="when">3 bulan kemudian…</div>
- <div class="calc"><div class="scr">-ERROR-</div><div class="ks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="calc" style="left:60px;width:330px"><div class="scr">-ERROR-</div><div class="ks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
  <div class="smoke m1" style="left:170px;top:440px"></div><div class="smoke m2" style="left:300px;top:420px"></div><div class="smoke m3" style="left:230px;top:380px"></div>
- <div class="machine" style="left:680px"><div class="t"></div><div class="b"></div><div class="c"></div></div>
- <svg class="budi" id="b4" viewBox="0 0 400 900" style="left:470px;top:720px;width:360px;height:810px"><use href="#budiG"/></svg>
- <div class="drop" style="position:absolute;left:820px;top:780px;font-size:70px;z-index:6">💧</div>
+ <div class="machine" style="left:640px;top:880px"><div class="t"></div><div class="b"></div><div class="c"></div></div>
+ <svg class="budi" id="b4" viewBox="0 0 400 900" style="left:340px;top:690px;width:360px;height:810px;z-index:3"><use href="#mrxG"/></svg>
+ <div class="arms" style="position:absolute;left:600px;top:985px;width:380px;z-index:4"><i style="display:block;height:52px;border-radius:26px;background:#2E2719;margin-bottom:60px"></i><i style="display:block;height:52px;border-radius:26px;background:#2E2719;width:90%"></i></div>
+ <div class="hugb" style="position:absolute;left:440px;top:600px;background:#fff;border-radius:34px;padding:20px 30px;font-size:40px;font-weight:800;box-shadow:0 12px 26px rgba(35,30,21,.18);z-index:6">"Cuma kamu yang<br>setia, Mesin…" 🥲</div>
+ <div class="drop" style="position:absolute;left:560px;top:860px;font-size:70px;z-index:6">💧</div>
  <div class="bill bl1" style="left:80px;top:1130px;transform:rotate(-8deg)"><b>TAGIHAN</b><i></i><i></i><u>Sewa ×5</u></div>
  <div class="bill bl2" style="left:330px;top:1170px;transform:rotate(6deg)"><b>TAGIHAN</b><i></i><i></i><u>Gaji ×5</u></div>
  <div class="bill bl3" style="left:200px;top:1300px;transform:rotate(-3deg)"><b>TAGIHAN</b><i></i><i></i><u>Listrik ×5</u></div>
@@ -162,13 +175,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 <section class="sc light" id="s5">
  <div class="tag"><i></i>LARANGAN MANAJER</div><div class="ep">#1</div>
  <div class="mx"><h3>Analisis <span>IFE · EFE</span></h3>
-  <div class="grid">
-   <div class="q q1">Kekuatan<small>Rasa kopi khas</small><u>3,4</u></div>
-   <div class="q q2">Kelemahan<small>Modal terbatas</small><u>1,8</u></div>
-   <div class="q q3">Peluang<small>Kantor baru dekat</small><u>3,1</u></div>
-   <div class="q q4">Ancaman<small>Pesaing di 3 lokasi</small><u>2,2</u></div>
-  </div>
-  <div class="tot"><span>Keputusan:</span><b>1 cabang dulu</b></div>
+  <div class="ro r1"><div class="tg"><em class="q1">Kekuatan</em><em class="q2">Kelemahan</em></div><div class="lb">IFE<b>2,9</b></div><div class="br"><i style="width:72%"></i></div></div>
+  <div class="ro r2"><div class="tg"><em class="q3">Peluang</em><em class="q4">Ancaman</em></div><div class="lb">EFE<b>2,6</b></div><div class="br"><i style="width:65%"></i></div></div>
+  <div class="ie"><div class="gd"><i></i><i></i><i></i><i></i><i class="on">V</i><i></i><i></i><i></i><i></i></div><div class="tx"><small>Matriks IE · Sel V</small>Pertahankan &amp; pelihara</div></div>
+  <div class="tot"><span>Keputusan:</span><b>Uji 1 cabang dulu</b></div>
  </div>
  <div style="position:absolute;left:560px;top:640px;transform:scaleX(-1);z-index:4;width:520px;height:1000px"><img class="mk" src="tunjuk.png" style="left:0;top:0;height:1000px"></div>
  <div class="stamp">DIHITUNG,<br>BUKAN DITEBAK</div>
@@ -192,11 +202,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 <script>
 var VO=window.VO||[3.6,3.4,4.4,3.4,6.6,8.4];
 var LEAD=0.4,GAP=0.5,TAIL=2.2,N=VO.length;
-var PAD=[0.2,0.5,0.6,1.8,0.3,0];var S=[],t=LEAD;for(var i=0;i<N;i++){S.push(+t.toFixed(3));t+=VO[i]+PAD[i]+GAP}
+var PAD=[0.2,0.5,0.6,2.4,0.3,0];var S=[],t=LEAD;for(var i=0;i<N;i++){S.push(+t.toFixed(3));t+=VO[i]+PAD[i]+GAP}
 var END=+(S[N-1]+VO[N-1]+TAIL).toFixed(3);
 var SUB=[
  ["Larangan Manajer #1:","Jangan pernah ambil keputusan tanpa data."],
- ["Pak Budi yakin bisnis kopinya laris.","Feeling-nya kuat."],
+ ["Mr. X yakin bisnis kopinya laris.","Feeling-nya kuat."],
  ["Tanpa cek pasar, tanpa hitung biaya,","lima cabang dibuka sekaligus."],
  ["Tiga bulan kemudian…","yang ramai cuma tagihan."],
  ["Keputusan besar butuh analisis.","Kekuatan, kelemahan, peluang, ancaman.","Dihitung, bukan ditebak."],
@@ -242,20 +252,21 @@ tl.from('#s3 .ppl',{opacity:0,duration:.3},a)
 cut(3);a=S[3];
 tl.from('#s4 .when',{x:-600,opacity:0,duration:.5},a)
   .from('#s4 .calc',{y:900,duration:.5,ease:'power3.out'},a+0.1)
-  .from('#s4 .machine,#b4',{x:600,duration:.5,ease:'power3.out'},a+0.2)
+  .from('#s4 .machine,#b4,#s4 .arms',{x:600,duration:.5,ease:'power3.out'},a+0.2)
   .to('#s4 .calc',{x:10,duration:.05,yoyo:true,repeat:15},a+0.7)
   .from('#s4 .smoke',{scale:0,opacity:0,duration:.6,stagger:.2},a+0.8)
   .to('#s4 .smoke',{y:-260,scale:1.8,opacity:0,duration:2.2,stagger:.3},a+1.3)
-  .to('#b4',{rotation:-6,transformOrigin:'50% 100%',duration:.4},a+0.9)
+  .to('#b4',{rotation:8,transformOrigin:'50% 100%',duration:.4},a+0.9).from('#s4 .arms i',{scaleX:0,transformOrigin:'0% 50%',duration:.35,stagger:.1},a+1.0).to('#s4 .arms',{y:8,duration:.25,yoyo:true,repeat:9},a+1.4).from('#s4 .hugb',{scale:0,transformOrigin:'80% 100%',duration:.4,ease:'back.out(2)'},a+VO[3]*0.9)
   .from('#s4 .drop',{y:-30,opacity:0,duration:.3},a+1.2).to('#s4 .drop',{y:80,opacity:0,duration:.8},a+1.6)
   .from('#s4 .bill',{y:-1500,rotation:40,duration:.5,stagger:.22,ease:'power2.in'},a+VO[3]*0.5);
 // 5
 cut(4);a=S[4];
 tl.from('#s5 .mk',{x:600,opacity:0,duration:.6,ease:'back.out(1.4)'},a)
   .from('#s5 .mx',{scale:.4,opacity:0,duration:.5,ease:'back.out(1.6)'},a+0.25);
-$$('#s5 .q').forEach(function(c,k){tl.from(c,{scale:0,duration:.35,ease:'back.out(2.4)'},a+VO[4]*(0.32+k*0.1))});
-$$('#s5 .q u').forEach(function(c,k){tl.from(c,{opacity:0,y:20,duration:.25},a+VO[4]*0.72+k*0.08)});
-tl.from('#s5 .tot',{opacity:0,y:30,duration:.35},a+VO[4]*0.8)
+$$('#s5 .tg em').forEach(function(c,k){tl.from(c,{scale:0,duration:.3,ease:'back.out(2.4)'},a+VO[4]*(0.3+k*0.09))});
+tl.from('#s5 .r1 .br i',{scaleX:0,duration:.5},a+VO[4]*0.45).from('#s5 .r2 .br i',{scaleX:0,duration:.5},a+VO[4]*0.62)
+  .from('#s5 .ie',{opacity:0,y:30,duration:.4},a+VO[4]*0.72).from('#s5 .gd .on',{scale:2.2,duration:.4,ease:'back.out(2)'},a+VO[4]*0.74);
+tl.from('#s5 .tot',{opacity:0,y:30,duration:.35},a+VO[4]*0.86)
   .from('#s5 .stamp',{scale:3,opacity:0,duration:.3,ease:'power4.in'},a+VO[4]*0.78)
   .to('#s5 .mx',{x:8,duration:.05,yoyo:true,repeat:3},a+VO[4]*0.78+0.3)
   .to('#s5 .mk',{y:-14,duration:1,yoyo:true,repeat:5,ease:'sine.inOut'},a+0.8);
