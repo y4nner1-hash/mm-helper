@@ -850,7 +850,16 @@
   // otomatis dipelajari widget tanpa perlu ubah kode.
   var sent = 0, SID = Math.random().toString(36).slice(2, 6);
   function mask(s) { return String(s).slice(0, 300).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[email]").replace(/(\+?\d[\d\s\-]{6,}\d)/g, "[nomor]"); }
+  // Statistik GA4: hanya jenis dan topik jawaban, TIDAK PERNAH isi pertanyaan. window.gtag hanya ada setelah pengunjung menekan "Setuju".
+  var gaN = 0;
+  function ga(name, p) { try { if (window.gtag && gaN++ < 40) window.gtag("event", name, p || {}); } catch (e) { } }
+  API.ga = ga;
   function logQ(type, q, extra) {
+    if (type !== "sapa") {
+      var tp = String(extra || "").replace(/\s*~.*$/, "").trim();
+      if (!/^[\w:.-]{1,40}$/.test(tp)) tp = "lain";
+      ga("helpdesk_tanya", { jenis: type, topik: tp });
+    }
     if (!LOG || sent++ > 60) return;
     var body = JSON.stringify({ type: type, q: mask(q || ""), extra: ("#" + SID + " " + (extra || "")).trim(), lang: LANG, page: location.pathname });
     try { fetch(LOG, { method: "POST", mode: "no-cors", body: body, keepalive: true }); } catch (e) { }
@@ -1080,6 +1089,7 @@
     root.querySelector(".mmh-launch").onclick = function () {
       root.classList.add("open"); input.focus();
       try { pendamping(true); } catch (e) { }
+      ga("helpdesk_buka", { kali: started ? "lagi" : "pertama" });
       if (!started) {
         started = true;
         add(ME.name ? UI.hello.replace(/^(Halo|Hi) 👋/, "$1 lagi, " + esc(ME.name) + "! 👋").replace(" lagi,", EN ? " again," : " lagi,") : UI.hello, "bot");
@@ -1198,6 +1208,30 @@
     DBG.journeyRequested = true;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadJourney); else loadJourney();
+
+  // FAQ terstruktur (schema.org FAQPage) untuk mesin pencari dan asisten AI, hanya di /penerimaan/.
+  // Jawaban diambil dari teks halaman itu sendiri (atribut data-fakta), jadi selalu sama dengan web.
+  function faqLD() {
+    if (!/^\/penerimaan\/?$/.test(location.pathname) || document.getElementById("mm-faq-ld")) return;
+    function t(k) { var e = document.querySelector("[data-fakta='" + k + "']"); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }
+    var Q = [], base = location.origin + "/penerimaan/";
+    function q(n, a) { if (a) Q.push({ "@type": "Question", name: n, acceptedAnswer: { "@type": "Answer", text: a } }); }
+    q("Apa syarat jalur RPL Magister Manajemen UNIKU?", t("rpl-syarat"));
+    var rm = t("rpl-masa"), gm = t("reg-masa");
+    q("Berapa lama masa studi Magister Manajemen UNIKU?", (rm || gm) ? [rm && "Jalur RPL: " + rm.replace(/^Masa studi:\s*/i, ""), gm && "Jalur Reguler: " + gm.replace(/^Masa studi:\s*/i, "")].filter(Boolean).join(". ") + "." : "");
+    var rb = t("rpl-biaya"), gb = t("reg-biaya"), ci = t("cicil");
+    q("Berapa biaya kuliah Magister Manajemen UNIKU?", (rb || gb) ? [rb && "Jalur RPL: " + rb, gb && "Jalur Reguler: " + gb].filter(Boolean).join(". ") + "." + (ci ? " " + ci : "") + " Rincian resmi ada di brosur PMB pada " + base : "");
+    q("Apa saja konsentrasi dan berapa SKS kurikulumnya?", t("kurikulum"));
+    q("Apa akreditasi Magister Manajemen UNIKU?", t("akr-label") ? t("akr-label") + " (LAMEMBA)." : "");
+    q("Bagaimana cara mendaftar Magister Manajemen UNIKU?", "Ikuti langkah Daftar dalam 3 langkah di " + base + "#daftar." + (t("layanan") ? " " + t("layanan") : ""));
+    DBG.faqLD = Q.length;
+    if (Q.length < 3) return;
+    var s = document.createElement("script");
+    s.type = "application/ld+json"; s.id = "mm-faq-ld";
+    s.text = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", url: base, inLanguage: "id", mainEntity: Q });
+    document.head.appendChild(s);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", faqLD); else faqLD();
 
   // Mode diagnosis: buka halaman dengan ?mmdebug=1 untuk melihat status widget di layar
   if (/[?&]mmdebug=1/.test(location.search)) setTimeout(function () {

@@ -225,8 +225,9 @@ var INFO={
 function rInfo(id){var s=INFO[id]();S.seen[id]=1;
  open(head(s.pose,esc(H[id].n),s.say)+'<div class="w-card">'+(s.img?'<figure><img src="'+IMG+s.img+'.webp" alt="" loading="lazy">'+(s.ai?'<figcaption>Ilustrasi ruangan</figcaption>':'<figcaption>Gedung SPs UNIKU</figcaption>')+'</figure>':'')+
  '<div class="in"><ul class="w-li">'+s.li.filter(Boolean).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+(s.note?'<div class="w-note">'+s.note+'</div>':'')+'</div></div>'+
- '<div class="w-row"><button class="w-btn" data-back>← Lanjut berjalan</button>'+(s.hd?'<button class="w-btn line" data-hd>Coba tanya Kang Emem</button>':'<a class="w-btn line" href="'+s.link[0]+'" target="_blank" rel="noopener">'+s.link[1]+' ↗</a>')+'</div>');
- on('[data-back]',close);on('[data-hd]',function(){helpdesk('ruang');});}
+ '<div class="w-row"><button class="w-btn" data-back>← Lanjut berjalan</button>'+(s.hd?'<button class="w-btn line" data-hd>Coba tanya Kang Emem</button>':'<a class="w-btn line" href="'+s.link[0]+'" target="_blank" rel="noopener">'+s.link[1]+' ↗</a>')+(id==='rplinfo'?'<a class="w-btn gold" href="/penerimaan/#daftar" data-dft="ruang-rpl">Daftar 3 langkah →</a>':'')+'</div>');
+ on('[data-back]',close);on('[data-hd]',function(){helpdesk('ruang');});dftWire();}
+function dftWire(){SH.querySelectorAll('[data-dft]').forEach(function(a){a.addEventListener('click',function(){T('cta',{ke:'daftar',dari:a.getAttribute('data-dft')});});});}
 
 /* Ruang Strategi */
 var CASE_S='<b>Rasa Kuningan</b> adalah toko oleh-oleh keluarga yang berdiri 15 tahun. Tape dan kuenya dikenal enak dan pelanggan lokalnya setia. Tapi hampir semua penjualan masih di toko, belum ada di marketplace, dan kemasannya plastik polos. Wisatawan ke Kuningan terus bertambah, ongkir makin murah, sementara toko oleh-oleh baru bermunculan dan harga bahan baku naik.';
@@ -372,8 +373,8 @@ function album(){var n=haveN();
  open(head('jempol','Kartu MM '+n+'/'+KN,n===KN?'Lengkap! Semua kartu sudah kamu kumpulkan.':'Kartu terambil otomatis saat dilewati. Setiap rute punya kartu yang berbeda.')+
  '<div class="k-grid">'+KIDS.map(function(id,i){var k=kart(id),g=HAVE[id];return '<div class="k-c'+(g?' on':'')+'"><span class="no">'+(i+1)+'</span>'+(g?'<b>'+esc(k.t)+'</b><p>'+esc(k.d)+'</p><button type="button" class="sh" data-k="'+id+'">Bagikan</button>':'<b>?</b><p>Belum ditemukan. Coba rute lain.</p>')+'</div>';}).join('')+'</div>'+
  '<h3 class="w-h" style="margin:18px 0 8px;font-size:18px">Dosen MM · kenal '+kenalN()+'/'+DOSEN.length+'</h3><div class="d-grid">'+DOSEN.map(function(d){var g=KENAL[d.id];return '<div class="d-c'+(g?' on':'')+'">'+dAva(d,'av',g)+'<b>'+(g?esc(d.nama):'Belum dikenal')+'</b>'+(g&&d.bidang?'<small>'+esc(d.bidang)+'</small>':'')+'</div>';}).join('')+'</div>'+
- '<div class="w-row"><button class="w-btn" data-back>← Kembali ke lorong</button></div>');
- on('[data-back]',close);on('[data-k]',function(b){var id=b.getAttribute('data-k'),k=kart(id);T('kartu_bagikan',{kartu:id});shareCv(kDraw(id),'kartu-mm-'+id+'.png','Kartu MM: '+k.t,'Tahukah kamu? '+k.t+': '+k.d+' Jelajahi Lorong MM UNIKU: '+URL_G,'kartu_bagikan');});}
+ '<div class="w-row"><button class="w-btn" data-back>← Kembali ke lorong</button><a class="w-btn gold" href="/penerimaan/#daftar" data-dft="ransel">Daftar 3 langkah →</a></div>');
+ dftWire();on('[data-back]',close);on('[data-k]',function(b){var id=b.getAttribute('data-k'),k=kart(id);T('kartu_bagikan',{kartu:id});shareCv(kDraw(id),'kartu-mm-'+id+'.png','Kartu MM: '+k.t,'Tahukah kamu? '+k.t+': '+k.d+' Jelajahi Lorong MM UNIKU: '+URL_G,'kartu_bagikan');});}
 
 function start(again){reset();kUpd();GOT.hidden=true;S.end=0;BG1.classList.add('on');BG2.classList.remove('on');setBg(BG1,node());MAN.src=IMG+'b-diam.webp';show();BUB.classList.add('off');
  var n=haveN();
