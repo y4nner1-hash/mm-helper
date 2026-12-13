@@ -1220,7 +1220,7 @@
     var rm = t("rpl-masa"), gm = t("reg-masa");
     q("Berapa lama masa studi Magister Manajemen UNIKU?", (rm || gm) ? [rm && "Jalur RPL: " + rm.replace(/^Masa studi:\s*/i, ""), gm && "Jalur Reguler: " + gm.replace(/^Masa studi:\s*/i, "")].filter(Boolean).join(". ") + "." : "");
     var rb = t("rpl-biaya"), gb = t("reg-biaya"), ci = t("cicil");
-    q("Berapa biaya kuliah Magister Manajemen UNIKU?", (rb || gb) ? [rb && "Jalur RPL: " + rb, gb && "Jalur Reguler: " + gb].filter(Boolean).join(". ") + "." + (ci ? " " + ci : "") + " Rincian resmi ada di brosur PMB pada " + base : "");
+    q("Berapa biaya kuliah Magister Manajemen UNIKU?", (rb || gb) ? [rb && "Jalur RPL, " + rb.replace(/^UKT:\s*/i, "UKT "), gb && "Jalur Reguler, " + gb.replace(/^UKT:\s*/i, "UKT ")].filter(Boolean).join(". ") + "." + (ci ? " " + ci : "") + " Rincian lengkap ada di " + base : "");
     q("Apa saja konsentrasi dan berapa SKS kurikulumnya?", t("kurikulum"));
     q("Apa akreditasi Magister Manajemen UNIKU?", t("akr-label") ? t("akr-label") + " (LAMEMBA)." : "");
     q("Bagaimana cara mendaftar Magister Manajemen UNIKU?", "Ikuti langkah Daftar dalam 3 langkah di " + base + "#daftar." + (t("layanan") ? " " + t("layanan") : ""));
