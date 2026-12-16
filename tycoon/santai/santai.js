@@ -168,7 +168,8 @@ var _mb=mingguBaru;mingguBaru=function(){if(S.akibat){var a=S.akibat;S.akibat=nu
   var M=SEM[S.sem];emem('diam','<b>Akibatnya:</b> '+a,[{t:'Lanjut',go:1,f:function(){tanya();}}]);fx(470,300,'MASALAH +1','#ef7d66');return;}_mb();};
 function kelas(){stop();var M=SEM[S.sem];T('kelas',{sem:S.sem+1});kelasHadir(M);}
 function tahap(n){return '<div class="thp">'+['1 Hadir kelas','2 Diskusi kasus','3 Tugas proyek'].map(function(t,i){return '<span class="'+(i<n?'ok':i===n?'on':'')+'">'+t+'</span>';}).join('')+'</div>';}
-function adegan(pose,cap){return '<div class="kls"><img class="klsbg" src="'+IMG+'kelas.webp" alt="" onerror="this.remove()"><img class="dsn" src="'+IMG+'dosen'+(1+S.sem%2)+'.webp" alt="" onerror="this.remove()"><img class="mhs" src="'+IMG+'e-'+pose+'.webp" alt=""><span>'+cap+'</span></div>';}
+function adegan(pose,cap){return '<div class="kls"><img class="klsbg" src="'+IMG+'kelas.webp" alt=""><img class="dsn" src="'+IMG+'dosen'+(1+S.sem%2)+'.webp" alt="Dosen">'+
+ [1,2,3,4].map(function(i){return '<img class="mh m'+i+'" src="'+IMG+'m'+i+'.webp" alt="">';}).join('')+(pose==='kartu'?'<img class="mhs" src="'+IMG+'e-kartu.webp" alt="">':'')+'<span>'+cap+'</span></div>';}
 function isi(t){return t.replace(/\{([^}]+)\}/g,function(_,k){return F[k]||'';});}
 function kelasHadir(M){SND.p('s-kartu');
  box(tahap(0)+adegan('diam','Jumat sore · Kelas '+M.kelas)+'<p>Warungmu sedang bermasalah, dan kuliahnya bisa diikuti tanpa meninggalkan pekerjaan. Mau ikut kelas dengan cara apa minggu ini?</p>'+
