@@ -41,8 +41,16 @@ var SNDP=R.getAttribute('data-snd')||IMG.replace(/img\/$/,'snd/');
 var SND=(function(){var on=true,A={},ok=false;try{var v=localStorage.getItem('mm-tyc-suara');if(v!==null)on=v==='1';else if(PAMERAN)on=false;}catch(e){if(PAMERAN)on=false;}
  var VAR=['v-waduh','v-nambah','v-beres','v-lulus'],LG=['id','su','jv','en'],last='';
  var K=['s-koin','s-turun','s-kartu','s-langkah','s-tepuk','s-klakson','v-sepi','v-rame'];VAR.forEach(function(v){LG.forEach(function(l){K.push(v+'-'+l);});});
- function siap(){if(ok)return;ok=true;K.forEach(function(k){var a=new Audio(SNDP+k+'.mp3');a.preload='auto';A[k]=a;try{a.muted=true;var pr=a.play();if(pr&&pr.then)pr.then(function(){a.pause();a.currentTime=0;a.muted=false;}).catch(function(){a.muted=false;});else a.muted=false;}catch(e){a.muted=false;}});}
- function p(k){if(VAR.indexOf(k)>-1){var c=LG.filter(function(l){return l!==last;});last=c[Math.floor(Math.random()*c.length)];k=k+'-'+last;}if(!on||!A[k])return;try{var a=A[k];a.muted=false;a.currentTime=0;a.volume=k.charAt(0)==='v'?1:.55;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
+ var AC=null,B={},G=null;
+ function ctx(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C){AC=new C();G=AC.createGain();G.connect(AC.destination);}}if(AC&&AC.state!=='running'&&AC.resume)AC.resume();}catch(e){}}
+ function unlock(){ctx();if(!AC)return;try{var b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(G);s.start(0);}catch(e){}}
+ function html(k){var a=new Audio(SNDP+k+'.mp3');a.preload='auto';A[k]=a;}
+ function load(k){if(!AC){html(k);return;}fetch(SNDP+k+'.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(buf){var done=function(d){B[k]=d;},fail=function(){html(k);};var pr=AC.decodeAudioData(buf,done,fail);if(pr&&pr.then)pr.then(done,fail);}).catch(function(){html(k);});}
+ function siap(){try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}unlock();if(ok)return;ok=true;K.forEach(load);
+  ['pointerdown','touchend','click'].forEach(function(ev){document.addEventListener(ev,function(){if(on)unlock();},{passive:true});});}
+ function p(k){if(VAR.indexOf(k)>-1){var c=LG.filter(function(l){return l!==last;});last=c[Math.floor(Math.random()*c.length)];k=k+'-'+last;}if(!on)return;var vol=k.charAt(0)==='v'?1:.55;
+  if(AC&&B[k]){try{ctx();var s=AC.createBufferSource(),g=AC.createGain();g.gain.value=vol;s.buffer=B[k];s.connect(g);g.connect(G);s.start(0);}catch(e){}return;}
+  if(!A[k])return;try{var a=A[k];a.currentTime=0;a.volume=vol;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
  function btn(){var b=$('snd');if(b){b.textContent=on?'🔊':'🔇';b.setAttribute('aria-label',on?'Matikan suara':'Nyalakan suara');}}
  function tog(){on=!on;try{localStorage.setItem('mm-tyc-suara',on?'1':'0');}catch(e){}btn();if(on){siap();p('s-koin');}}
  return {siap:siap,p:p,tog:tog,btn:btn};})();
