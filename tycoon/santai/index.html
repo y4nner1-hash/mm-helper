@@ -85,6 +85,19 @@ html,body{margin:0;background:#16120c}
 .ts .conf{position:absolute;inset:0;pointer-events:none;z-index:25;overflow:hidden}
 .ts .conf i{position:absolute;top:-10px;width:8px;height:8px;animation:fall 2.2s linear forwards}
 @keyframes fall{to{transform:translateY(110dvh) rotate(360deg)}}
+.ts .thp{display:flex;gap:4px;margin:-4px 0 10px}.ts .thp span{flex:1;font-size:10px;font-weight:700;padding:4px 2px;background:#e6dac0;color:#6B604C}.ts .thp span.on{background:var(--g);color:var(--ch)}.ts .thp span.ok{background:#5aa469;color:#fff}
+.ts .kls{position:relative;height:150px;margin:0 -16px 10px;background:linear-gradient(#5a4630 0 55%,#cfb789 55%);overflow:hidden;border-top:3px solid var(--ch);border-bottom:3px solid var(--ch)}
+.ts .kls:before{content:"";position:absolute;left:18%;top:12px;width:64%;height:62px;background:#2b3a2c;border:5px solid #8A6A1F}
+.ts .kls .klsbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ts .kls .dsn{position:absolute;left:14%;bottom:8px;height:110px}
+.ts .kls .mhs{position:absolute;right:12%;bottom:6px;height:100px}
+.ts .kls span{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(35,30,21,.85);color:#FAF6EC;font-size:11px;font-weight:700;padding:4px 6px}
+.ts .opt{display:block;width:100%;text-align:left;background:#fff;border:3px solid #E6DAC0;padding:9px 10px;margin:0 0 7px;font-family:inherit;font-size:13px;font-weight:700;color:var(--ch);cursor:pointer}
+.ts .opt.ok{border-color:#5aa469;background:#f1f8f2}.ts .opt.no{border-color:#d9534f;background:#fbefee;animation:geser .3s}
+@keyframes geser{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ts .akibat{background:#fff8e6;border:2px dashed var(--g);text-align:left;font-size:12px;padding:8px 10px;margin:0 0 10px}
+.ts .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ts ol.urut{text-align:left;font-size:12.5px;margin:0 0 8px;padding-left:22px}.ts ol.urut li{background:#f1f8f2;margin:0 0 4px;padding:5px 6px;font-weight:700}
 html.mmw-on .mmh-launch .mmh-bubble{display:none!important}
 html.mmw-on #mmh:not(.open){display:none!important}
 </style></head><body>

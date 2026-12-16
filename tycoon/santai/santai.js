@@ -12,6 +12,7 @@ function T(ev,p){try{if(window.gtag)window.gtag('event','tycs_'+ev,p||{});}catch
 var FK={'jadwal-jumat':[332,'Jumat 14.00–18.30 WIB'],'jadwal-pekan':[332,'Sabtu & Minggu 08.00–15.30 WIB'],
  'kurikulum':[330,'Kurikulum lengkap 54 SKS dengan pilihan konsentrasi SDM, Pemasaran, atau Keuangan.'],
  'rpl-masa':[330,'Masa studi: 12 bulan (3 semester)'],'reg-masa':[330,'Masa studi: mulai 18 bulan'],
+ 'tugas-akhir':[328,'Tugas akhir magister dapat berbentuk tesis atau non-tesis (publikasi ilmiah, karya, proyek pemberdayaan, magang berbasis proyek, atau prestasi lomba).'],
  'lapangan':[328,'Mahasiswa berdiskusi dengan pimpinan instansi pemerintah dan pelaku usaha di lokasi mereka.']};
 var F={};Object.keys(FK).forEach(function(k){F[k]=FK[k][1];});
 function clean(t){return String(t||'').replace(/\s+/g,' ').trim();}
@@ -67,16 +68,19 @@ var SEM=[
   pintas:[{t:'Suruh Ceu Imas bergerak lebih cepat',s:'Gratis, langsung jalan.',hasil:'Ceu Imas kelelahan. Seminggu kemudian ia justru makin lambat dan pesanan sering salah.',fx:function(){S.imasV=.7;S.tim-=22;}},
          {t:'Kasih diskon 30% supaya pelanggan sabar',s:'Biar mereka mau menunggu.',hasil:'Pelanggan tetap kabur, sekarang margin juga tipis. Masalahnya bertambah: rugi.',fx:function(){S.harga=24500;}}],
   kelas:'Manajemen SDM',ajar:'Pembagian kerja: satu orang satu peran. Ceu Imas fokus mengantar, Asep pegang kasir, meja ditata ulang supaya jalur antar pendek.',
-  kartu:{id:'alur',ic:'i-alur',t:'Alur Layanan'},fakta:['Kuliah sambil kerja','Kelas {jadwal-jumat} serta {jadwal-pekan}.']},
+  konsep:'Desain pekerjaan dan alur layanan',soal:{q:'Ceu Imas memasak, mengantar, dan jaga kasir sendirian. Apa akar masalah antreannya?',o:['Ceu Imas kurang cepat bergerak','Satu orang memegang terlalu banyak peran','Harga makanannya terlalu mahal'],a:1,hint:'Coba lihat siapa yang mengerjakan apa. Kalau satu orang memegang semua peran, secepat apa pun ia bergerak, antrean tetap menumpuk.'},proyek:['Catat berapa lama pelanggan menunggu','Bagi peran: Ceu Imas mengantar, Asep jaga kasir','Tata ulang meja supaya jalur antar pendek'],
+  kartu:{id:'alur',ic:'i-alur',t:'Alur Layanan'},fakta:['Masa studi','{rpl-masa} (RPL) · {reg-masa} (Reguler)']},
  {judul:'Lauk sering habis',masalah:'Jam makan siang belum lewat, <b>lauk sudah habis</b>. Pelanggan datang lalu pulang lagi.',
   pintas:[{t:'Belanja lauk dua kali lipat',s:'Biar pasti cukup.',hasil:'Sebagian lauk basi dan terbuang. Uang habis untuk belanja. Masalahnya bertambah.',fx:function(){S.uang-=250000;S.basi=true;}},
          {t:'Tutup lebih cepat kalau habis',s:'Tidak perlu repot.',hasil:'Pelanggan kecewa dan pindah ke warung lain. Reputasi turun.',fx:function(){S.rep-=18;S.tutup=true;}}],
   kelas:'Manajemen Keuangan',ajar:'Catat penjualan harian, hitung pola hari ramai, lalu siapkan stok pengaman secukupnya. Tidak kurang, tidak berlebih.',
-  kartu:{id:'stok',ic:'i-stok',t:'Stok Pengaman'},fakta:['Kurikulum','{kurikulum}']},
+  konsep:'Pencatatan penjualan dan pengendalian persediaan',soal:{q:'Lauk habis sebelum siang, tapi kalau belanja dua kali lipat malah basi. Solusi yang tepat?',o:['Tebak jumlah belanja dari perasaan','Hitung rata-rata penjualan harian, lalu tambah stok pengaman','Kurangi jumlah menu'],a:1,hint:'Keputusan stok yang baik berangkat dari data penjualan, bukan perasaan.'},proyek:['Catat penjualan tiap lauk setiap hari','Hitung rata-rata dan kenali hari ramai','Tetapkan stok pengaman untuk tiap lauk'],
+  kartu:{id:'stok',ic:'i-stok',t:'Stok Pengaman'},fakta:['Tugas akhir','{tugas-akhir}']},
  {judul:'Warung kurang dikenal',masalah:'Warung sudah rapi, tetapi <b>pelanggannya itu-itu saja</b>. Orang baru belum tahu ada warung Ceu Imas.',
   pintas:[{t:'Pinjam uang untuk spanduk raksasa',s:'Biar kelihatan dari jalan.',hasil:'Spanduk terpasang, cicilan datang tiap minggu, pelanggan baru tetap sedikit. Masalahnya bertambah: utang.',fx:function(){S.utang=true;}},
          {t:'Banting harga besar-besaran',s:'Biar orang penasaran.',hasil:'Ramai sebentar, lalu rugi. Pelanggan baru pergi lagi saat harga naik.',fx:function(){S.harga=21000;}}],
   kelas:'Manajemen Pemasaran',ajar:'Kenali pelanggan sasaran (pekerja kantor, mahasiswa, keluarga), buat paket makan siang, dan promosi lewat media sosial dan komunitas sekitar.',
+  konsep:'Segmentasi, target pasar, dan positioning',soal:{q:'Warung sudah rapi, tapi pelanggan barunya sedikit. Langkah pertama yang tepat?',o:['Pasang spanduk sebesar mungkin','Kenali siapa pelanggan sasaran dan apa kebutuhannya','Turunkan harga serendah mungkin'],a:1,hint:'Promosi baru efektif kalau tahu siapa yang dituju dan apa yang mereka butuhkan.'},proyek:['Tentukan sasaran: pekerja kantor di sekitar warung','Buat paket makan siang yang cepat dan hemat','Promosikan lewat media sosial dan komunitas sekitar'],
   kartu:{id:'promo',ic:'i-promo',t:'Promo Lokal'},fakta:['Kuliah lapangan','{lapangan}']}];
 
 /* ---------- State ---------- */
@@ -162,10 +166,36 @@ function pintas(i){var M=SEM[S.sem],p=M.pintas[i];S.pintasDipakai.push(S.sem+'-'
  S.akibat=p.hasil;mulaiJalan();}
 var _mb=mingguBaru;mingguBaru=function(){if(S.akibat){var a=S.akibat;S.akibat=null;S.mg++;stop();SND.p('s-turun');
   var M=SEM[S.sem];emem('diam','<b>Akibatnya:</b> '+a,[{t:'Lanjut',go:1,f:function(){tanya();}}]);fx(470,300,'MASALAH +1','#ef7d66');return;}_mb();};
-function kelas(){stop();var M=SEM[S.sem],fk=M.fakta[1].replace(/\{([^}]+)\}/g,function(_,k){return F[k]||'';});
- box('<img class="big" src="'+IMG+'e-kartu.webp" alt=""><h3>Kelas '+M.kelas+'</h3><p>'+M.ajar+'</p>'+fakta(M.fakta[0],fk)+
+function kelas(){stop();var M=SEM[S.sem];T('kelas',{sem:S.sem+1});kelasHadir(M);}
+function tahap(n){return '<div class="thp">'+['1 Hadir kelas','2 Diskusi kasus','3 Tugas proyek'].map(function(t,i){return '<span class="'+(i<n?'ok':i===n?'on':'')+'">'+t+'</span>';}).join('')+'</div>';}
+function adegan(pose,cap){return '<div class="kls"><img class="klsbg" src="'+IMG+'kelas.webp" alt="" onerror="this.remove()"><img class="dsn" src="'+IMG+'dosen'+(1+S.sem%2)+'.webp" alt="" onerror="this.remove()"><img class="mhs" src="'+IMG+'e-'+pose+'.webp" alt=""><span>'+cap+'</span></div>';}
+function isi(t){return t.replace(/\{([^}]+)\}/g,function(_,k){return F[k]||'';});}
+function kelasHadir(M){SND.p('s-kartu');
+ box(tahap(0)+adegan('diam','Jumat sore · Kelas '+M.kelas)+'<p>Warungmu sedang bermasalah, dan kuliahnya bisa diikuti tanpa meninggalkan pekerjaan. Mau ikut kelas dengan cara apa minggu ini?</p>'+
+  fakta('Kelas hybrid',isi('Kelas {jadwal-jumat} serta {jadwal-pekan}.'))+
+  '<div class="row2"><button class="btn" data-m="tatap">🏫 Tatap muka</button><button class="btn" data-m="daring">💻 Daring</button></div>');
+ [].forEach.call(document.querySelectorAll('#box [data-m]'),function(b){b.onclick=function(){T('kelas_mode',{m:b.getAttribute('data-m')});kelasMateri(M,b.getAttribute('data-m'));};});}
+function kelasMateri(M,mode){SND.p('s-kartu');
+ box(tahap(0)+adegan('tunjuk',(mode==='daring'?'Ikut dari warung lewat laptop':'Di kelas bersama teman seangkatan')+' · '+M.konsep)+
+  '<p><b>Materi hari ini: '+M.konsep+'.</b> '+M.ajar+'</p><button class="btn" id="kl1">Bawa masalah warung ke diskusi</button>');
+ $('kl1').onclick=function(){kelasDiskusi(M,0);};}
+function kelasDiskusi(M,salah){var q=M.soal;
+ box(tahap(1)+adegan('diam','Sabtu · Diskusi kasus bersama dosen dan teman kelas')+'<p><b>'+q.q+'</b></p>'+(salah?'<div class="akibat">💡 Dosen: '+q.hint+'</div>':'')+
+  q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>';}).join('')+fakta(M.fakta[0],isi(M.fakta[1])));
+ [].forEach.call(document.querySelectorAll('#box .opt'),function(b){b.onclick=function(){var i=+b.getAttribute('data-i');
+  if(i===q.a){SND.p('s-koin');b.classList.add('ok');setTimeout(function(){kelasProyek(M,[]);},650);}else{SND.p('s-turun');b.classList.add('no');setTimeout(function(){kelasDiskusi(M,1);},650);}};});}
+function kelasProyek(M,urut){var acak=M._acak||(M._acak=M.proyek.map(function(t,i){return i;}).sort(function(){return Math.random()-.5;}));
+ if(acak.join()==='0,1,2')acak.reverse();
+ box(tahap(2)+adegan('jempol','Minggu · Tugas proyek: rencana untuk warung')+'<p>Susun rencana kerja untuk warung. <b>Ketuk langkahnya sesuai urutan.</b></p>'+
+  '<ol class="urut">'+urut.map(function(i){return '<li>'+M.proyek[i]+'</li>';}).join('')+'</ol>'+
+  acak.filter(function(i){return urut.indexOf(i)<0;}).map(function(i){return '<button class="opt" data-i="'+i+'">'+M.proyek[i]+'</button>';}).join(''));
+ [].forEach.call(document.querySelectorAll('#box .opt'),function(b){b.onclick=function(){var i=+b.getAttribute('data-i');
+  if(i===urut.length){SND.p('s-kartu');urut.push(i);if(urut.length===3)setTimeout(function(){kelasNilai(M);},400);else kelasProyek(M,urut);}
+  else{SND.p('s-turun');b.classList.add('no');setTimeout(function(){b.classList.remove('no');},500);}};});}
+function kelasNilai(M){SND.p('s-tepuk',.35);
+ box(tahap(3)+adegan('kartu','Presentasi rencana · Nilai: A')+'<p>Dosen menyetujui rencanamu. Ilmunya sekarang siap dipakai di warung, bukan berhenti di kelas.</p>'+
   '<div class="kart"><img src="'+IMG+M.kartu.ic+'.webp" alt="">Kartu Ilmu: '+M.kartu.t+'</div><button class="btn" id="pasang">Pasang di warung</button>');
- SND.p('s-kartu');$('pasang').onclick=function(){tutup();pasang();};T('kelas',{sem:S.sem+1});}
+ $('pasang').onclick=function(){tutup();pasang();};}
 function pasang(){var M=SEM[S.sem],id=M.kartu.id;S.kartu[id]=1;S.pasang=S.mg;SND.p('v-beres');SND.p('s-tepuk',.3);
  if(id==='alur'){S.imasV=1;$('bg2').style.opacity=1;$('bg1').style.opacity=0;ulangKursi();asepMasuk();if(S.harga<35000)S.harga=35000;S.tim+=12;}
  if(id==='stok'){S.basi=false;S.tutup=false;S.stok=99;tagHabis();}
@@ -191,7 +221,7 @@ function akhir(){S.akhir=true;stop();confetti();SND.p('v-lulus');
  var gelar=bersih?'Manajer Visioner':S.pintasDipakai.length<=2?'Manajer Pembelajar':'Manajer Tangguh';
  box('<img class="big" src="'+IMG+'e-jempol.webp" alt=""><h3>Lulus! '+gelar+'</h3><p>Warung Ceu Imas melayani <b>'+tot.layan+' pelanggan</b> dalam 3 semester, dengan saldo akhir <b>'+rp(S.uang)+'</b>.'+
   (bersih?' Tanpa satu pun jalan pintas.':' Jalan pintas yang sempat dicoba: '+S.pintasDipakai.length+'.')+'</p>'+
-  '<p><b>Kuliah tidak menambah masalah. Kuliah menyelesaikannya.</b></p>'+fakta('Masa studi',F['rpl-masa']+' (RPL) · '+F['reg-masa']+' (Reguler)')+
+  '<p><b>Kuliah tidak menambah masalah. Kuliah menyelesaikannya.</b></p>'+fakta('Kurikulum',F['kurikulum'])+
   '<a class="btn" href="'+DAFTAR+'" id="daftar">Daftar S2 MM UNIKU</a><a class="btn dk" href="'+CEPAT+'">Main versi cepat (4 masalah)</a><button class="btn dk" id="ulang">Main lagi</button>'+
   '<div class="note">Tokoh dan warung dalam game ini fiktif.</div>');
  $('daftar').onclick=function(){T('daftar');};$('ulang').onclick=function(){location.reload();};T('lulus',{layan:tot.layan,pintas:S.pintasDipakai.length});}
