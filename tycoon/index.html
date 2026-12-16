@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MM Tycoon: Bangun Kuningan (tester)</title>
-<meta name="claude:search" content="Game simulasi manajemen ringan untuk ponsel: pemain menyelamatkan warung nasi dan toko oleh-oleh dengan Kartu Ilmu dari kelas, lalu menjawab tiga soal sidang. Tampilan vertikal dengan bar Profit, Tim, dan Reputasi, maskot berjas, dan sertifikat lucu di akhir. Mirip game tycoon atau kartu keputusan.">
+<meta name="claude:search" content="Game simulasi manajemen ringan untuk ponsel: pemain memilih satu dari empat masalah (usaha lesu, karier mentok, relasi sempit, jenuh) lalu menyelesaikannya dengan Kartu Ilmu dari kelas, lalu menjawab tiga soal sidang. Tampilan vertikal dengan bar Profit, Tim, dan Reputasi, maskot berjas, dan sertifikat lucu di akhir. Mirip game tycoon atau kartu keputusan.">
 <style>html,body{margin:0;background:#16120c}</style>
 <!-- MM TYCOON START -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,7 +103,7 @@
 .start h1{font-size:28px;line-height:1.1;margin:4px 0 6px;color:#fff}
 .start h1 span{display:block;color:var(--gold);font-size:20px;margin-top:4px}
 .start .tl{color:var(--ag);font-weight:700;font-size:14.5px;margin:6px 0 10px;line-height:1.45}
-.start .em{height:min(30dvh,230px);margin:4px 0 8px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.start .em{height:min(20dvh,170px);margin:4px 0 8px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
 .start ul{list-style:none;padding:0;margin:0 0 14px;font-size:13px;color:#E9DFC9;line-height:1.6}
 .start .btn{max-width:340px}
 .start .fic{font-size:10.5px;color:#a99a7e;margin-top:10px}
@@ -126,6 +126,12 @@
 .ty h1,.ty h2,.ty h3{font-family:inherit;font-weight:800;letter-spacing:normal;padding:0;text-transform:none}
 .ty ul{padding:0;margin:0 0 14px}.ty .start li{list-style:none;margin:0;padding:0}
 .ty p{padding:0}
+.ty .snd{background:none;border:0;font-size:16px;line-height:1;cursor:pointer;padding:2px 4px;margin-left:6px;color:#fff}
+.ty .ask{font-weight:800;color:#F4E3B5;font-size:15px;margin:2px 0 8px}
+.ty .pick{display:grid;gap:8px;width:100%;max-width:360px;margin-bottom:10px}
+.ty .pk{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center;text-align:left;border:2px solid #5a4a2e;background:rgba(250,246,236,.06);color:#fff;border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer}
+.ty .pk span{grid-row:span 2;font-size:24px;text-align:center}.ty .pk b{font-size:14.5px;color:#F4E3B5}.ty .pk small{font-size:12px;color:#c9b998}
+.ty .pk:active,.ty .pk:hover{border-color:#C9A23F;background:rgba(201,162,63,.15)}
 /* help desk tidak menutupi game */
 html.mmw-on .mmh-launch .mmh-bubble{display:none!important}
 html.mmw-on #mmh:not(.open){display:none!important}
@@ -133,7 +139,7 @@ html.mmw-on #mmh:not(.open){display:none!important}
 <div id="tyw">
 <div class="ty" id="ty" data-img="img/" data-daftar="https://mm.uniku.ac.id/penerimaan/#daftar" data-lorong="https://mm.uniku.ac.id/adventure/">
   <header class="hud">
-    <div class="hud-top"><span class="hud-sem" id="sem">MM Tycoon</span>
+    <div class="hud-top"><span class="hud-sem" id="sem">MM Tycoon</span><button class="snd" id="snd" type="button" aria-label="Matikan suara">🔊</button>
       <span class="hud-stack"><span class="stack" id="stk"></span><span id="stkt">Masalah 0</span></span></div>
     <div class="bars">
       <div class="bar" data-b="p"><div class="l"><span>💰 Profit</span><b>50</b></div><div class="m"><i></i></div></div>
