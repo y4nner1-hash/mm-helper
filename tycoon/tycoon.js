@@ -48,7 +48,7 @@ var SND=(function(){var on=true,A={},ok=false;try{var v=localStorage.getItem('mm
 /* ---------- Latar + berjalan ---------- */
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var NAMA={'warung-sepi':'Warung Nasi Ceu Imas','toko-kosong':'Toko oleh-oleh Rasa Kuningan',r2:'Kelas hybrid',r1:'Ruang diskusi',r3:'Ruang sidang','karier-mentok':'Kantor','karier-terbuka':'Kantor','relasi-sepi':'Meja kerja','relasi-hidup':'Ruang diskusi kantor',jenuh:'Meja kerja',segar:'Meja kerja'};
-var POS={'karier-mentok':'18%','karier-terbuka':'18%','relasi-sepi':'22%','relasi-hidup':'30%',jenuh:'18%',segar:'26%'};
+var POS={'karier-mentok':'40%','karier-terbuka':'40%','relasi-sepi':'35%','relasi-hidup':'40%',jenuh:'40%',segar:'45%'};
 ['w1','w2','w3','w4','warung-bangkit','toko-tertata'].forEach(function(k){var i=new Image();i.src=IMG+k+'.webp';});
 function setBg(k,pos){var b=$('bg'),b2=$('bg2'),tag=$('tag');b.style.backgroundImage='url('+IMG+k+'.webp)';b.style.backgroundPosition=(pos||POS[k]||'50%')+' 50%';
  b2.style.transition='none';b2.style.opacity=0;b2.style.backgroundImage='';void b2.offsetWidth;b2.style.transition='';
