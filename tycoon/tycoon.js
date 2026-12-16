@@ -166,13 +166,15 @@ function lulus(){S.sem=3;semLbl();setBg('r3');emem('toga','Selamat! Kamu lulus j
   '<p class="note">'+f('akr-label')+' · RPL '+f('rpl-masa').replace(/^Masa studi:\s*/i,'')+' · Reguler '+f('reg-masa').replace(/^Masa studi:\s*/i,'')+'</p>'+
   '<div class="row2" style="margin-top:8px"><a class="btn ln" href="'+LORONG+'" id="lor">Jelajahi Lorong MM</a><button class="btn ln" id="lagi">'+(PAMERAN?'Pemain berikutnya':'Main lagi')+'</button></div>'+
   (document.querySelector('.mmh-launch')?'<button class="btn ln" id="tanya" style="margin-top:8px">Tanya Kang Emem</button>':'')+'<p class="note">Kisah dan usaha dalam game ini fiktif. Sertifikat permainan, bukan dokumen resmi.</p>');
- var cv=null;function gambar(){cDraw($('nm').value.trim(),function(c){cv=c;$('cimg').src=c.toDataURL('image/jpeg',.9);});}
+ var cv=null,BL=null;function gambar(){cDraw($('nm').value.trim(),function(c){cv=c;BL=null;try{$('cimg').src=c.toDataURL('image/jpeg',.9);c.toBlob(function(b){BL=b;},'image/jpeg',.92);}catch(e){if(window.console)console.warn('[Tycoon] sertifikat',e);}});}
  gambar();var tm;$('nm').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){try{if(!PAMERAN)localStorage.setItem('mm-tyc-nama',$('nm').value.trim());}catch(e){}gambar();},350);});
- on('#simpan',function(){if(!cv)return;var a=document.createElement('a');a.download='sertifikat-manajer-kuningan.jpg';a.href=cv.toDataURL('image/jpeg',.92);a.click();T('sertifikat',{aksi:'simpan'});});
- on('#bagi',function(){if(!cv)return;T('sertifikat',{aksi:'bagikan'});var txt='Aku lulus jadi Manajer Kuningan di MM Tycoon! Kuliah tidak menambah masalah, kuliah menyelesaikannya. Coba main: https://mm.uniku.ac.id/tycoon/';
-  cv.toBlob(function(bl){var fl=window.File?new File([bl],'sertifikat-manajer-kuningan.jpg',{type:'image/jpeg'}):null;
-   if(fl&&navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:txt}).catch(function(){});
-   else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');},'image/jpeg',.9);});
+ function simpan(){if(!BL)return;var a=document.createElement('a');a.download='sertifikat-manajer-kuningan.jpg';a.href=URL.createObjectURL(BL);document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}
+ on('#simpan',function(){T('sertifikat',{aksi:'simpan'});simpan();});
+ on('#bagi',function(){T('sertifikat',{aksi:'bagikan'});var txt='Aku lulus jadi Manajer Kuningan di MM Tycoon! Kuliah tidak menambah masalah, kuliah menyelesaikannya. Coba main: https://mm.uniku.ac.id/tycoon/';
+  var fl=null;try{if(BL)fl=new File([BL],'sertifikat-manajer-kuningan.jpg',{type:'image/jpeg'});}catch(e){}
+  if(fl&&navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:txt}).catch(function(){});
+  else if(navigator.share)navigator.share({text:txt}).catch(function(){});
+  else{simpan();window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');}});
  on('#daftar',function(){T('daftar',{dari:'sertifikat'});});
  on('#lagi',function(){T('ulang',{});reset();});
  on('#lor',function(){T('cta',{ke:'lorong'});});
@@ -184,8 +186,8 @@ function gameOver(k){T('gameover',{sem:S.sem+1,bar:k});var nm={p:'Profit',t:'Tim
 function confetti(){var c=$('conf');c.innerHTML='';for(var i=0;i<40;i++){var x=document.createElement('i');x.style.left=Math.random()*100+'%';x.style.background=['#C9A23F','#F4E3B5','#8A6A1F','#fff'][i%4];x.style.animationDelay=(Math.random()*.8)+'s';c.appendChild(x);}setTimeout(function(){c.innerHTML='';},3600);}
 
 /* ---------- Sertifikat 1080x1350 ---------- */
-var LOGO=null;function cLogo(cb){if(LOGO)return cb(LOGO);var i=new Image();i.onload=function(){LOGO=i;cb(i);};i.onerror=function(){cb(null);};i.src=IMG+'logo-mm.png';}
-var TOGA=null;function cToga(cb){if(TOGA)return cb(TOGA);var i=new Image();i.onload=function(){TOGA=i;cb(i);};i.onerror=function(){cb(null);};i.src=IMG+'toga.webp';}
+var LOGO=null;function cLogo(cb){if(LOGO)return cb(LOGO);var i=new Image();i.crossOrigin='anonymous';i.onload=function(){LOGO=i;cb(i);};i.onerror=function(){cb(null);};i.src=IMG+'logo-mm.png?c=1';}
+var TOGA=null;function cToga(cb){if(TOGA)return cb(TOGA);var i=new Image();i.crossOrigin='anonymous';i.onload=function(){TOGA=i;cb(i);};i.onerror=function(){cb(null);};i.src=IMG+'toga.webp?c=1';}
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
 function cDraw(name,cb){cLogo(function(lg){cToga(function(tg){var c=document.createElement('canvas'),W=1080,H=1350;c.width=W;c.height=H;var x=c.getContext('2d');
  x.fillStyle='#FAF6EC';x.fillRect(0,0,W,H);x.strokeStyle='#C9A23F';x.lineWidth=10;x.strokeRect(30,30,W-60,H-60);x.lineWidth=2;x.strokeRect(50,50,W-100,H-100);
