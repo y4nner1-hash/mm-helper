@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MM Tycoon · Mode Santai (tester)</title>
+<style>
+html,body{margin:0;background:#16120c}
+.ts,.ts *{box-sizing:border-box}
+.ts{--g:#C9A23F;--dg:#8A6A1F;--ch:#231E15;--cr:#FAF6EC;--ag:#C9A46A;position:relative;max-width:480px;height:100dvh;min-height:600px;margin:0 auto;background:var(--ch);color:var(--cr);font-family:"Courier New",ui-monospace,monospace;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+.ts img{image-rendering:pixelated;max-width:none}
+.ts button{font-family:inherit;letter-spacing:normal;text-transform:none}
+.ts .hud{flex:0 0 auto;padding:10px 12px 8px;border-bottom:3px solid var(--g)}
+.ts .r1{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.ts .r1 .nm{flex:1;color:var(--ag)}
+.ts .ib{background:#3a3124;border:2px solid var(--dg);color:var(--cr);font-size:13px;line-height:1;padding:4px 7px;cursor:pointer}
+.ts .money{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.ts .money b{font-size:21px;color:var(--g)}
+.ts .money span{font-size:12px;font-weight:700}
+.ts .up{color:#8fd17f}.ts .dn{color:#ef7d66}
+.ts .bars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
+.ts .bar{font-size:10px}.ts .bar i{display:block;height:9px;background:#000;border:2px solid var(--dg);margin-top:2px}.ts .bar i b{display:block;height:100%;width:50%;transition:width .5s}
+.ts .stage{position:relative;flex:0 0 auto;overflow:hidden;background:#1b160f}
+.ts .world{position:absolute;left:0;top:0;width:941px;height:990px;transform-origin:0 0}
+.ts .world .bg{position:absolute;left:0;top:0;width:941px;height:990px;transition:opacity 1.4s,filter 1.4s}
+.ts .world .bg.dim{filter:brightness(.78) saturate(.8)}
+.ts .sp{position:absolute;transition-property:left,top;transition-timing-function:linear}
+.ts .sp img{display:block;height:100%}
+.ts .walk img{animation:bob .32s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.ts .flip img{transform:scaleX(-1)}
+.ts .walk.flip img{animation:bobf .32s steps(2) infinite}
+@keyframes bobf{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) translateY(-6px)}}
+.ts .bub{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;height:44px;animation:pop .25s}
+@keyframes pop{from{transform:translateX(-50%) scale(.3)}}
+.ts .fx{position:absolute;pointer-events:none;font-weight:700;font-size:30px;text-shadow:3px 3px 0 #231E15;animation:rise 1.3s forwards;white-space:nowrap}
+.ts .fx img{height:40px;vertical-align:middle}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}15%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+.ts .tag{position:absolute;left:120px;top:215px;background:#b5462f;color:#fff;font-size:26px;font-weight:700;padding:4px 10px;border:3px solid #231E15;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.4}}
+.ts .clock{position:absolute;right:8px;top:8px;background:rgba(35,30,21,.85);border:2px solid var(--dg);font-size:11px;font-weight:700;padding:4px 7px;color:var(--cr)}
+.ts .dayline{position:absolute;left:0;bottom:0;height:4px;background:var(--g);width:0}
+.ts .panel{flex:1 1 auto;display:flex;flex-direction:column;border-top:3px solid var(--g);padding:10px 12px 12px;min-height:0}
+.ts .msg{display:flex;gap:10px;align-items:flex-start;min-height:0;flex:1 1 auto;overflow-y:auto}
+.ts .msg img{height:62px;flex:0 0 auto}
+.ts .msg .tx{background:var(--cr);color:var(--ch);border:3px solid var(--ch);box-shadow:4px 4px 0 var(--g);padding:7px 9px;font-size:12px;line-height:1.35;font-weight:700;flex:1}
+.ts .msg .tx small{display:block;font-weight:400;margin-top:4px}
+.ts .acts{display:grid;gap:6px;margin-top:8px}
+.ts .act{background:#3a3124;color:var(--cr);border:3px solid var(--dg);padding:9px 10px;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.ts .act small{display:block;font-weight:400;color:#d8c9a6;font-size:11px;margin-top:2px}
+.ts .act.go{background:var(--g);color:var(--ch);border-color:var(--cr)}
+.ts .act.go small{color:#3a3124}
+.ts .act:active{transform:translate(2px,2px)}
+.ts .cards{display:flex;gap:6px;margin-top:8px;flex:0 0 auto}
+.ts .cd{flex:1;display:flex;align-items:center;gap:5px;background:#2e271c;border:2px dashed #5a4a2e;padding:4px 6px;font-size:10px;font-weight:700;color:#8a7a5a}
+.ts .cd img{height:22px;opacity:.25;filter:grayscale(1)}
+.ts .cd.on{background:var(--g);border:2px solid var(--cr);color:var(--ch)}
+.ts .cd.on img{opacity:1;filter:none}
+.ts .ov{position:absolute;inset:0;z-index:20;background:rgba(22,18,12,.86);display:none;align-items:center;justify-content:center;padding:16px}
+.ts .ov.on{display:flex}
+.ts .box{background:var(--cr);color:var(--ch);border:4px solid var(--ch);box-shadow:6px 6px 0 var(--g);padding:16px;width:100%;max-width:380px;max-height:100%;overflow-y:auto;text-align:center}
+.ts .box h3{margin:4px 0 8px;font-size:18px}
+.ts .box p{font-size:13px;line-height:1.45;margin:0 0 10px}
+.ts .box .big{height:110px}
+.ts .box .kart{display:inline-flex;align-items:center;gap:8px;background:var(--g);border:3px solid var(--ch);padding:8px 12px;font-weight:700;margin:4px 0 10px;animation:pop2 .4s}
+@keyframes pop2{from{transform:scale(.3)}}
+.ts .box .kart img{height:40px}
+.ts .fakta{border-left:4px solid var(--g);background:#fff;text-align:left;padding:8px 10px;font-size:12px;line-height:1.4;margin:0 0 10px}
+.ts .fakta b{display:block;font-size:10px;color:var(--dg);margin-bottom:2px}
+.ts .fakta em{display:block;font-style:normal;font-size:10px;color:#6B604C;margin-top:3px}
+.ts table.lp{width:100%;border-collapse:collapse;font-size:12px;margin:0 0 10px}
+.ts table.lp td{border-bottom:1px dashed #cdbf9f;padding:4px 2px;text-align:right}
+.ts table.lp td:first-child{text-align:left}
+.ts table.lp th{font-size:11px;text-align:right;padding:2px}
+.ts table.lp th:first-child{text-align:left}
+.ts .btn{display:block;width:100%;background:var(--g);color:var(--ch);border:3px solid var(--ch);padding:11px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;margin-top:6px}
+.ts .btn.dk{background:var(--ch);color:var(--cr)}
+.ts .start{position:absolute;inset:0;z-index:30;background:var(--ch);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.ts .start h1{font-size:26px;margin:6px 0;color:var(--cr);font-family:inherit}
+.ts .start h1 span{display:block;color:var(--g);font-size:17px;margin-top:4px}
+.ts .start p{color:#d8c9a6;font-size:13px;line-height:1.5;max-width:330px}
+.ts .start .row{display:flex;gap:4px;align-items:flex-end;margin:10px 0}
+.ts .start .row img{height:84px}
+.ts .start .lg{background:#fff;padding:6px 10px;margin-bottom:8px}
+.ts .start .lg img{height:28px;display:block;image-rendering:auto}
+.ts .note{font-size:10.5px;color:#a99a7e;margin-top:8px}
+.ts .conf{position:absolute;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.ts .conf i{position:absolute;top:-10px;width:8px;height:8px;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110dvh) rotate(360deg)}}
+html.mmw-on .mmh-launch .mmh-bubble{display:none!important}
+html.mmw-on #mmh:not(.open){display:none!important}
+</style></head><body>
+<div class="ts" id="ts" data-img="img/" data-snd="../snd/" data-daftar="https://mm.uniku.ac.id/penerimaan/#daftar" data-cepat="https://mm.uniku.ac.id/tycoon/">
+ <header class="hud">
+  <div class="r1"><span class="nm">WARUNG CEU IMAS</span><span id="wk">Sem 1 · Mg 1</span><button class="ib" id="spd" type="button" aria-label="Kecepatan">⏩1x</button><button class="ib" id="snd" type="button" aria-label="Suara">🔊</button></div>
+  <div class="money"><b id="uang">Rp 0</b><span id="delta"></span></div>
+  <div class="bars">
+   <div class="bar">💰 Profit<i><b id="bP"></b></i></div>
+   <div class="bar">😊 Tim<i><b id="bT"></b></i></div>
+   <div class="bar">⭐ Reputasi<i><b id="bR"></b></i></div>
+  </div>
+ </header>
+ <div class="stage" id="stage"><div class="world" id="world">
+  <img class="bg dim" id="bg1" alt=""><img class="bg" id="bg2" alt="" style="opacity:0">
+ </div><div class="clock" id="clock">Hari 1</div><div class="dayline" id="dayline"></div></div>
+ <section class="panel">
+  <div class="msg"><img id="emP" alt="Kang Emem"><div class="tx" id="tx"></div></div>
+  <div class="acts" id="acts"></div>
+  <div class="cards" id="cards"></div>
+ </section>
+ <div class="ov" id="ov"><div class="box" id="box"></div></div>
+ <div class="conf" id="conf"></div>
+ <div class="start" id="start"></div>
+</div>
+<script src="santai.js"></script>
+</body></html>
