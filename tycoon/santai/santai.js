@@ -46,7 +46,7 @@ var W=941,H=990;
 var MEJA={sepi:[[260,495],[630,495],[466,712]],ramai:[[276,445],[643,445],[276,600],[643,600],[276,760],[643,760]]};
 var PINTU=[[38,930],[905,930]],KASIR=[700,478],KASIR_PEG=[840,452],IMAS_DIAM=[560,340];
 var world=$('world'),stage=$('stage');
-function fit(){var w=stage.clientWidth||R.clientWidth,k=w/W;stage.style.height=Math.round(H*k)+'px';world.style.transform='scale('+k+')';}
+function fit(){var w=stage.clientWidth||R.clientWidth,hud=R.querySelector('.hud').offsetHeight,pn=R.querySelector('.panel'),need=$('tx').scrollHeight+$('acts').scrollHeight+$('cards').offsetHeight+46,avail=R.clientHeight-hud-Math.min(R.clientHeight*.62,Math.max(R.clientHeight<700?200:260,need)),k=Math.min(w/W,Math.max(140,avail)/H);stage.style.height=Math.round(H*k)+'px';world.style.left=Math.round((w-W*k)/2)+'px';world.style.transform='scale('+k+')';}
 window.addEventListener('resize',fit);
 
 /* ---------- Sprite ---------- */
@@ -95,7 +95,7 @@ function hud(){S.tim=clamp(S.tim);S.rep=clamp(S.rep);S.prof=clamp(S.prof);
  $('uang').textContent=rp(S.uang);$('wk').textContent='Sem '+(S.sem+1)+' · Mg '+S.mg;$('clock').textContent='Hari '+S.hari;
  [['bP',S.prof],['bT',S.tim],['bR',S.rep]].forEach(function(b){var e=$(b[0]);e.style.width=b[1]+'%';e.style.background=b[1]<30?'#e0735c':b[0]==='bP'?'#8fd17f':b[0]==='bT'?'#C9A23F':'#9ec5d6';});
  $('cards').innerHTML=SEM.map(function(m){var on=S.kartu[m.kartu.id];return '<div class="cd'+(on?' on':'')+'"><img src="'+IMG+m.kartu.ic+'.webp" alt="">'+m.kartu.t+'</div>';}).join('');}
-function emem(pose,html,acts){$('emP').src=IMG+'e-'+pose+'.webp';$('tx').innerHTML=html;var a=$('acts');a.innerHTML='';(acts||[]).forEach(function(x){var b=document.createElement('button');b.type='button';b.className='act'+(x.go?' go':'');b.innerHTML=x.t+(x.s?'<small>'+x.s+'</small>':'');b.onclick=function(){SND.p('s-kartu');x.f();};a.appendChild(b);});}
+function emem(pose,html,acts){$('emP').src=IMG+'e-'+pose+'.webp';$('tx').innerHTML=html;var a=$('acts');a.innerHTML='';(acts||[]).forEach(function(x){var b=document.createElement('button');b.type='button';b.className='act'+(x.go?' go':'');b.innerHTML=x.t+(x.s?'<small>'+x.s+'</small>':'');b.onclick=function(){SND.p('s-kartu');x.f();};a.appendChild(b);});fit();}
 
 /* ---------- Parameter warung per kondisi ---------- */
 function meja(){return S.kartu.alur?MEJA.ramai:MEJA.sepi;}
@@ -227,7 +227,7 @@ function akhir(){S.akhir=true;stop();confetti();SND.p('v-lulus');
   '<div class="note">Tokoh dan warung dalam game ini fiktif.</div>');
  $('daftar').onclick=function(){T('daftar');};$('ulang').onclick=function(){location.reload();};T('lulus',{layan:tot.layan,pintas:S.pintasDipakai.length});}
 function confetti(){var c=$('conf'),col=['#C9A23F','#FAF6EC','#8A6A1F','#9ec5d6','#8fd17f'];for(var i=0;i<50;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=col[i%5];e.style.animationDelay=Math.random()*.8+'s';c.appendChild(e);}setTimeout(function(){c.innerHTML='';},3500);}
-function box(h){$('box').innerHTML=h;$('ov').classList.add('on');$('box').scrollTop=0;}
+function box(h){fit();$('box').innerHTML=h;$('ov').classList.add('on');$('box').scrollTop=0;}
 function tutup(){$('ov').classList.remove('on');}
 
 /* ---------- Start ---------- */

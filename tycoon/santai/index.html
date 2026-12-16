@@ -5,7 +5,7 @@
 <style>
 html,body{margin:0;background:#16120c}
 .ts,.ts *{box-sizing:border-box}
-.ts{--g:#C9A23F;--dg:#8A6A1F;--ch:#231E15;--cr:#FAF6EC;--ag:#C9A46A;position:relative;max-width:480px;height:100dvh;min-height:600px;margin:0 auto;background:var(--ch);color:var(--cr);font-family:"Courier New",ui-monospace,monospace;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+.ts{--g:#C9A23F;--dg:#8A6A1F;--ch:#231E15;--cr:#FAF6EC;--ag:#C9A46A;position:relative;max-width:480px;height:100dvh;min-height:480px;margin:0 auto;background:var(--ch);color:var(--cr);font-family:"Courier New",ui-monospace,monospace;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
 .ts img{image-rendering:pixelated;max-width:none}
 .ts button{font-family:inherit;letter-spacing:normal;text-transform:none}
 .ts .hud{flex:0 0 auto;padding:10px 12px 8px;border-bottom:3px solid var(--g)}
@@ -38,8 +38,8 @@ html,body{margin:0;background:#16120c}
 @keyframes blink{50%{opacity:.4}}
 .ts .clock{position:absolute;right:8px;top:8px;background:rgba(35,30,21,.85);border:2px solid var(--dg);font-size:11px;font-weight:700;padding:4px 7px;color:var(--cr)}
 .ts .dayline{position:absolute;left:0;bottom:0;height:4px;background:var(--g);width:0}
-.ts .panel{flex:1 1 auto;display:flex;flex-direction:column;border-top:3px solid var(--g);padding:10px 12px 12px;min-height:0}
-.ts .msg{display:flex;gap:10px;align-items:flex-start;min-height:0;flex:1 1 auto;overflow-y:auto}
+.ts .panel{flex:1 1 auto;display:flex;flex-direction:column;overflow-y:auto;border-top:3px solid var(--g);padding:10px 12px 12px;min-height:0}
+.ts .msg{display:flex;gap:10px;align-items:flex-start;min-height:0;flex:0 0 auto;overflow-y:auto}
 .ts .msg img{height:62px;flex:0 0 auto}
 .ts .msg .tx{background:var(--cr);color:var(--ch);border:3px solid var(--ch);box-shadow:4px 4px 0 var(--g);padding:7px 9px;font-size:12px;line-height:1.35;font-weight:700;flex:1}
 .ts .msg .tx small{display:block;font-weight:400;margin-top:4px}
