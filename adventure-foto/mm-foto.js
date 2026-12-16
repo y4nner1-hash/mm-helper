@@ -310,9 +310,11 @@ function aEnd(){S.seen.aula=1;badge('magister','Calon Magister');var g=S.path[2]
  '<div class="w-note k-end"><b>Kartu MM: '+n+'/'+KN+'.</b> '+(n<KN?'Kartu lain ada di rute berbeda. Main lagi dan pilih pintu lain untuk melengkapinya.':'Semua kartu lengkap. Kamu Penjelajah MM sejati!')+'</div>'+
  '<div class="w-note k-end"><b>Dosen MM: kenal '+kenalN()+'/'+DOSEN.length+'.</b> '+(S.dTemu?'Tebakan tepat '+S.dTepat+' dari '+S.dTemu+' dosen di rute ini. ':'')+(kenalN()<DOSEN.length?'Main lagi untuk bertemu dosen lainnya.':'Kamu sudah mengenal semua dosen MM!')+'</div>'+
  certBlock()+
- '<div class="w-row"><button class="w-btn line" data-again>↺ Coba rute lain</button><button class="w-btn" data-hd>Tanya Help Desk</button><a class="w-btn line" href="/penerimaan/#kontak" data-c="konsultasi">Konsultasi via WhatsApp</a></div>');
+ '<div class="w-row"><button class="w-btn line" data-again>↺ Coba rute lain</button><button class="w-btn" data-hd>Tanya Help Desk</button><a class="w-btn line" href="/penerimaan/#kontak" data-c="konsultasi">Konsultasi via WhatsApp</a></div>'+
+ '<div class="w-row"><a class="w-btn gold" href="/tycoon/" data-c="tycoon">Lanjut main: MM Tycoon (±5 menit) →</a></div>');
  certWire('akhir');on('[data-hd]',function(){helpdesk('hasil');});on('[data-again]',function(){T('ulang');start(true);});
- SH.querySelectorAll('[data-c="konsultasi"]').forEach(function(a){a.addEventListener('click',function(){T('cta',{ke:'konsultasi',dari:'hasil'});});});}
+ SH.querySelectorAll('[data-c="konsultasi"]').forEach(function(a){a.addEventListener('click',function(){T('cta',{ke:'konsultasi',dari:'hasil'});});});
+ SH.querySelectorAll('[data-c="tycoon"]').forEach(function(a){a.addEventListener('click',function(){T('cta',{ke:'tycoon',dari:'hasil'});});});}
 function certBlock(){return '<div class="k-cert"><div class="k-img"><img alt="Sertifikat Penjelajah MM"></div><div class="k-side"><h3 class="w-h" style="margin:0">Sertifikat Penjelajah MM</h3>'+
  '<label class="k-lb">Nama di sertifikat <small>(opsional)</small><input type="text" maxlength="36" placeholder="Tulis namamu" autocomplete="name"></label><p class="k-pv">Nama hanya dipakai untuk gambar ini di perangkatmu. Nama tidak dikirim ke mana pun, kecuali kamu sendiri menekan tombol WhatsApp ke tim PMB.</p>'+
  '<div class="k-acts"><button class="w-btn" data-sh>Bagikan</button><a class="w-btn line" data-wa target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(shareTx())+'">Kirim ke WhatsApp</a><button class="w-btn line" data-dl>Simpan gambar untuk IG</button></div>'+

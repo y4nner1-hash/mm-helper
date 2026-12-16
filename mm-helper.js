@@ -147,10 +147,10 @@
            en: "📍 Campus 1, Jl. Cut Nyak Dhien No. 36A Cijoho, Kuningan, West Java, Indonesia<br>☎️ +62 232 8700 702<br>✉️ <a href='mailto:mm@uniku.ac.id'>mm@uniku.ac.id</a><br>💬 WhatsApp " + wa(WA1, "+62 877 2355 5665") + " · " + wa(WA2, "+62 877 2438 3301") + "<br>📱 MM UNIKU social media: <a href='https://www.youtube.com/@MM_UNIKU' target='_blank' rel='noopener'>YouTube @MM_UNIKU</a> · <a href='https://www.instagram.com/mm_uniku/' target='_blank' rel='noopener'>Instagram @mm_uniku</a> · <a href='https://www.tiktok.com/@mm_uniku' target='_blank' rel='noopener'>TikTok @mm_uniku</a>" } },
     { id: "game",
       q: { id: "Ada game MM?", en: "Is there an MM game?" },
-      k: { id: ["game", "gim", "permainan", "main game", "mainan", "simulasi kuliah", "petualangan", "adventure", "lorong", "kartu mm", "sertifikat penjelajah", "kenali dosen", "tebak dosen"],
-           en: ["game", "play", "adventure", "simulation"] },
-      a: { id: "Sebelum bertanya, mau main dulu? 🎮 Game 3 menit ini menunjukkan alur kuliah sampai wisuda. Pilih pintumu, kumpulkan Kartu MM, kenali dosen-dosen MM di sepanjang jalan, dan dapatkan Sertifikat Penjelajah untuk dibagikan.<br><b>Anda sekarang di posisi mana: baru lulus S1, sedang meniti karier, atau sudah lama bekerja?</b> Jalani gamenya, lalu lihat jalur yang paling pas: Reguler atau RPL.<div class='mmh-chips mmh-game'><a class='mmh-chip' href='/adventure/?posisi=baru' data-pos='baru'>Baru lulus S1</a><a class='mmh-chip' href='/adventure/?posisi=karier' data-pos='karier'>Sedang meniti karier</a><a class='mmh-chip' href='/adventure/?posisi=lama' data-pos='lama'>Sudah lama bekerja</a></div>",
-           en: "Before you ask, want to play first? 🎮 This 3-minute game (in Indonesian) walks you through study life up to graduation.<div class='mmh-chips mmh-game'><a class='mmh-chip' href='/adventure/' data-pos=''>Play the game</a></div>" } },
+      k: { id: ["game", "gim", "permainan", "main game", "mainan", "simulasi kuliah", "petualangan", "adventure", "lorong", "kartu mm", "sertifikat penjelajah", "kenali dosen", "tebak dosen", "tycoon", "mm tycoon", "bangun kuningan", "game bisnis", "simulasi bisnis", "kartu ilmu"],
+           en: ["game", "play", "adventure", "simulation", "tycoon"] },
+      a: { id: "Sebelum bertanya, mau main dulu? 🎮 Game 3 menit ini menunjukkan alur kuliah sampai wisuda. Pilih pintumu, kumpulkan Kartu MM, kenali dosen-dosen MM di sepanjang jalan, dan dapatkan Sertifikat Penjelajah untuk dibagikan.<br><b>Anda sekarang di posisi mana: baru lulus S1, sedang meniti karier, atau sudah lama bekerja?</b> Jalani gamenya, lalu lihat jalur yang paling pas: Reguler atau RPL.<div class='mmh-chips mmh-game'><a class='mmh-chip' href='/adventure/?posisi=baru' data-pos='baru'>Baru lulus S1</a><a class='mmh-chip' href='/adventure/?posisi=karier' data-pos='karier'>Sedang meniti karier</a><a class='mmh-chip' href='/adventure/?posisi=lama' data-pos='lama'>Sudah lama bekerja</a></div>Atau coba <b>MM Tycoon: Bangun Kuningan</b> (±5 menit): selamatkan warung dan toko oleh-oleh dengan Kartu Ilmu dari kelas, lalu lulus sidang. Kuliah tidak menambah masalah, kuliah menyelesaikannya.<div class='mmh-chips mmh-game'><a class='mmh-chip' href='/tycoon/' data-pos='tycoon'>🏪 Main MM Tycoon</a></div>",
+           en: "Before you ask, want to play first? 🎮 This 3-minute game (in Indonesian) walks you through study life up to graduation.<div class='mmh-chips mmh-game'><a class='mmh-chip' href='/adventure/' data-pos=''>Play the game</a><a class='mmh-chip' href='/tycoon/' data-pos='tycoon'>MM Tycoon (5 min)</a></div>" } },
     { id: "konsultasi",
       q: { id: "Bisa konsultasi dengan tim PMB?", en: "Can I talk to the admissions team?" },
       k: { id: ["konsultasi", "konsul", "konsultasi pmb", "ngobrol dengan tim", "bicara dengan tim", "tanya langsung", "minta dihubungi", "dihubungi", "dihubungin", "formulir konsultasi", "hubungi saya"],
@@ -1073,7 +1073,7 @@
     }
     // Tawaran game: sekali per pengunjung dalam 7 hari, tidak di halaman game, tidak bagi yang sudah main
     function offerGame() {
-      if (EN || /^\/adventure\//.test(location.pathname)) return;
+      if (EN || /^\/(adventure|tycoon)\//.test(location.pathname)) return;
       var now = Date.now(), last = 0, played = null;
       try { last = +localStorage.getItem("mmh-game") || 0; played = localStorage.getItem("mm-adv"); } catch (e) { return; }
       if (played || now - last < 7 * 864e5) return;
