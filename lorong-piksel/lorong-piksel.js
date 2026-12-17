@@ -180,7 +180,7 @@ R.addEventListener('pointerdown',function(ev){
     P.el.classList.add('dr'); setFrame(8); edgeLoop();
     return;
   }
-  pan={id:ev.pointerId,x0:ev.clientX,y0:ev.clientY,c0:CX,moved:false};
+  pan={id:ev.pointerId,x0:ev.clientX,y0:ev.clientY,c0:CX,moved:false,np:ev.target.closest('.np')};
   try{R.setPointerCapture(ev.pointerId);}catch(e){}
 });
 R.addEventListener('pointermove',function(ev){
@@ -200,6 +200,7 @@ function up(ev){
     drag=null; return;
   }
   if(pan&&ev.pointerId===pan.id){
+    if(!pan.moved&&pan.np){ meet(pan.np.npc); pan=null; return; }
     if(!pan.moved){
       var p=toStage(ev.clientX,ev.clientY), o=roomAt(p[0],p[1]);
       if(o){ if(o.lk) openRoom(o); else if(o.id===P.room&&!P.walk) openRoom(o); else walkTo(o); }
@@ -215,7 +216,7 @@ R.addEventListener('wheel',function(ev){ ev.preventDefault(); setCam(CX+(Math.ab
 function openRoom(o,extra){
   if(BB){BB.remove();BB=null;}
   SH.innerHTML='<span class="tg">'+(o.lv==='g'?'Halaman depan':o.lv==='l1'?'Lantai 1':'Lantai 2')+'</span><h3>'+(o.lk?'🔒 ':'')+o.n+'</h3>'+
-    '<p>'+o.d+'</p>'+(extra||'')+'<button class="btn g" type="button" id="lpTutup">'+(o.lk?'Kembali':'Lanjut jelajah')+'</button>';
+    '<p>'+o.d+'</p>'+(o.id==='dosen'?'<p class="sm">Para dosen sering berkeliling gedung. Ketuk dosen yang lewat untuk berkenalan.</p>':'')+(extra||'')+'<button class="btn g" type="button" id="lpTutup">'+(o.lk?'Kembali':'Lanjut jelajah')+'</button>';
   SH.classList.add('on');
   document.getElementById('lpTutup').onclick=closeSheet;
 }
@@ -290,7 +291,7 @@ var STB=document.getElementById('lpSt2'), TGB=document.getElementById('lpTg');
 function ic(n){return '<img src="'+src('i/'+n+'.webp')+'" alt="">';}
 function hud(bump){
   STB.hidden=false;
-  STB.innerHTML='<span id="lpSi">'+ic('ilmu')+'Ilmu '+G.i+'</span><span id="lpSj">'+ic('jejaring')+'Jejaring '+G.j+'</span><span id="lpSk">'+ic('karya')+'Karya '+G.k+'</span><span>'+ic('kartu')+'Kartu '+Object.keys(G.got).length+'/'+KARTU.length+'</span>';
+  STB.innerHTML='<span id="lpSi">'+ic('ilmu')+'<em>Ilmu </em>'+G.i+'</span><span id="lpSj">'+ic('jejaring')+'<em>Jejaring </em>'+G.j+'</span><span id="lpSk">'+ic('karya')+'<em>Karya </em>'+G.k+'</span><span>'+ic('kartu')+'<em>Kartu </em>'+Object.keys(G.got).length+'/'+KARTU.length+'</span><span>👋<em>Dosen </em>'+kenalN()+'/'+DOSEN.length+'</span>';
   (bump||[]).forEach(function(x){var e=document.getElementById('lpS'+x); if(e) e.classList.add('bump');});
   var s=SEM[Math.min(G.sem,2)], min=TGB.classList.contains('min');
   TGB.hidden=false;
@@ -348,6 +349,100 @@ SH.addEventListener('click',function(ev){
   var t=j==='rpl'?f('rpl-masa')+'. '+f('rpl-syarat')+' '+f('rpl-biaya')+'.':f('reg-masa')+'. '+f('reg-biaya')+'.';
   ev.target.parentNode.outerHTML='<p><b>Jalur '+(j==='rpl'?'RPL':'Reguler')+'.</b> '+esc(t)+'</p>';
 });
+
+/* ================= TAHAP C: dosen berkeliling + kenalan =================
+   Data dosen sama dengan versi Tur Foto: daftar dari SINTA (sinta/dosen.json), nama bergelar, bidang,
+   dan petunjuk peran dari kartu Tim Dosen di web (halaman 328). Wajah TIDAK ditampilkan (sprite tanpa wajah). */
+var DS_URL=R.getAttribute('data-dosen')||'https://cdn.jsdelivr.net/gh/y4nner1-hash/mm-helper@main/sinta/dosen.json';
+var DCAD=[['5990843','DIKDIK HARJADI','Prof. Dr. H. Dikdik Harjadi, M.Si.','Manajemen Pemasaran'],['5983637','LILI KARMELA FITRIANI','Dr. Hj. Lili Karmela Fitriani, M.Si.','Manajemen Pemasaran & Operasional'],
+ ['6661523','DEDE DJUNIARDI','Dr. Dede Djuniardi, M.M.','Manajemen Keuangan & Strategi'],['6798253','YANNERI ELFA KISWARA RAHMANTYA','Dr. Yanneri Elfa Kiswara Rahmantya, M.M.','Kepemimpinan, Inovasi & Kreativitas'],
+ ['6003739','HERMA WIHARNO','Dr. Herma Wiharno, M.Si.','Manajemen Keuangan'],['6686320','RINA MASRUROH','Dr. Rina Masruroh, S.E., M.E.Sy.','Manajemen SDM & Kewirausahaan']];
+/* Petunjuk peran (dicek 12 Des 2026): Dikdik Rektor UNIKU 2019-2020 (uny.ac.id, widyatama.ac.id); Lili Dekan FEB
+   (feb.uniku.ac.id/struktural-2) + asesor LAMEMBA (lamemba.or.id pengumuman 005/2023, news.afebsi.or.id 25-3-2023); Dikdik reviewer
+   Trikonomika SINTA 2 (journal.unpas.ac.id/index.php/trikonomika/reviewer); Herma Dekan FE 2019-2020 (uniku.ac.id, kuninganmass.com); Dede, Yanneri, Rina dari web MM.
+   Petunjuk peran DIAMBIL DARI WEB: <span data-peran> di kartu Tim Dosen (halaman 328), dipisah " · ".
+   DPERAN di bawah hanya cadangan bila web gagal dimuat. DKHUSUS = petunjuk tetap yang bukan dari web
+   (permintaan Kaprodi 12 Des 2026: petunjuk untuk beliau hanya "baik hati", tanpa bidang). */
+var DKHUSUS={'6798253':['Kaprodi Magister Manajemen saat ini yang baik hati.']};
+var DPERAN={'5990843':['Pernah menjabat Rektor Universitas Kuningan.','Satu-satunya Guru Besar di tim dosen MM.','Reviewer jurnal Trikonomika (Universitas Pasundan) yang terakreditasi SINTA 2.'],'5983637':['Menjabat Dekan Fakultas Ekonomi dan Bisnis UNIKU.','Asesor LAMEMBA, lembaga akreditasi prodi ekonomi, manajemen, bisnis, dan akuntansi.'],
+ '6003739':['Pernah menjabat Dekan Fakultas Ekonomi UNIKU.'],'6661523':['Kepala KUIKH UNIKU yang mendampingi 60 pelaku UKM dalam misi bisnis ke Hong Kong.'],
+ '6686320':['Wakil Direktur Sekolah Pascasarjana UNIKU.','Tenaga Ahli KUNCI BERSAMA (kerja sama 10 kabupaten/kota).']};
+function dPeran(id,web){return DKHUSUS[id]||(web||DPERAN[id]||[]);}
+var DOSEN=DCAD.map(function(a){return {id:a[0],sinta:a[1],nama:a[2],bidang:a[3],peran:dPeran(a[0])};});
+var KENAL={};try{(JSON.parse(localStorage.getItem('mm-dosen')||'[]')||[]).forEach(function(k){KENAL[k]=1;});}catch(e){}
+function kenalN(){return DOSEN.filter(function(d){return KENAL[d.id];}).length;}
+function dosen(id){return DOSEN.filter(function(d){return d.id===id;})[0];}
+function tcase(t){return String(t).toLowerCase().replace(/(^|[\s'-])(\S)/g,function(m,a,b){return a+b.toUpperCase();});}
+function tok(t){return String(t).toUpperCase().replace(/[^A-Z\s]/g,' ').split(/\s+/).filter(function(w){return w.length>2;});}
+function loadD(){if(!window.fetch||location.protocol==='file:')return;var key='mm-dosen-v5';
+ try{var c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<36e5){if(c.d&&c.d.length)DOSEN=c.d;return;}}catch(e){}
+ var web=fetch('/wp-json/wp/v2/pages/328?_fields=content',{credentials:'omit'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+ var sin=fetch(DS_URL,{credentials:'omit'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+ Promise.all([sin,web]).then(function(v){var js=v[0],wb=[];
+  if(v[1]&&v[1].content&&window.DOMParser){var d=new DOMParser().parseFromString(v[1].content.rendered,'text/html'),sec=d.getElementById('tim-dosen');
+   if(sec)sec.querySelectorAll('b').forEach(function(b){var sp=[],e=b.nextElementSibling;while(e){if(e.tagName==='SPAN')sp.push(clean(e.textContent));e=e.nextElementSibling;}var pe=[];b.parentNode.querySelectorAll('[data-peran]').forEach(function(x){clean(x.textContent).split(' · ').forEach(function(t){t=clean(t);if(t)pe.push(t.replace(/\.?$/,'.'));});});
+    wb.push({nama:clean(b.textContent),bidang:sp[0]||'',peran:pe});});}
+  if(!js||!js.dosen||!js.dosen.length)return;
+  var out=js.dosen.map(function(s){var tk=tok(s.nama),w=wb.filter(function(x){var u=tok(x.nama);return tk.every(function(t){return u.indexOf(t)>-1;});})[0],cad=dosen(s.id);
+   var pr=dPeran(s.id,w&&w.peran.length?w.peran:null);
+   return {id:s.id,sinta:s.nama,nama:w?w.nama:cad?cad.nama:tcase(s.nama),bidang:w?w.bidang:cad?cad.bidang:'',peran:pr};});
+  DOSEN=out;try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:out}));}catch(e){}});}
+
+var SPR={'6798253':'d1','5990843':'d2','6686320':'d3','5983637':'d4','6003739':'d5','6661523':'d6'};
+var NPC=[], NPCLV={'6798253':'l2','5990843':'l1','6686320':'l2','5983637':'l1','6003739':'l2','6661523':'l1'};
+var NX={'6798253':620,'5990843':1300,'6686320':1250,'5983637':400,'6003739':1800,'6661523':1600};
+function npSrc(n,i){return src('p/'+n.s+i+'.webp');}
+function npFrame(n,i){if(n.f!==i){n.f=i;n.el.style.backgroundImage='url('+npSrc(n,i)+')';}}
+function makeNpc(){Object.keys(SPR).forEach(function(id){
+  var n={id:id,s:SPR[id],lv:NPCLV[id],x:NX[id],tx:NX[id],wait:1+Math.random()*3,f:-1,stop:false,t:0};
+  n.el=document.createElement('div'); n.el.className='np'; n.el.setAttribute('aria-label','Dosen MM'); n.el.npc=n;
+  n.el.innerHTML='<i>?</i>'; ST.appendChild(n.el); for(var i=0;i<7;i++){var im=new Image(); im.src=npSrc(n,i);}
+  npFrame(n,0); NPC.push(n);});}
+function npDraw(n){n.el.style.left=n.x+'px'; n.el.style.top=floorY(n.lv,n.x)+'px'; n.el.classList.toggle('kn',!!KENAL[n.id]);}
+var npT=0;
+function npLoop(ts){
+  var dt=npT?Math.min(.05,(ts-npT)/1000):0; npT=ts;
+  NPC.forEach(function(n){
+    if(n.stop){ npDraw(n); return; }
+    if(n.wait>0){ n.wait-=dt; npFrame(n,0); if(n.wait<=0){ n.tx=Math.max(40,Math.min(1960,n.x+(Math.random()<.5?-1:1)*(120+Math.random()*380))); } }
+    else { var dx=n.tx-n.x, mv=38*dt;
+      if(Math.abs(dx)<=mv){ n.x=n.tx; n.wait=2+Math.random()*4; }
+      else { n.x+=(dx>0?1:-1)*mv; n.el.classList.toggle('fl',dx<0); n.t+=dt*6; npFrame(n,1+Math.floor(n.t)%4); } }
+    npDraw(n);
+  });
+  requestAnimationFrame(npLoop);
+}
+function saveKenal(){try{localStorage.setItem('mm-dosen',JSON.stringify(Object.keys(KENAL)));}catch(e){}}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var MEET=null;
+function meet(n){
+  if(MEET) MEET.stop=false; MEET=n; n.stop=true; n.el.classList.toggle('fl',n.x>P.x); npFrame(n,5);
+  var d=dosen(n.id); if(!d) return;
+  if(BB){BB.remove();BB=null;}
+  var lv=n.lv==='l1'?'Lantai 1':'Lantai 2', h;
+  if(KENAL[n.id]){ npFrame(n,6);
+    h='<span class="tg">'+lv+' · Dosen MM</span><h3>'+esc(d.nama)+'</h3><p>Bidang: '+esc(d.bidang||'-')+'</p><p class="sm">Kamu sudah kenal beliau. Dosen MM kenal '+kenalN()+'/'+DOSEN.length+'.</p>';
+  } else {
+    var cl=dClues(d), c=cl.length?cl[Math.floor(Math.random()*cl.length)].t:'Dosen Magister Manajemen UNIKU.';
+    var opt=shuf([d].concat(shuf(DOSEN.filter(function(x){return x.id!==d.id;})).slice(0,2)));
+    h='<span class="tg">'+lv+' · Ada dosen lewat</span><h3>Siapa beliau?</h3><p class="cl">“'+esc(c)+'”</p><div class="ch v">'+
+      opt.map(function(x){return '<button class="btn g" type="button" data-d="'+x.id+'">'+esc(x.nama)+'</button>';}).join('')+'</div>';
+  }
+  SH.innerHTML=h+'<button class="btn g" type="button" id="lpTutup">Lanjut jelajah</button>';
+  SH.classList.add('on'); document.getElementById('lpTutup').onclick=closeSheet;
+  setCam(n.x*SC-VW/2);
+}
+function dClues(d){var c=(d.peran||[]).map(function(p){return {t:p};});if(d.bidang&&!DKHUSUS[d.id])c.push({t:'Beliau mengampu bidang '+d.bidang+'.'});return c;}
+SH.addEventListener('click',function(ev){
+  var id=ev.target.getAttribute&&ev.target.getAttribute('data-d'); if(!id||!MEET) return;
+  var d=dosen(MEET.id);
+  if(id!==MEET.id){ ev.target.disabled=true; ev.target.textContent='Bukan, coba lagi'; return; }
+  KENAL[MEET.id]=1; saveKenal(); G.j+=5; save(); npFrame(MEET,6); npDraw(MEET);
+  floatTxt(MEET.x,floorY(MEET.lv,MEET.x),'+5 Jejaring'); hud(['j']);
+  ev.target.parentNode.outerHTML='<div class="kt">'+ic('jejaring')+'<div><b>Kenalan dengan '+esc(d.nama)+'</b><p>Bidang: '+esc(d.bidang||'-')+'</p></div></div>'+
+    (kenalN()===DOSEN.length?'<p><b>🏅 Kenal Semua Dosen MM!</b></p>':'<p class="sm">Dosen MM kenal '+kenalN()+'/'+DOSEN.length+'.</p>');
+});
+var _close=closeSheet; closeSheet=function(){ _close(); if(MEET){ MEET.stop=false; MEET.wait=1.5; MEET=null; } };
 window.LPB=function(){ if(STB&&!STB.hidden) hud(); };
 
 /* ---------- Mulai ---------- */
@@ -357,7 +452,7 @@ OV.querySelectorAll('[data-p]').forEach(function(b){
     P.kind=b.getAttribute('data-p'); preload(P.kind);
     P.el=document.createElement('div'); P.el.className='tk'; P.el.setAttribute('aria-label','Tokohmu');
     ST.appendChild(P.el); setFrame(0); place();
-    OV.style.display='none'; if(VW<600) TGB.classList.add('min'); hud(); loadF();
+    OV.style.display='none'; if(VW<600) TGB.classList.add('min'); makeNpc(); requestAnimationFrame(npLoop); loadD(); hud(); loadF();
     setCam(P.x*SC-VW*.35);
     say(470,500,'Halo! Geser layar untuk melihat gedung. Tekan tokohmu lalu geser ke ruangan, atau ketuk ruangannya.',7000);
   };
