@@ -121,7 +121,7 @@ function route(to,lv0,x0){
 }
 var raf=0;
 function walkTo(to){
-  closeSheet(); cancelAnimationFrame(raf);
+  closeSheet(); cancelAnimationFrame(raf); if(window.LPS) LPS.play('s-langkah',.6);
   var pts=route(to), t0=null, i=0, sp=220;
   P.walk=to;
   function step(ts){
@@ -327,13 +327,13 @@ function roomVisit(o){
   activity(o,function(ok){
     if(!ok){ openRoom(o); return; }
     var extra='', bump=[];
-    if(first){ G.seen[sk]=1; var r=REW[o.id]||{}, dl=0;
+    if(first){ G.seen[sk]=1; if(window.LPS) LPS.play('s-koin',.7); var r=REW[o.id]||{}, dl=0;
       if(r.i){G.i+=r.i; floatTxt(P.x,P.y,'+'+r.i+' Ilmu',dl); dl+=250; bump.push('i');}
       if(r.j){G.j+=r.j; floatTxt(P.x,P.y,'+'+r.j+' Jejaring',dl); dl+=250; bump.push('j');}
       if(r.k){G.k+=r.k; floatTxt(P.x,P.y,'+'+r.k+' Karya',dl); bump.push('k');} }
     if(task){ var tk=taskKey(o); G.done[G.sem+':'+tk]=1; if(tk==='konsentrasi') G.kons=o.id; }
     var kid=KONS.indexOf(o.id)>=0?'konsentrasi':o.id, K=KARTU.filter(function(c){return c.r===kid&&!G.got[c.id];})[0];
-    if(K){ G.got[K.id]=1; extra+='<div class="kt">'+ic('kartu')+'<div><b>Kartu MM baru: '+esc(K.t)+'</b><p>'+esc(K.d)+'</p></div></div>'; }
+    if(K){ G.got[K.id]=1; if(window.LPS) LPS.play('s-kartu'); extra+='<div class="kt">'+ic('kartu')+'<div><b>Kartu MM baru: '+esc(K.t)+'</b><p>'+esc(K.d)+'</p></div></div>'; }
     if(o.id==='kaprodi'&&!G.jalur) extra+='<p><b>Pilih jalurmu:</b></p><div class="ch"><button class="btn g" type="button" data-j="reg">Reguler</button><button class="btn g" type="button" data-j="rpl">RPL</button></div>';
     save(); hud(bump); openRoom(o,extra); semCheck();
   });
@@ -345,7 +345,7 @@ function semCheck(){
   G.sem++; save();
   setTimeout(function(){ banner(G.sem>2?'Selamat, kamu lulus! 🎓<br><small>Ambil sertifikatmu di Ruang Direktur (lantai 1).</small>':SEM[G.sem-1].n+' selesai!<br><small>Lanjut '+SEM[G.sem].n+'</small>'); hud(); },700);
 }
-function banner(t){var e=document.createElement('div'); e.className='ban'; e.innerHTML=t; R.appendChild(e); setTimeout(function(){e.remove();},2600);}
+function banner(t){ if(window.LPS&&/selesai|lulus/i.test(t)) LPS.play('s-tepuk');var e=document.createElement('div'); e.className='ban'; e.innerHTML=t; R.appendChild(e); setTimeout(function(){e.remove();},2600);}
 SH.addEventListener('click',function(ev){
   var j=ev.target.getAttribute&&ev.target.getAttribute('data-j'); if(!j) return;
   G.jalur=j; save();
@@ -438,8 +438,8 @@ function dClues(d){var c=(d.peran||[]).map(function(p){return {t:p};});if(d.bida
 SH.addEventListener('click',function(ev){
   var id=ev.target.getAttribute&&ev.target.getAttribute('data-d'); if(!id||!MEET) return;
   var d=dosen(MEET.id);
-  if(id!==MEET.id){ ev.target.disabled=true; ev.target.textContent='Bukan, coba lagi'; return; }
-  KENAL[MEET.id]=1; saveKenal(); G.j+=5; save(); npFrame(MEET,6); npDraw(MEET);
+  if(id!==MEET.id){ if(window.LPS) LPS.play('s-turun'); ev.target.disabled=true; ev.target.textContent='Bukan, coba lagi'; return; }
+  KENAL[MEET.id]=1; saveKenal(); if(window.LPS) LPS.play('s-kartu'); G.j+=5; save(); npFrame(MEET,6); npDraw(MEET);
   floatTxt(MEET.x,floorY(MEET.lv,MEET.x),'+5 Jejaring'); hud(['j']);
   ev.target.parentNode.outerHTML='<div class="kt">'+ic('jejaring')+'<div><b>Kenalan dengan '+esc(d.nama)+'</b><p>Bidang: '+esc(d.bidang||'-')+'</p></div></div>'+
     (kenalN()===DOSEN.length?'<p><b>🏅 Kenal Semua Dosen MM!</b></p>':'<p class="sm">Dosen MM kenal '+kenalN()+'/'+DOSEN.length+'.</p>');
@@ -470,7 +470,7 @@ function spawnCheck(){
   M.el=document.createElement('div'); M.el.className='mo'; M.el.style.width=m.w+'px'; M.el.style.marginLeft=(-m.w/2)+'px';
   for(var i=0;i<5;i++){var im=new Image(); im.src=monSrc(k,i);}
   ST.appendChild(M.el);
-  banner('Awas! Monster '+m.n+' keluar dari gudang!<br><small>Ia menuju '+o.n+'.</small>');
+  if(window.LPS) LPS.voice('v-waduh'); banner('Awas! Monster '+m.n+' keluar dari gudang!<br><small>Ia menuju '+o.n+'.</small>');
   if(!m.walk){ M.x=o.s[0]+40; M.lv=o.lv; M.ready=true; monDraw(); puff(M.x,floorY(M.lv,M.x)); monIdle(); return; }
   M.pts=route(o,'l1',1850); M.pts[M.pts.length-1]=[o.s[0]+40,o.s[1],'h',o.lv]; M.i=0; M.y=floorY('l1',1850); monDraw();
   var t0=null; (function step(ts){ if(!M||M.ready) return; if(t0===null) t0=ts; var dt=Math.min(.05,(ts-t0)/1000); t0=ts;
@@ -494,8 +494,8 @@ function fight(o){
 SH.addEventListener('click',function(ev){
   var mi=ev.target.getAttribute&&ev.target.getAttribute('data-m'); if(mi==null||!M) return;
   var m=MON[M.k];
-  if(!m.opt[+mi][1]){ ev.target.disabled=true; ev.target.textContent='Belum mempan. Coba jurus lain.'; return; }
-  var o=RM[M.room], mm=M; M=null; mm.ready=false; G.mon[mm.k]=1; G.k+=5; save();
+  if(!m.opt[+mi][1]){ if(window.LPS) LPS.play('s-turun'); ev.target.disabled=true; ev.target.textContent='Belum mempan. Coba jurus lain.'; return; }
+  if(window.LPS) LPS.voice('v-beres'); var o=RM[M.room], mm=M; M=null; mm.ready=false; G.mon[mm.k]=1; G.k+=5; save();
   mm.el.style.backgroundImage='url('+monSrc(mm.k,4)+')'; mm.el.classList.add('kal'); setTimeout(function(){mm.el.remove();},1100);
   floatTxt(mm.x,floorY(mm.lv,mm.x),'+5 Karya'); setFrame(7); hud(['k']);
   ev.target.parentNode.outerHTML='<div class="kt">'+ic('kilau')+'<div><b>Si '+m.n+' kalah!</b><p>'+esc(m.win)+'</p></div></div><div class="ch"><button class="btn g" type="button" id="lpMasuk">Masuk '+esc(o.n)+'</button></div>';
@@ -520,6 +520,7 @@ function konsTx(){var o=RM[G.kons||''];return o?o.n.replace(/^Kelas\s*/,''):'';}
 var CV=null, NM='';
 try{NM=localStorage.getItem('mm-lp-nama')||'';}catch(e){}
 function certOpen(o){
+  if(window.LPS) LPS.voice('v-lulus');
   if(BB){BB.remove();BB=null;}
   SH.innerHTML='<span class="tg">Lantai 1 · Ruang Direktur</span><h3>Selamat, kamu lulus! 🎓</h3>'+
    '<p class="sm">Isi nama (boleh dikosongkan). Nama hanya tersimpan di perangkatmu.</p><input id="lpNm" maxlength="40" placeholder="Nama di sertifikat" value="'+esc(NM)+'">'+
@@ -569,6 +570,27 @@ function cDraw(name,withImg,cb){ cLoad(['logo-mm.png','p/'+P.kind+'7.webp'],func
   try{ c.toDataURL(); cb(c); }catch(e){ if(withImg) cDraw(name,false,cb); else cb(c); }
 });}
 var TQ=document.getElementById('lpTanya'); if(TQ) TQ.onclick=function(){ var l=document.querySelector('.mmh-launch'); if(l) l.click(); else location.href='/?tanya=1'; };
+
+/* ================= Suara (efek dari MM Tycoon) + tombol ulang ================= */
+var SND=(function(){var on=true,B={},AC=null,G=null,last='',P0=R.getAttribute('data-snd')||'snd/';
+ try{var v=localStorage.getItem('mm-lp-suara'); if(v!==null) on=v==='1';}catch(e){}
+ var LG=['id','su','jv','en'];
+ function ctx(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C){AC=new C();G=AC.createGain();G.connect(AC.destination);}}if(AC&&AC.state!=='running'&&AC.resume)AC.resume();}catch(e){}}
+ function load(k,cb){ if(B[k]){cb&&cb(B[k]);return;} if(!AC||!window.fetch) return;
+  fetch(P0+k+'.mp3').then(function(r){return r.arrayBuffer();}).then(function(a){return new Promise(function(ok,no){AC.decodeAudioData(a,ok,no);});}).then(function(b){B[k]=b;cb&&cb(b);}).catch(function(){}); }
+ function play(k,vol){ if(!on) return; ctx(); if(!AC){ try{var a=new Audio(P0+k+'.mp3'); a.volume=vol||.8; a.play().catch(function(){});}catch(e){} return; }
+  load(k,function(b){ try{var s=AC.createBufferSource(),g=AC.createGain(); g.gain.value=vol||.8; s.buffer=b; s.connect(g); g.connect(G); s.start(0);}catch(e){} }); }
+ function voice(v){ var l=LG.filter(function(x){return x!==last;}); last=l[Math.floor(Math.random()*l.length)]; play(v+'-'+last,1); }
+ R.addEventListener('pointerdown',function(){ ctx(); ['s-langkah','s-kartu','s-koin','s-tepuk','s-turun'].forEach(function(k){load(k);}); },{once:true});
+ var BT=document.getElementById('lpSnd');
+ function ui(){ if(BT){ BT.textContent=on?'🔊':'🔇'; BT.setAttribute('aria-label',on?'Matikan suara':'Nyalakan suara'); } }
+ if(BT) BT.onclick=function(){ on=!on; try{localStorage.setItem('mm-lp-suara',on?'1':'0');}catch(e){} ui(); if(on){ctx(); play('s-koin');} };
+ ui(); return {play:play,voice:voice};
+})();
+window.LPS=SND;
+var RS=document.getElementById('lpReset');
+if(RS) RS.onclick=function(){ if(!window.confirm('Hapus progres permainan dan mulai lagi dari awal?')) return;
+  try{ localStorage.removeItem(KEY); localStorage.removeItem('mm-dosen'); sessionStorage.removeItem('mm-dosen-v5'); }catch(e){} location.reload(); };
 window.LPB=function(){ if(STB&&!STB.hidden) hud(); };
 
 /* ---------- Mulai ---------- */

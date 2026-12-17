@@ -28,6 +28,7 @@
 #lp .hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(rgba(29,25,21,.95),rgba(29,25,21,0));z-index:20;font-size:14px}
 #lp .hud b{color:var(--gd);font-size:16px;white-space:nowrap}
 #lp .hud .sp{flex:1}
+@media (max-width:430px){#lp .hud b{display:none}#lp .hud{gap:6px}#lp .hud .btn{padding:8px 9px}}
 #lp .btn{white-space:nowrap;appearance:none;border:2px solid var(--gd);background:var(--ch);color:var(--cr);border-radius:10px;padding:8px 11px;font:600 13px/1 inherit;cursor:pointer;text-decoration:none;display:inline-block}
 #lp .btn.g{background:var(--gd);color:var(--ch)}
 #lp .mm{position:absolute;left:12px;right:12px;bottom:12px;height:34px;z-index:15;border:2px solid var(--gd);border-radius:8px;background:url(img/gedung3.webp) 0 50%/100% auto no-repeat #231E15;overflow:hidden}
@@ -88,9 +89,9 @@
 </style>
 </head>
 <body style="margin:0;background:#1d1915">
-<div id="lp" data-img="img/">
+<div id="lp" data-img="img/" data-snd="snd/">
   <div class="cam" id="lpCam"><div class="st" id="lpSt"></div></div>
-  <div class="hud"><b>Lorong MM</b><span class="sp"></span><button class="btn" id="lpLbl" type="button">Label</button><a class="btn" href="https://mm.uniku.ac.id/adventure/" target="_top">Tur Foto</a></div>
+  <div class="hud"><b>Lorong MM</b><span class="sp"></span><button class="btn" id="lpSnd" type="button">🔊</button><button class="btn" id="lpReset" type="button" aria-label="Mulai ulang dari awal">⟲</button><button class="btn" id="lpLbl" type="button">Label</button><a class="btn" href="https://mm.uniku.ac.id/adventure/" target="_top">Tur Foto</a></div>
   <div class="st2" id="lpSt2" hidden></div>
   <div class="tg2" id="lpTg" hidden></div>
   <div class="hint" id="lpHint">Geser layar ke samping untuk melihat gedung.<br>Tekan dan geser tokohmu ke ruangan.</div>
