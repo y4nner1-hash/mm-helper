@@ -145,8 +145,8 @@ function walkTo(to){
 }
 function arrive(o){
   P.room=o.id; P.lv=o.lv; P.flip=false; setFrame(7); place(); follow();
-  setTimeout(function(){ if(!P.walk&&!drag) setFrame(0); },900);
-  openRoom(o);
+  roomVisit(o);
+  setTimeout(function(){ if(!P.walk&&!drag&&!busy) setFrame(0); },2600);
 }
 
 /* ---------- Sentuhan: geser tokoh, geser layar, ketuk ruangan ---------- */
@@ -212,15 +212,143 @@ R.addEventListener('pointercancel',up);
 R.addEventListener('wheel',function(ev){ ev.preventDefault(); setCam(CX+(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?ev.deltaX:ev.deltaY)); },{passive:false});
 
 /* ---------- Panel ruangan ---------- */
-function openRoom(o){
+function openRoom(o,extra){
   if(BB){BB.remove();BB=null;}
   SH.innerHTML='<span class="tg">'+(o.lv==='g'?'Halaman depan':o.lv==='l1'?'Lantai 1':'Lantai 2')+'</span><h3>'+(o.lk?'🔒 ':'')+o.n+'</h3>'+
-    '<p>'+o.d+'</p><button class="btn g" type="button" id="lpTutup">'+(o.lk?'Kembali':'Lanjut jelajah')+'</button>';
+    '<p>'+o.d+'</p>'+(extra||'')+'<button class="btn g" type="button" id="lpTutup">'+(o.lk?'Kembali':'Lanjut jelajah')+'</button>';
   SH.classList.add('on');
   document.getElementById('lpTutup').onclick=closeSheet;
 }
 function closeSheet(){SH.classList.remove('on');}
 function hideHint(){HINT.style.opacity='0';}
+
+
+/* ================= TAHAP B: fakta dari web, Kartu MM, nilai, 3 semester ================= */
+/* Fakta diambil dari atribut data-fakta di halaman web MM (328/330/332). Teks di bawah = cadangan. */
+var FK={
+ 'akr-label':[330,'Akreditasi Baik Sekali'],
+ 'akr':[332,'Akreditasi LAMEMBA No. 2706/DE/A.5/AR.10/VIII/2025, berlaku s.d. Agustus 2030'],
+ 'akr-pt':[328,'Universitas Kuningan terakreditasi Baik Sekali (BAN-PT), berlaku s.d. 3 Mei 2028'],
+ 'kurikulum':[330,'Kurikulum lengkap 54 SKS dengan pilihan konsentrasi SDM, Pemasaran, atau Keuangan.'],
+ 'jadwal-jumat':[332,'Jumat 14.00–18.30 WIB'],
+ 'jadwal-pekan':[332,'Sabtu & Minggu 08.00–15.30 WIB'],
+ 'tugas-akhir':[328,'Tugas akhir magister dapat berbentuk tesis atau non-tesis (publikasi ilmiah, karya, proyek pemberdayaan, magang berbasis proyek, atau prestasi lomba).'],
+ 'rpl-syarat':[330,'Syarat RPL: ijazah S1, lulus S1 minimal 2 tahun, dan pengalaman kerja minimal 5 tahun.'],
+ 'rpl-masa':[330,'Masa studi: 12 bulan (3 semester)'],
+ 'reg-masa':[330,'Masa studi: mulai 18 bulan'],
+ 'rpl-biaya':[330,'UKT: ± Rp966 ribu per bulan'],
+ 'reg-biaya':[330,'UKT: ± Rp1,15 juta per bulan'],
+ 'cicil':[330,'Dapat dicicil 3 kali per semester: sebelum FRS, UTS, dan UAS.'],
+ 'lapangan':[328,'Mahasiswa berdiskusi dengan pimpinan instansi pemerintah dan pelaku usaha di lokasi mereka.'],
+ 'global':[328,'Dr. Dede Djuniardi, dosen MM sekaligus Kepala KUIKH UNIKU, mendampingi 60 pelaku UKM dalam Hong Kong Business Collaboration Mission 2026.'],
+ 'dosen-gb':[332,'1 Guru Besar'],
+ 'dosen-dr':[332,'dan 6 dosen bergelar doktor'],
+ 'layanan':[330,'Layanan pendaftaran Rabu–Minggu, 08.00–16.00 WIB.']};
+var F={};Object.keys(FK).forEach(function(k){F[k]=FK[k][1];});var FSRC='cadangan';
+function f(k){return F[k]||'';}
+function clean(t){return String(t||'').replace(/\s+/g,' ').trim();}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function applyF(m){var n=0;Object.keys(FK).forEach(function(k){if(m[k]){F[k]=m[k];n++;}});FSRC=n?'web':'cadangan';
+ var miss=Object.keys(FK).filter(function(k){return !m[k];});if(miss.length&&window.console)console.warn('[Lorong MM] data-fakta belum ada di web, pakai teks cadangan:',miss.join(', '));
+ buildKartu(); if(window.LPB) LPB();}
+function loadF(){var key='mm-fakta-v1';try{var c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<36e5){applyF(c.m);return;}}catch(e){}
+ if(!window.fetch||!window.DOMParser||location.protocol==='file:')return;
+ var ids=[];Object.keys(FK).forEach(function(k){if(ids.indexOf(FK[k][0])<0)ids.push(FK[k][0]);});
+ Promise.all(ids.map(function(id){return fetch('/wp-json/wp/v2/pages/'+id+'?_fields=content',{credentials:'omit'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});})).then(function(js){
+  var m={};js.forEach(function(j){if(!j||!j.content)return;var d=new DOMParser().parseFromString(j.content.rendered,'text/html');
+   d.querySelectorAll('[data-fakta]').forEach(function(e){var k=e.getAttribute('data-fakta'),t=clean(e.textContent);if(FK[k]&&t&&!m[k])m[k]=t;});});
+  try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),m:m}));}catch(e){}applyF(m);});}
+
+
+var KARTU=[];
+function buildKartu(){KARTU=[
+ {id:'akreditasi',r:'aula',t:f('akr-label'),d:'Prodi: '+f('akr')+'. Kampus: '+f('akr-pt').replace(/\.$/,'')+'.'},
+ {id:'kurikulum',r:'konsentrasi',t:'Kurikulum & konsentrasi',d:f('kurikulum')},
+ {id:'hybrid',r:'hybrid',t:'Kuliah hybrid akhir pekan',d:f('jadwal-jumat')+' · '+f('jadwal-pekan')},
+ {id:'tugasakhir',r:'metode',t:'Tugas akhir fleksibel',d:f('tugas-akhir')},
+ {id:'rpl',r:'kaprodi',t:'Jalur RPL',d:f('rpl-masa')+'. '+f('rpl-syarat')},
+ {id:'biaya',r:'tu',t:'Biaya kuliah',d:'RPL '+f('rpl-biaya').replace(/^UKT:\s*/,'')+', Reguler '+f('reg-biaya').replace(/^UKT:\s*/,'')+'. '+f('cicil')},
+ {id:'lapangan',r:'kepemimpinan',t:'Kuliah Lapangan',d:f('lapangan')},
+ {id:'global',r:'publikasi',t:'Kiprah internasional',d:f('global')},
+ {id:'dosen',r:'dosen',t:'Tim dosen',d:f('dosen-gb')+' '+f('dosen-dr')}];}
+buildKartu();
+
+/* Hadiah tiap ruangan (sekali per semester): i=Ilmu, j=Jejaring, k=Karya */
+var REW={pemasaran:{i:10},keuangan:{i:10},sdm:{i:10},hybrid:{i:10},strategi:{i:10,k:5},kepemimpinan:{i:5,j:10},metode:{i:10,k:5},
+ perpus:{i:5,k:5},publikasi:{k:10},aula:{j:10},gazebo:{j:10},musholla:{j:3},tu:{j:3},kaprodi:{j:5},dosen:{i:5,k:5},sidang:{k:20}};
+var KONS=['pemasaran','keuangan','sdm'];
+var SEM=[
+ {n:'Semester 1',t:[['kaprodi','Konsultasi jalur studi di Ruang Kaprodi'],['tu','Urus administrasi di Tata Usaha'],['hybrid','Ikuti Kelas Hybrid'],['konsentrasi','Masuk satu kelas konsentrasi']]},
+ {n:'Semester 2',t:[['strategi','Ikuti Kelas Strategi'],['kepemimpinan','Ikuti Kelas Kepemimpinan'],['gazebo','Diskusi kelompok di gazebo'],['publikasi','Mampir ke Ruang Publikasi']]},
+ {n:'Semester 3',t:[['metode','Ikuti Kelas Metode Riset'],['perpus','Cari bahan di Perpustakaan'],['dosen','Bimbingan di Ruang Dosen'],['sidang','Sidang akhir di Ruang Sidang'],['aula','Wisuda di Aula']]}
+];
+var KEY='mm-lorong-piksel-v1';
+var G={sem:0,done:{},got:{},seen:{},i:0,j:0,k:0,jalur:''};
+try{var g0=JSON.parse(localStorage.getItem(KEY)||'null'); if(g0&&typeof g0.sem==='number') G=g0;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}}
+var STB=document.getElementById('lpSt2'), TGB=document.getElementById('lpTg');
+function ic(n){return '<img src="'+src('i/'+n+'.webp')+'" alt="">';}
+function hud(bump){
+  STB.hidden=false;
+  STB.innerHTML='<span id="lpSi">'+ic('ilmu')+'Ilmu '+G.i+'</span><span id="lpSj">'+ic('jejaring')+'Jejaring '+G.j+'</span><span id="lpSk">'+ic('karya')+'Karya '+G.k+'</span><span>'+ic('kartu')+'Kartu '+Object.keys(G.got).length+'/'+KARTU.length+'</span>';
+  (bump||[]).forEach(function(x){var e=document.getElementById('lpS'+x); if(e) e.classList.add('bump');});
+  var s=SEM[Math.min(G.sem,2)], min=TGB.classList.contains('min');
+  TGB.hidden=false;
+  TGB.innerHTML=G.sem>2?'<b>Lulus! 🎓</b>':'<b>'+s.n+' · '+s.t.filter(function(t){return G.done[G.sem+':'+t[0]];}).length+'/'+s.t.length+' '+(min?'▸':'▾')+'</b><ul>'+s.t.map(function(t){return '<li data-r="'+t[0]+'" class="'+(G.done[G.sem+':'+t[0]]?'ok':'')+'">'+(G.done[G.sem+':'+t[0]]?'✓ ':'○ ')+t[1]+'</li>';}).join('')+'</ul>';
+}
+TGB.addEventListener('pointerdown',function(ev){ev.stopPropagation();});
+TGB.addEventListener('click',function(ev){
+  if(ev.target.tagName==='B'){TGB.classList.toggle('min'); hud(); return;}
+  var li=ev.target.closest('li'); if(!li) return;
+  var r=li.getAttribute('data-r'); var o=RM[r==='konsentrasi'?(G.kons||'pemasaran'):r]; if(o) setCam(o.s[0]*SC-VW/2);
+});
+function taskKey(o){ return KONS.indexOf(o.id)>=0?'konsentrasi':o.id; }
+function isTask(o){ if(G.sem>2) return false; var k=taskKey(o); return SEM[G.sem].t.some(function(t){return t[0]===k;}) && !G.done[G.sem+':'+k]; }
+function gate(o){ /* ruang sidang dan wisuda di aula hanya di akhir semester 3 */
+  if(o.id==='sidang'&&!(G.sem===2&&['metode','perpus','dosen'].every(function(k){return G.done['2:'+k];}))) return 'Ruang Sidang baru terbuka di Semester 3, setelah kelas Metode Riset, perpustakaan, dan bimbingan selesai.';
+  if(o.id==='aula'&&G.sem===2&&G.done['2:sidang']===undefined&&isTask(o)) return 'Wisuda di aula setelah sidang akhir selesai.';
+  return '';
+}
+function floatTxt(x,y,t,dl){setTimeout(function(){var e=document.createElement('div'); e.className='fl2'; e.textContent=t; e.style.left=(x-20)+'px'; e.style.top=(y-110)+'px'; ST.appendChild(e); setTimeout(function(){e.remove();},1500);},dl||0);}
+var busy=false;
+function activity(o,done){
+  var b=document.createElement('div'); b.className='bar'; b.innerHTML='<i></i>'; b.style.left=P.x+'px'; b.style.top=P.y+'px'; ST.appendChild(b);
+  setFrame(6); busy=true; var t0=performance.now(), dur=1600;
+  (function tick(){var p=Math.min(1,(performance.now()-t0)/dur); b.firstChild.style.width=(p*100)+'%';
+    if(p<1&&!drag) requestAnimationFrame(tick); else {b.remove(); busy=false; setFrame(7); done(p>=1);} })();
+}
+function roomVisit(o){
+  var msg=gate(o); if(msg){ openRoom(o,'<p><b>Belum bisa.</b> '+msg+'</p>'); return; }
+  var sk=G.sem+':'+o.id, task=isTask(o), first=!G.seen[sk];
+  if(!first&&!task){ openRoom(o); return; }
+  activity(o,function(ok){
+    if(!ok){ openRoom(o); return; }
+    var extra='', bump=[];
+    if(first){ G.seen[sk]=1; var r=REW[o.id]||{}, dl=0;
+      if(r.i){G.i+=r.i; floatTxt(P.x,P.y,'+'+r.i+' Ilmu',dl); dl+=250; bump.push('i');}
+      if(r.j){G.j+=r.j; floatTxt(P.x,P.y,'+'+r.j+' Jejaring',dl); dl+=250; bump.push('j');}
+      if(r.k){G.k+=r.k; floatTxt(P.x,P.y,'+'+r.k+' Karya',dl); bump.push('k');} }
+    if(task){ var tk=taskKey(o); G.done[G.sem+':'+tk]=1; if(tk==='konsentrasi') G.kons=o.id; }
+    var kid=KONS.indexOf(o.id)>=0?'konsentrasi':o.id, K=KARTU.filter(function(c){return c.r===kid&&!G.got[c.id];})[0];
+    if(K){ G.got[K.id]=1; extra+='<div class="kt">'+ic('kartu')+'<div><b>Kartu MM baru: '+esc(K.t)+'</b><p>'+esc(K.d)+'</p></div></div>'; }
+    if(o.id==='kaprodi'&&!G.jalur) extra+='<p><b>Pilih jalurmu:</b></p><div class="ch"><button class="btn g" type="button" data-j="reg">Reguler</button><button class="btn g" type="button" data-j="rpl">RPL</button></div>';
+    save(); hud(bump); openRoom(o,extra); semCheck();
+  });
+}
+function semCheck(){
+  if(G.sem>2) return;
+  var s=SEM[G.sem]; if(!s.t.every(function(t){return G.done[G.sem+':'+t[0]];})) return;
+  G.sem++; save();
+  setTimeout(function(){ banner(G.sem>2?'Selamat, kamu lulus! 🎓<br><small>Sertifikat menyusul di tahap e.</small>':SEM[G.sem-1].n+' selesai!<br><small>Lanjut '+SEM[G.sem].n+'</small>'); hud(); },700);
+}
+function banner(t){var e=document.createElement('div'); e.className='ban'; e.innerHTML=t; R.appendChild(e); setTimeout(function(){e.remove();},2600);}
+SH.addEventListener('click',function(ev){
+  var j=ev.target.getAttribute&&ev.target.getAttribute('data-j'); if(!j) return;
+  G.jalur=j; save();
+  var t=j==='rpl'?f('rpl-masa')+'. '+f('rpl-syarat')+' '+f('rpl-biaya')+'.':f('reg-masa')+'. '+f('reg-biaya')+'.';
+  ev.target.parentNode.outerHTML='<p><b>Jalur '+(j==='rpl'?'RPL':'Reguler')+'.</b> '+esc(t)+'</p>';
+});
+window.LPB=function(){ if(STB&&!STB.hidden) hud(); };
 
 /* ---------- Mulai ---------- */
 fit();
@@ -229,7 +357,7 @@ OV.querySelectorAll('[data-p]').forEach(function(b){
     P.kind=b.getAttribute('data-p'); preload(P.kind);
     P.el=document.createElement('div'); P.el.className='tk'; P.el.setAttribute('aria-label','Tokohmu');
     ST.appendChild(P.el); setFrame(0); place();
-    OV.style.display='none';
+    OV.style.display='none'; if(VW<600) TGB.classList.add('min'); hud(); loadF();
     setCam(P.x*SC-VW*.35);
     say(470,500,'Halo! Geser layar untuk melihat gedung. Tekan tokohmu lalu geser ke ruangan, atau ketuk ruangannya.',7000);
   };

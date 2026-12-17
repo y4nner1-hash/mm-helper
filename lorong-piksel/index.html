@@ -45,6 +45,28 @@
 #lp .pk button{appearance:none;background:var(--cr);border:3px solid var(--gd);border-radius:14px;padding:10px 14px 8px;cursor:pointer;font:700 14px inherit;color:var(--ch);display:flex;flex-direction:column;align-items:center;gap:4px}
 #lp .pk img{height:110px}
 #lp .hint{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:15;background:rgba(35,30,21,.9);border:2px solid var(--gd);border-radius:12px;padding:8px 12px;font-size:13px;text-align:center;width:max-content;max-width:92%;pointer-events:none;transition:opacity .3s}
+#lp .st2{position:absolute;left:10px;top:52px;z-index:19;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:700}
+#lp .st2 span{display:inline-flex;align-items:center;gap:4px;background:rgba(35,30,21,.88);border:1.5px solid var(--dg);border-radius:9px;padding:3px 7px 3px 4px}
+#lp .st2 img{width:20px;height:20px;object-fit:contain}
+#lp .st2 .bump{animation:lpBump .5s}
+@keyframes lpBump{50%{transform:scale(1.25);border-color:var(--gd)}}
+#lp .tg2{position:absolute;left:10px;top:86px;z-index:19;background:rgba(35,30,21,.9);border:1.5px solid var(--gd);border-radius:10px;padding:7px 9px;font-size:12.5px;max-width:230px}
+#lp .tg2 b{display:block;color:var(--gd);font-size:13px;margin-bottom:3px;cursor:pointer}
+#lp .tg2.min ul{display:none}
+#lp .tg2 ul{list-style:none;margin:0;padding:0}
+#lp .tg2 li{padding:2px 0;cursor:pointer}
+#lp .tg2 li.ok{opacity:.55;text-decoration:line-through}
+#lp .bar{position:absolute;width:70px;height:10px;margin:-96px 0 0 -35px;border:2px solid var(--ch);border-radius:6px;background:var(--cr);z-index:7;overflow:hidden}
+#lp .bar i{display:block;height:100%;width:0;background:var(--gd)}
+#lp .fl2{position:absolute;z-index:8;font:800 15px/1 system-ui,sans-serif;color:var(--gd);text-shadow:0 2px 0 var(--ch),0 0 4px var(--ch);pointer-events:none;animation:lpUp 1.4s ease-out forwards;white-space:nowrap}
+@keyframes lpUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-60px);opacity:0}}
+#lp .kt{display:flex;gap:12px;align-items:flex-start;background:#231E15;color:var(--cr);border:2px solid var(--gd);border-radius:12px;padding:12px;margin:8px 0 12px}
+#lp .kt img{width:44px;flex:none}
+#lp .kt b{display:block;color:var(--gd);font-size:15px;margin-bottom:3px}
+#lp .kt p{color:var(--cr);font-size:14px;margin:0}
+#lp .ch{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+#lp .ban{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:35;background:var(--gd);color:var(--ch);border:3px solid var(--ch);border-radius:14px;padding:14px 22px;font-weight:800;font-size:18px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.35);animation:lpPop .4s}
+@keyframes lpPop{from{transform:translate(-50%,-50%) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){#lp .sh{transition:none}}
 </style>
 </head>
@@ -52,6 +74,8 @@
 <div id="lp" data-img="img/">
   <div class="cam" id="lpCam"><div class="st" id="lpSt"></div></div>
   <div class="hud"><b>Lorong MM</b><span class="sp"></span><button class="btn" id="lpLbl" type="button">Nama ruangan</button><a class="btn" href="https://mm.uniku.ac.id/adventure/" target="_top">Tur Foto</a></div>
+  <div class="st2" id="lpSt2" hidden></div>
+  <div class="tg2" id="lpTg" hidden></div>
   <div class="hint" id="lpHint">Geser layar ke samping untuk melihat gedung.<br>Tekan dan geser tokohmu ke ruangan.</div>
   <div class="mm" id="lpMm" aria-hidden="true"><i id="lpMmV"></i><b id="lpMmP"></b></div>
   <div class="sh" id="lpSh" role="dialog" aria-live="polite"></div>
@@ -59,7 +83,7 @@
     <h2>Lorong MM</h2>
     <p>Jelajahi gedung Pascasarjana tempat Magister Manajemen UNIKU berkuliah. Pilih tokohmu dulu.</p>
     <div class="pk"><button type="button" data-p="p1"><img src="img/p/p10.webp" alt="">Mahasiswa</button><button type="button" data-p="p2"><img src="img/p/p20.webp" alt="">Mahasiswi</button></div>
-    <p style="font-size:12px;opacity:.75">Versi uji tahap a: gedung 2 lantai, geser layar, geser tokoh, masuk ruangan.</p>
+    <p style="font-size:12px;opacity:.75">Versi uji tahap b: nilai, Kartu MM, dan 3 semester.</p>
   </div>
 </div>
 <script src="lorong-piksel.js"></script>
