@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lorong MM (versi piksel, uji)</title>
+<meta name="claude:search" content="Game manajemen bergaya piksel berisi gedung kampus Magister Manajemen yang dipotong melintang. Pemain memilih tokoh, lalu menekan dan menggeser tokoh ke ruangan atau mengetuk ruangan agar tokoh berjalan lewat tangga. Versi uji tahap pertama.">
+<style>
+#lp{--ch:#231E15;--gd:#C9A23F;--dg:#8A6A1F;--cr:#FAF6EC;position:relative;margin:0 auto;background:#34363a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--cr);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+#lp *{box-sizing:border-box}
+#lp .st{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background:url(img/gedung.webp) 0 0/1080px 1920px no-repeat;image-rendering:pixelated}
+#lp .rm{position:absolute;border:6px solid transparent;border-radius:18px;transition:border-color .15s,background .15s}
+#lp .rm.hv{border-color:var(--gd);background:rgba(201,162,63,.16);box-shadow:0 0 40px rgba(201,162,63,.6) inset}
+#lp .rm .lb{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(35,30,21,.86);color:var(--cr);border:3px solid var(--gd);border-radius:12px;padding:6px 16px;font-size:30px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+#lp .rm.hv .lb,#lp.lbl .rm .lb{opacity:1}
+#lp .rm.lk .lb::before{content:"🔒 "}
+#lp .tk{position:absolute;width:90px;height:142px;margin:-142px 0 0 -45px;background-size:contain;background-repeat:no-repeat;background-position:50% 100%;image-rendering:pixelated;z-index:5;cursor:grab;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+#lp .tk.fl{transform:scaleX(-1)}
+#lp .tk.dr{cursor:grabbing;z-index:9;filter:drop-shadow(0 30px 8px rgba(0,0,0,.45))}
+#lp .tk::after{content:"";position:absolute;left:50%;bottom:-8px;width:60px;height:14px;margin-left:-30px;border-radius:50%;background:rgba(0,0,0,.25);z-index:-1}
+#lp .em{position:absolute;width:84px;height:140px;margin:-140px 0 0 -42px;background:url(img/p/e-tunjuk.webp) 50% 100%/contain no-repeat;image-rendering:pixelated;z-index:4}
+#lp .bb{position:absolute;max-width:520px;background:var(--cr);color:var(--ch);border:4px solid var(--ch);border-radius:20px;padding:14px 20px;font-size:30px;line-height:1.3;font-weight:600;z-index:8;box-shadow:0 8px 0 rgba(0,0,0,.3);pointer-events:none}
+#lp .bb::after{content:"";position:absolute;left:40px;bottom:-22px;border:12px solid transparent;border-top-color:var(--ch)}
+#lp .pf{position:absolute;width:120px;height:60px;margin:-50px 0 0 -60px;border-radius:50%;background:radial-gradient(rgba(220,220,220,.9),rgba(220,220,220,0) 70%);z-index:6;pointer-events:none;animation:lpPf .5s ease-out forwards}
+@keyframes lpPf{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+#lp .hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(rgba(35,30,21,.92),rgba(35,30,21,0));z-index:20;font-size:14px}
+#lp .hud b{color:var(--gd);font-size:15px;letter-spacing:.3px;white-space:nowrap}
+#lp .hud .sp{flex:1}
+#lp .btn{white-space:nowrap;appearance:none;border:2px solid var(--gd);background:var(--ch);color:var(--cr);border-radius:10px;padding:7px 11px;font:600 13px/1 inherit;cursor:pointer;text-decoration:none;display:inline-block}
+#lp .btn.g{background:var(--gd);color:var(--ch)}
+#lp .sh{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--cr);color:var(--ch);border-radius:18px 18px 0 0;border-top:4px solid var(--gd);padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;max-height:72%;overflow:auto}
+#lp .sh.on{transform:none}
+#lp .sh h3{margin:0 0 6px;font-size:19px}
+#lp .sh p{margin:0 0 10px;font-size:15px;line-height:1.45}
+#lp .sh img{width:100%;border-radius:10px;display:block;margin:0 0 10px;image-rendering:pixelated}
+#lp .sh .tg{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--dg);text-transform:uppercase;margin-bottom:4px}
+#lp .ov{position:absolute;inset:0;z-index:40;background:rgba(35,30,21,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px}
+#lp .ov h2{margin:0;color:var(--gd);font-size:24px}
+#lp .ov p{margin:0;max-width:330px;font-size:15px;line-height:1.45}
+#lp .pk{display:flex;gap:14px}
+#lp .pk button{appearance:none;background:var(--cr);border:3px solid var(--gd);border-radius:14px;padding:10px 14px 8px;cursor:pointer;font:700 14px inherit;color:var(--ch);display:flex;flex-direction:column;align-items:center;gap:4px}
+#lp .pk img{height:110px;image-rendering:pixelated}
+#lp .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:15;background:rgba(35,30,21,.88);border:2px solid var(--gd);border-radius:12px;padding:8px 12px;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){#lp .sh{transition:none}}
+</style>
+</head>
+<body style="margin:0;background:#231E15">
+<div id="lp" data-img="img/">
+  <div class="st" id="lpSt"></div>
+  <div class="hud"><b>Lorong MM</b><span class="sp"></span><button class="btn" id="lpLbl" type="button">Nama ruangan</button><a class="btn" href="https://mm.uniku.ac.id/adventure/" target="_top">Tur Foto</a></div>
+  <div class="hint" id="lpHint">Tekan dan geser tokohmu ke sebuah ruangan</div>
+  <div class="sh" id="lpSh" role="dialog" aria-live="polite"></div>
+  <div class="ov" id="lpOv">
+    <h2>Lorong MM</h2>
+    <p>Jelajahi gedung Magister Manajemen UNIKU. Pilih tokohmu dulu.</p>
+    <div class="pk"><button type="button" data-p="p1"><img src="img/p/p10.webp" alt="">Mahasiswa</button><button type="button" data-p="p2"><img src="img/p/p20.webp" alt="">Mahasiswi</button></div>
+    <p style="font-size:12px;opacity:.75">Versi uji tahap a: gedung, geser tokoh, masuk ruangan.</p>
+  </div>
+</div>
+<script src="lorong-piksel.js"></script>
+</body>
+</html>
