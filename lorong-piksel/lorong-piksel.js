@@ -39,9 +39,9 @@ var ROOMS=[
  rm('kepemimpinan','Kelas Kepemimpinan',1390,1702,85,264,'l2','Belajar memimpin tim dan mengelola perubahan.'),
  rm('metode','Kelas Metode Riset',1710,1985,85,264,'l2','Bekal menyusun tugas akhir.'),
  rm('perpus','Perpustakaan',15,307,272,428,'l1','Rak buku dan meja baca untuk mencari bahan tugas akhir.'),
- rm('direktur','Ruang Direktur',315,437,272,428,'l1','Ruang kantor. Pintunya tertutup.',1),
+ rm('direktur','Ruang Direktur',315,437,272,428,'l1','Ruang Direktur Sekolah Pascasarjana. Terbuka setelah kamu diwisuda: sertifikatmu diserahkan di sini.',1),
  rm('wadir','Ruang Wakil Direktur',445,557,272,428,'l1','Ruang kantor. Pintunya tertutup.',1),
- rm('gurubesar','Ruang Guru Besar',565,690,272,428,'l1','Ruang kantor. Pintunya tertutup.',1),
+ rm('gurubesar','Ruang Guru Besar',565,690,272,428,'l1','Ruang Guru Besar. Terbuka setelah kamu berkenalan dengan keenam dosen MM.',1),
  rm('tu','Tata Usaha',700,890,255,428,'l1','Layanan administrasi. Di game ini, meja Help Desk Kang Emem juga ada di sini.'),
  rm('kaprodi','Ruang Kaprodi',962,1197,255,428,'l1','Tempat konsultasi jalur studi: Reguler atau RPL.'),
  rm('dosen','Ruang Dosen',1205,1452,255,428,'l1','Para dosen sering keluar-masuk dari sini.'),
@@ -343,7 +343,7 @@ function semCheck(){
   if(G.sem>2) return;
   var s=SEM[G.sem]; if(!s.t.every(function(t){return G.done[G.sem+':'+t[0]];})) return;
   G.sem++; save();
-  setTimeout(function(){ banner(G.sem>2?'Selamat, kamu lulus! 🎓<br><small>Sertifikat menyusul di tahap e.</small>':SEM[G.sem-1].n+' selesai!<br><small>Lanjut '+SEM[G.sem].n+'</small>'); hud(); },700);
+  setTimeout(function(){ banner(G.sem>2?'Selamat, kamu lulus! 🎓<br><small>Ambil sertifikatmu di Ruang Direktur (lantai 1).</small>':SEM[G.sem-1].n+' selesai!<br><small>Lanjut '+SEM[G.sem].n+'</small>'); hud(); },700);
 }
 function banner(t){var e=document.createElement('div'); e.className='ban'; e.innerHTML=t; R.appendChild(e); setTimeout(function(){e.remove();},2600);}
 SH.addEventListener('click',function(ev){
@@ -502,6 +502,72 @@ SH.addEventListener('click',function(ev){
   var t=document.getElementById('lpTutup'); if(t) t.textContent='Lanjut jelajah';
   document.getElementById('lpMasuk').onclick=function(){ closeSheet(); roomVisit(o); };
 });
+
+/* ================= TAHAP E: Ruang Guru Besar, Ruang Direktur, sertifikat ================= */
+function unlock(id){var o=RM[id]; if(!o||!o.lk) return; o.lk=false; o.el.classList.remove('lk'); o.el.querySelector('.lb').textContent=o.n;}
+function unlocks(){ if(G.sem>2) unlock('direktur'); if(DOSEN.length&&kenalN()>=DOSEN.length) unlock('gurubesar'); }
+var _hud=hud; hud=function(b){ _hud(b); unlocks(); };
+var _rv=roomVisit; roomVisit=function(o){
+  if(o.id==='gurubesar'){ var ex='';
+    if(!G.gb){ G.gb=1; G.k+=10; save(); floatTxt(P.x,P.y,'+10 Karya'); hud(['k']);
+      ex='<div class="kt">'+ic('kartu')+'<div><b>Kartu bonus: Kenal Semua Dosen</b><p>Kamu sudah berkenalan dengan keenam dosen Magister Manajemen UNIKU. Jejaring adalah modal penting selama kuliah dan sesudahnya.</p></div></div>'; }
+    openRoom(o,ex); return; }
+  if(o.id==='direktur'){ certOpen(o); return; }
+  _rv(o);
+};
+function jalurTx(){return G.jalur==='rpl'?'Jalur RPL':G.jalur==='reg'?'Jalur Reguler':'';}
+function konsTx(){var o=RM[G.kons||''];return o?o.n.replace(/^Kelas\s*/,''):'';}
+var CV=null, NM='';
+try{NM=localStorage.getItem('mm-lp-nama')||'';}catch(e){}
+function certOpen(o){
+  if(BB){BB.remove();BB=null;}
+  SH.innerHTML='<span class="tg">Lantai 1 · Ruang Direktur</span><h3>Selamat, kamu lulus! 🎓</h3>'+
+   '<p class="sm">Isi nama (boleh dikosongkan). Nama hanya tersimpan di perangkatmu.</p><input id="lpNm" maxlength="40" placeholder="Nama di sertifikat" value="'+esc(NM)+'">'+
+   '<div class="cimg"><img id="lpCi" alt="Sertifikat Lulus Lorong MM"></div>'+
+   '<div class="ch"><button class="btn g" type="button" id="lpShr">Bagikan</button><button class="btn" type="button" id="lpSv">Simpan gambar</button></div>'+
+   '<div class="ch"><a class="btn g" id="lpWa" target="_blank" rel="noopener" href="#">💬 Minta dihubungi tim PMB</a><a class="btn" href="https://mm.uniku.ac.id/penerimaan/#daftar" target="_top">Daftar</a></div>'+
+   '<p class="sm">Sertifikat permainan, bukan dokumen resmi.</p><button class="btn" type="button" id="lpTutup">Lanjut jelajah</button>';
+  SH.classList.add('on'); document.getElementById('lpTutup').onclick=closeSheet;
+  var IN=document.getElementById('lpNm'), CI=document.getElementById('lpCi'), WA=document.getElementById('lpWa');
+  function upd(){ cDraw(NM,true,function(c){CV=c; CI.src=c.toDataURL('image/jpeg',.85);});
+    WA.href='https://wa.me/6287723555665?text='+encodeURIComponent('Halo tim PMB MM UNIKU, saya '+(NM||'[nama]')+'. Saya baru lulus game Lorong MM'+(jalurTx()?' ('+jalurTx()+')':'')+'. Saya ingin dihubungi untuk informasi pendaftaran.'); }
+  upd();
+  IN.addEventListener('input',function(){NM=IN.value.trim(); try{localStorage.setItem('mm-lp-nama',NM);}catch(e){} clearTimeout(upd.t); upd.t=setTimeout(upd,250);});
+  document.getElementById('lpSv').onclick=function(){ if(CV) CV.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sertifikat-lorong-mm.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);},'image/png'); };
+  document.getElementById('lpShr').onclick=function(){ if(!CV) return; var tx='Aku lulus Lorong MM UNIKU! Coba juga: https://mm.uniku.ac.id/';
+    CV.toBlob(function(b){var fl;try{fl=new File([b],'sertifikat-lorong-mm.png',{type:'image/png'});}catch(e){}
+      if(fl&&navigator.canShare&&navigator.canShare({files:[fl]})) navigator.share({files:[fl],title:'Sertifikat Lorong MM',text:tx}).catch(function(){});
+      else if(navigator.share) navigator.share({title:'Sertifikat Lorong MM',text:tx}).catch(function(){});
+      else document.getElementById('lpSv').click(); },'image/png'); };
+}
+var FNT='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', CIM={};
+function cLoad(list,cb){var n=list.length; list.forEach(function(f){ if(CIM[f]!==undefined){ if(--n===0) cb(); return; }
+  var i=new Image(); i.crossOrigin='anonymous'; i.onload=function(){CIM[f]=i; if(--n===0) cb();}; i.onerror=function(){CIM[f]=false; if(--n===0) cb();}; i.src=src(f)+(/^https?:/.test(src(f))?'?c=1':''); });}
+function rr(x,a,b,w,h,r){x.beginPath(); if(x.roundRect) x.roundRect(a,b,w,h,r); else x.rect(a,b,w,h);}
+function wrap(x,t,cx,y,mw,lh){var w=String(t).split(' '),l='',o=[];w.forEach(function(s){var tr=l?l+' '+s:s;if(x.measureText(tr).width>mw&&l){o.push(l);l=s;}else l=tr;});o.push(l);o.forEach(function(q,k){x.fillText(q,cx,y+k*lh);});return o.length;}
+function cDraw(name,withImg,cb){ cLoad(['logo-mm.png','p/'+P.kind+'7.webp'],function(){
+  var c=document.createElement('canvas'),W=1080,H=1350; c.width=W; c.height=H; var x=c.getContext('2d');
+  x.fillStyle='#FAF6EC'; x.fillRect(0,0,W,H); x.strokeStyle='#C9A23F'; x.lineWidth=14; x.strokeRect(40,40,W-80,H-80); x.strokeStyle='#8A6A1F'; x.lineWidth=3; x.strokeRect(66,66,W-132,H-132);
+  x.fillStyle='#231E15'; x.fillRect(66,66,W-132,250); x.textAlign='center';
+  var lg=withImg&&CIM['logo-mm.png'];
+  if(lg){var lh=62,lw=lg.width/lg.height*lh,pw=lw+48; x.fillStyle='#FFFFFF'; rr(x,W/2-pw/2,86,pw,lh+24,16); x.fill(); x.drawImage(lg,W/2-lw/2,98,lw,lh);}
+  else {x.fillStyle='#C9A46A'; x.font='700 30px '+FNT; x.fillText('MAGISTER MANAJEMEN · UNIVERSITAS KUNINGAN',W/2,140);}
+  x.fillStyle='#FFFFFF'; x.font='800 70px '+FNT; x.fillText('Sertifikat Lulus',W/2,240); x.fillStyle='#C9A23F'; x.font='800 52px '+FNT; x.fillText('Lorong MM',W/2,296);
+  var sp=withImg&&CIM['p/'+P.kind+'7.webp']; if(sp){x.imageSmoothingEnabled=false; var ih=330,iw=sp.width/sp.height*ih; x.drawImage(sp,W-120-iw,350,iw,ih); x.imageSmoothingEnabled=true;}
+  x.textAlign='left'; x.fillStyle='#6B604C'; x.font='600 30px '+FNT; x.fillText('Diberikan kepada',120,390);
+  x.fillStyle='#231E15'; var nm=name||'Mahasiswa Lorong MM',fs=60; do{x.font='800 '+fs+'px '+FNT; fs-=2;}while(x.measureText(nm).width>620&&fs>30); x.fillText(nm,120,462);
+  x.fillStyle='#6B604C'; x.font='500 30px '+FNT;
+  wrap(x,'telah menuntaskan 3 semester di Lorong MM UNIKU'+(jalurTx()?' melalui '+jalurTx():'')+(konsTx()?', konsentrasi '+konsTx():'')+'.',120,540,600,42);
+  var st=[['Ilmu',G.i],['Jejaring',G.j],['Karya',G.k],['Kartu MM',Object.keys(G.got).length+'/'+KARTU.length],['Dosen dikenal',kenalN()+'/'+DOSEN.length],['Monster dikalahkan',Object.keys(G.mon||{}).length+'/3']];
+  st.forEach(function(a,i){var col=i%3,row=Math.floor(i/3),bx=120+col*285,by=680+row*130; x.fillStyle='#FFFFFF'; x.strokeStyle='#E8DDC3'; x.lineWidth=2; rr(x,bx,by,265,110,16); x.fill(); x.stroke();
+    x.textAlign='center'; x.fillStyle='#8A6A1F'; x.font='600 24px '+FNT; x.fillText(a[0],bx+132,by+40); x.fillStyle='#231E15'; x.font='800 42px '+FNT; x.fillText(String(a[1]),bx+132,by+90);});
+  x.fillStyle='#F4E3B5'; rr(x,120,950,840,110,18); x.fill(); x.fillStyle='#C9A23F'; x.fillRect(120,950,10,110); x.fillStyle='#231E15'; x.font='italic 700 29px '+FNT; x.textAlign='center';
+  wrap(x,'“Kuliah tidak menambah masalah, kuliah menyelesaikannya.”',W/2,996,780,40);
+  x.fillStyle='#231E15'; x.fillRect(66,1120,W-132,164); x.fillStyle='#F4E3B5'; x.font='700 30px '+FNT; x.fillText('Main dan daftar di',W/2,1182);
+  x.fillStyle='#C9A23F'; x.font='800 46px '+FNT; x.fillText('mm.uniku.ac.id',W/2,1244);
+  x.fillStyle='#8A6A1F'; x.font='600 22px '+FNT; x.textAlign='right'; x.fillText('Sertifikat permainan · '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),W-120,1096);
+  try{ c.toDataURL(); cb(c); }catch(e){ if(withImg) cDraw(name,false,cb); else cb(c); }
+});}
 window.LPB=function(){ if(STB&&!STB.hidden) hud(); };
 
 /* ---------- Mulai ---------- */
