@@ -534,7 +534,7 @@ function certOpen(o){
   upd();
   IN.addEventListener('input',function(){NM=IN.value.trim(); try{localStorage.setItem('mm-lp-nama',NM);}catch(e){} clearTimeout(upd.t); upd.t=setTimeout(upd,250);});
   document.getElementById('lpSv').onclick=function(){ if(CV) CV.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sertifikat-lorong-mm.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);},'image/png'); };
-  document.getElementById('lpShr').onclick=function(){ if(!CV) return; var tx='Aku lulus Lorong MM UNIKU! Coba juga: https://mm.uniku.ac.id/';
+  document.getElementById('lpShr').onclick=function(){ if(!CV) return; var tx='Aku lulus Lorong MM UNIKU! Coba juga: https://mm.uniku.ac.id/adventure/';
     CV.toBlob(function(b){var fl;try{fl=new File([b],'sertifikat-lorong-mm.png',{type:'image/png'});}catch(e){}
       if(fl&&navigator.canShare&&navigator.canShare({files:[fl]})) navigator.share({files:[fl],title:'Sertifikat Lorong MM',text:tx}).catch(function(){});
       else if(navigator.share) navigator.share({title:'Sertifikat Lorong MM',text:tx}).catch(function(){});
@@ -564,10 +564,11 @@ function cDraw(name,withImg,cb){ cLoad(['logo-mm.png','p/'+P.kind+'7.webp'],func
   x.fillStyle='#F4E3B5'; rr(x,120,950,840,110,18); x.fill(); x.fillStyle='#C9A23F'; x.fillRect(120,950,10,110); x.fillStyle='#231E15'; x.font='italic 700 29px '+FNT; x.textAlign='center';
   wrap(x,'“Kuliah tidak menambah masalah, kuliah menyelesaikannya.”',W/2,996,780,40);
   x.fillStyle='#231E15'; x.fillRect(66,1120,W-132,164); x.fillStyle='#F4E3B5'; x.font='700 30px '+FNT; x.fillText('Main dan daftar di',W/2,1182);
-  x.fillStyle='#C9A23F'; x.font='800 46px '+FNT; x.fillText('mm.uniku.ac.id',W/2,1244);
+  x.fillStyle='#C9A23F'; x.font='800 46px '+FNT; x.fillText('mm.uniku.ac.id/adventure',W/2,1244);
   x.fillStyle='#8A6A1F'; x.font='600 22px '+FNT; x.textAlign='right'; x.fillText('Sertifikat permainan · '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),W-120,1096);
   try{ c.toDataURL(); cb(c); }catch(e){ if(withImg) cDraw(name,false,cb); else cb(c); }
 });}
+var TQ=document.getElementById('lpTanya'); if(TQ) TQ.onclick=function(){ var l=document.querySelector('.mmh-launch'); if(l) l.click(); else location.href='/?tanya=1'; };
 window.LPB=function(){ if(STB&&!STB.hidden) hud(); };
 
 /* ---------- Mulai ---------- */
