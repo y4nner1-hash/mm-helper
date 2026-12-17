@@ -19,9 +19,9 @@ function floorY(lv,x){
 var CONN=[ /* penghubung antarlantai: titik bawah (ax) dan atas (bx) */
   {a:'l1',b:'l2',ax:812,bx:866},   /* tangga A */
   {a:'l1',b:'l2',ax:1348,bx:1402}, /* tangga B */
-  {a:'g',b:'l1',ax:1000,bx:1000},
-  {a:'g',b:'l1',ax:2150,bx:2150},
-  {a:'g',b:'l1',ax:420,bx:420}
+  {a:'g',b:'l1',ax:470,bx:470},   /* anak tangga batu dari taman */
+  {a:'g',b:'l1',ax:960,bx:960},
+  {a:'g',b:'l1',ax:2100,bx:2100}
 ];
 var ORD={g:0,l1:1,l2:2};
 
