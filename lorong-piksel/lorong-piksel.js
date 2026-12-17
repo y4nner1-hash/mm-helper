@@ -46,7 +46,7 @@ var ROOMS=[
  rm('kaprodi','Ruang Kaprodi',962,1197,255,428,'l1','Tempat konsultasi jalur studi: Reguler atau RPL.'),
  rm('dosen','Ruang Dosen',1205,1452,255,428,'l1','Para dosen sering keluar-masuk dari sini.'),
  rm('sidang','Ruang Sidang',1458,1702,265,428,'l1','Tujuan akhir sebelum wisuda.'),
- rm('gudang','Gudang',1710,1985,265,428,'l1','Gudang. Pintunya tertutup.',1)
+ rm('gudang','Gudang',1710,1985,265,428,'l1','Gudang, sarang monster Malas, Jajan, dan Kesibukan. Mereka suka keluar saat kamu sedang kuliah. Pintunya tertutup.',1)
 ];
 var RM={}; ROOMS.forEach(function(o){o.s[1]=floorY(o.lv,o.s[0]); RM[o.id]=o;});
 RM.musholla.s=[953,500]; RM.gazebo.s=[220,500];
@@ -103,8 +103,8 @@ function puff(x,y){var e=document.createElement('div'); e.className='pf'; e.styl
 function preload(k){for(var i=0;i<9;i++){var im=new Image(); im.src=src('p/'+k+i+'.webp');}}
 
 /* Jalur: berjalan di garis lantai, pindah lantai lewat penghubung terdekat */
-function route(to){
-  var pts=[], lv=P.lv, x=P.x, guard=0;
+function route(to,lv0,x0){
+  var pts=[], lv=lv0||P.lv, x=(x0==null)?P.x:x0, guard=0;
   while(lv!==to.lv&&guard++<4){
     var up=ORD[to.lv]>ORD[lv], best=null, bd=1e9;
     CONN.forEach(function(c){
@@ -180,7 +180,7 @@ R.addEventListener('pointerdown',function(ev){
     P.el.classList.add('dr'); setFrame(8); edgeLoop();
     return;
   }
-  pan={id:ev.pointerId,x0:ev.clientX,y0:ev.clientY,c0:CX,moved:false,np:ev.target.closest('.np')};
+  pan={id:ev.pointerId,x0:ev.clientX,y0:ev.clientY,c0:CX,moved:false,np:ev.target.closest('.np'),mo:ev.target.closest('.mo')};
   try{R.setPointerCapture(ev.pointerId);}catch(e){}
 });
 R.addEventListener('pointermove',function(ev){
@@ -200,6 +200,7 @@ function up(ev){
     drag=null; return;
   }
   if(pan&&ev.pointerId===pan.id){
+    if(!pan.moved&&pan.mo&&M){ if(M.ready) walkTo(RM[M.room]); pan=null; return; }
     if(!pan.moved&&pan.np){ meet(pan.np.npc); pan=null; return; }
     if(!pan.moved){
       var p=toStage(ev.clientX,ev.clientY), o=roomAt(p[0],p[1]);
@@ -319,6 +320,7 @@ function activity(o,done){
     if(p<1&&!drag) requestAnimationFrame(tick); else {b.remove(); busy=false; setFrame(7); done(p>=1);} })();
 }
 function roomVisit(o){
+  if(M&&M.ready&&M.room===o.id){ fight(o); return; }
   var msg=gate(o); if(msg){ openRoom(o,'<p><b>Belum bisa.</b> '+msg+'</p>'); return; }
   var sk=G.sem+':'+o.id, task=isTask(o), first=!G.seen[sk];
   if(!first&&!task){ openRoom(o); return; }
@@ -337,6 +339,7 @@ function roomVisit(o){
   });
 }
 function semCheck(){
+  setTimeout(spawnCheck,2600);
   if(G.sem>2) return;
   var s=SEM[G.sem]; if(!s.t.every(function(t){return G.done[G.sem+':'+t[0]];})) return;
   G.sem++; save();
@@ -391,23 +394,22 @@ function loadD(){if(!window.fetch||location.protocol==='file:')return;var key='m
 var SPR={'6798253':'d1','5990843':'d2','6686320':'d3','5983637':'d4','6003739':'d5','6661523':'d6'};
 var NPC=[], NPCLV={'6798253':'l2','5990843':'l1','6686320':'l2','5983637':'l1','6003739':'l2','6661523':'l1'};
 var NX={'6798253':620,'5990843':1300,'6686320':1250,'5983637':400,'6003739':1800,'6661523':1600};
-function npSrc(n,i){return src('p/'+n.s+i+'.webp');}
-function npFrame(n,i){if(n.f!==i){n.f=i;n.el.style.backgroundImage='url('+npSrc(n,i)+')';}}
+function npFrame(n,i){if(n.f!==i){n.f=i;n.el.style.backgroundPosition=(i*100/6)+'% 100%';}}
 function makeNpc(){Object.keys(SPR).forEach(function(id){
   var n={id:id,s:SPR[id],lv:NPCLV[id],x:NX[id],tx:NX[id],wait:1+Math.random()*3,f:-1,stop:false,t:0};
   n.el=document.createElement('div'); n.el.className='np'; n.el.setAttribute('aria-label','Dosen MM'); n.el.npc=n;
-  n.el.innerHTML='<i>?</i>'; ST.appendChild(n.el); for(var i=0;i<7;i++){var im=new Image(); im.src=npSrc(n,i);}
+  n.el.innerHTML='<i>?</i>'; n.el.style.backgroundImage='url('+src('p/'+n.s+'s.webp')+')'; ST.appendChild(n.el);
   npFrame(n,0); NPC.push(n);});}
-function npDraw(n){n.el.style.left=n.x+'px'; n.el.style.top=floorY(n.lv,n.x)+'px'; n.el.classList.toggle('kn',!!KENAL[n.id]);}
+function npDraw(n){n.el.style.left=n.x.toFixed(1)+'px'; n.el.style.top=(floorY(n.lv,n.x)-(n.bob||0)).toFixed(1)+'px'; n.el.classList.toggle('kn',!!KENAL[n.id]);}
 var npT=0;
 function npLoop(ts){
   var dt=npT?Math.min(.05,(ts-npT)/1000):0; npT=ts;
   NPC.forEach(function(n){
     if(n.stop){ npDraw(n); return; }
-    if(n.wait>0){ n.wait-=dt; npFrame(n,0); if(n.wait<=0){ n.tx=Math.max(40,Math.min(1960,n.x+(Math.random()<.5?-1:1)*(120+Math.random()*380))); } }
-    else { var dx=n.tx-n.x, mv=38*dt;
-      if(Math.abs(dx)<=mv){ n.x=n.tx; n.wait=2+Math.random()*4; }
-      else { n.x+=(dx>0?1:-1)*mv; n.el.classList.toggle('fl',dx<0); n.t+=dt*6; npFrame(n,1+Math.floor(n.t)%4); } }
+    if(n.wait>0){ n.wait-=dt; n.bob=0; npFrame(n,0); if(n.wait<=0){ n.tx=Math.max(40,Math.min(1960,n.x+(Math.random()<.5?-1:1)*(200+Math.random()*450))); } }
+    else { var dx=n.tx-n.x, mv=44*dt;
+      if(Math.abs(dx)<=mv){ n.x=n.tx; n.wait=1.5+Math.random()*3; }
+      else { n.x+=(dx>0?1:-1)*mv; n.el.classList.toggle('fl',dx<0); n.t+=dt*7; npFrame(n,1+Math.floor(n.t)%4); n.bob=Math.abs(Math.sin(n.t*Math.PI))*1.5; } }
     npDraw(n);
   });
   requestAnimationFrame(npLoop);
@@ -443,6 +445,63 @@ SH.addEventListener('click',function(ev){
     (kenalN()===DOSEN.length?'<p><b>🏅 Kenal Semua Dosen MM!</b></p>':'<p class="sm">Dosen MM kenal '+kenalN()+'/'+DOSEN.length+'.</p>');
 });
 var _close=closeSheet; closeSheet=function(){ _close(); if(MEET){ MEET.stop=false; MEET.wait=1.5; MEET=null; } };
+
+/* ================= TAHAP D: monster Malas, Jajan, Kesibukan ================= */
+var MON={
+ malas:{n:'Malas',sem:0,w:78,walk:false,say:'Hoaaam... kuliahnya nanti saja, ya?',
+  opt:[['Pasang target kecil: selesaikan satu tugas hari ini.',1],['Tidur dulu sebentar, nanti juga semangat.',0],['Tunggu sampai mood datang.',0]],
+  win:'Target kecil mengalahkan rasa malas. Sedikit demi sedikit, tugas selesai.'},
+ jajan:{n:'Jajan',sem:1,w:66,walk:true,say:'Boba dulu, yuk! Uang kuliahnya pakai dulu saja!',
+  opt:[['Sisihkan biaya kuliah lebih dulu, jajan dari sisanya.',1],['Jajan sekarang, biaya kuliah dipikir nanti.',0],['Pinjam uang teman dulu.',0]],
+  win:'Anggaran dulu, jajan belakangan. Ilmu keuangan langsung terpakai!'},
+ sibuk:{n:'Kesibukan',sem:2,w:56,walk:true,say:'Kerjaan kantor menumpuk! Kuliahnya libur dulu saja!',
+  opt:[['Susun prioritas dan jadwal: kuliah tetap jalan, pekerjaan dibagi.',1],['Bolos kuliah sampai pekerjaan beres.',0],['Kerjakan semuanya sekaligus sampai begadang.',0]],
+  win:'Prioritas yang jelas membuat kerja dan kuliah sama-sama jalan.'}};
+if(!G.mon) G.mon={};
+var M=null;
+function monSrc(k,i){return src('p/'+k+i+'.webp');}
+function spawnCheck(){
+  if(M||G.sem>2) return;
+  var k=Object.keys(MON).filter(function(k){return MON[k].sem===G.sem&&!G.mon[k];})[0]; if(!k) return;
+  var s=SEM[G.sem]; if(!s.t.some(function(t){return G.done[G.sem+':'+t[0]];})) return;
+  var tg=s.t.filter(function(t){return !G.done[G.sem+':'+t[0]]&&['konsentrasi','sidang','aula'].indexOf(t[0])<0;})[0]; if(!tg) return;
+  var o=RM[tg[0]], m=MON[k];
+  M={k:k,room:o.id,ready:false,x:1850,lv:'l1',f:0,t:0};
+  M.el=document.createElement('div'); M.el.className='mo'; M.el.style.width=m.w+'px'; M.el.style.marginLeft=(-m.w/2)+'px';
+  for(var i=0;i<5;i++){var im=new Image(); im.src=monSrc(k,i);}
+  ST.appendChild(M.el);
+  banner('Awas! Monster '+m.n+' keluar dari gudang!<br><small>Ia menuju '+o.n+'.</small>');
+  if(!m.walk){ M.x=o.s[0]+40; M.lv=o.lv; M.ready=true; monDraw(); puff(M.x,floorY(M.lv,M.x)); monIdle(); return; }
+  M.pts=route(o,'l1',1850); M.pts[M.pts.length-1]=[o.s[0]+40,o.s[1],'h',o.lv]; M.i=0; M.y=floorY('l1',1850); monDraw();
+  var t0=null; (function step(ts){ if(!M||M.ready) return; if(t0===null) t0=ts; var dt=Math.min(.05,(ts-t0)/1000); t0=ts;
+    var tg=M.pts[M.i], dx=tg[0]-M.x, mv=70*dt;
+    if(tg[2]==='v'){ var dy=tg[1]-M.y, d=Math.hypot(dx,dy); if(d<=mv){M.x=tg[0];M.y=tg[1];M.lv=tg[3];M.i++;} else {M.x+=dx/d*mv;M.y+=dy/d*mv;} }
+    else { if(Math.abs(dx)<=mv){M.x=tg[0];M.i++;} else M.x+=(dx>0?1:-1)*mv; M.y=floorY(M.lv,M.x); }
+    if(Math.abs(dx)>1) M.el.classList.toggle('fl',dx<0);
+    M.t+=dt*7; M.f=Math.floor(M.t)%4; monDraw();
+    if(M.i>=M.pts.length){ M.ready=true; M.el.classList.remove('fl'); monIdle(); return; }
+    requestAnimationFrame(step); })(performance.now());
+}
+function monDraw(){ if(!M) return; M.el.style.left=M.x+'px'; M.el.style.top=(M.y==null?floorY(M.lv,M.x):M.y)+'px'; M.el.style.backgroundImage='url('+monSrc(M.k,M.f)+')'; }
+function monIdle(){ if(!M||!M.ready) return; M.t+=1; M.f=Math.floor(M.t)%4; M.y=null; monDraw(); setTimeout(monIdle,350); }
+function fight(o){
+  var m=MON[M.k]; if(BB){BB.remove();BB=null;}
+  SH.innerHTML='<span class="tg">Monster menghadang</span><h3>Si '+m.n+' menghalangi '+o.n+'!</h3><p class="cl">“'+esc(m.say)+'”</p><p><b>Apa jurusmu?</b></p><div class="ch v">'+
+    shuf(m.opt.map(function(a,i){return [a[0],i];})).map(function(a){return '<button class="btn g" type="button" data-m="'+a[1]+'">'+esc(a[0])+'</button>';}).join('')+'</div>'+
+    '<button class="btn" type="button" id="lpTutup">Nanti dulu</button>';
+  SH.classList.add('on'); document.getElementById('lpTutup').onclick=closeSheet; setFrame(0);
+}
+SH.addEventListener('click',function(ev){
+  var mi=ev.target.getAttribute&&ev.target.getAttribute('data-m'); if(mi==null||!M) return;
+  var m=MON[M.k];
+  if(!m.opt[+mi][1]){ ev.target.disabled=true; ev.target.textContent='Belum mempan. Coba jurus lain.'; return; }
+  var o=RM[M.room], mm=M; M=null; mm.ready=false; G.mon[mm.k]=1; G.k+=5; save();
+  mm.el.style.backgroundImage='url('+monSrc(mm.k,4)+')'; mm.el.classList.add('kal'); setTimeout(function(){mm.el.remove();},1100);
+  floatTxt(mm.x,floorY(mm.lv,mm.x),'+5 Karya'); setFrame(7); hud(['k']);
+  ev.target.parentNode.outerHTML='<div class="kt">'+ic('kilau')+'<div><b>Si '+m.n+' kalah!</b><p>'+esc(m.win)+'</p></div></div><div class="ch"><button class="btn g" type="button" id="lpMasuk">Masuk '+esc(o.n)+'</button></div>';
+  var t=document.getElementById('lpTutup'); if(t) t.textContent='Lanjut jelajah';
+  document.getElementById('lpMasuk').onclick=function(){ closeSheet(); roomVisit(o); };
+});
 window.LPB=function(){ if(STB&&!STB.hidden) hud(); };
 
 /* ---------- Mulai ---------- */
@@ -452,7 +511,7 @@ OV.querySelectorAll('[data-p]').forEach(function(b){
     P.kind=b.getAttribute('data-p'); preload(P.kind);
     P.el=document.createElement('div'); P.el.className='tk'; P.el.setAttribute('aria-label','Tokohmu');
     ST.appendChild(P.el); setFrame(0); place();
-    OV.style.display='none'; if(VW<600) TGB.classList.add('min'); makeNpc(); requestAnimationFrame(npLoop); loadD(); hud(); loadF();
+    OV.style.display='none'; if(VW<600) TGB.classList.add('min'); makeNpc(); requestAnimationFrame(npLoop); loadD(); hud(); loadF(); setTimeout(spawnCheck,4000);
     setCam(P.x*SC-VW*.35);
     say(470,500,'Halo! Geser layar untuk melihat gedung. Tekan tokohmu lalu geser ke ruangan, atau ketuk ruangannya.',7000);
   };
