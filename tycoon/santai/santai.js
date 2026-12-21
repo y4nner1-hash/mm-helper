@@ -234,7 +234,7 @@ function tutup(){$('ov').classList.remove('on');}
 function start(){$('start').innerHTML='<div class="lg"><img src="'+IMG+'logo-mm.png" alt="Magister Manajemen UNIKU"></div><h1>MM Tycoon<span>Mode Santai: Warung Ceu Imas</span></h1>'+
  '<div class="row"><img src="'+IMG+'imas1.webp" alt=""><img src="'+IMG+'e-diam.webp" alt="" style="height:96px"><img src="'+IMG+'p4.webp" alt=""></div>'+
  '<p>Bantu Ceu Imas membesarkan warungnya selama 3 semester. Masalah akan datang. Jalan pintas biasanya menambah masalah, ilmu dari kelas menyelesaikannya.</p>'+
- '<button class="btn" id="mulai" style="max-width:300px">Mulai buka warung</button><div class="note">±4 menit · tokoh & warung fiktif · ketuk ⏩ untuk mempercepat</div>';
+ '<button class="btn" id="mulai" style="max-width:300px">Mulai buka warung</button><div class="note">±6 menit · tokoh & warung fiktif · ketuk ⏩ untuk mempercepat</div>';
  $('mulai').onclick=function(){SND.siap();$('start').style.display='none';T('mulai');go();};}
 function go(){fit();KURSI=kursi();imas=Sprite('imas1.webp',100);imas.put(IMAS_DIAM[0],IMAS_DIAM[1]);S.stok=stokHarian();hud();SND.p('v-sepi');
  emem('diam','Ini warung Ceu Imas. Masakannya enak, tapi warungnya sepi dan berantakan. Coba perhatikan beberapa hari dulu.',[]);mulaiJalan();

@@ -341,12 +341,27 @@ function cDraw(name,cb){cLogo(function(lg){cToga(function(tg){var c=document.cre
 
 /* ---------- Layar awal ---------- */
 function reset(){clearTimeout(window._tyIdle);CUR=SC.usaha;baru();renderBars();$('sem').textContent='MM Tycoon';$('say').innerHTML='';$('ov').classList.remove('on');startScreen();}
-function startScreen(){var s=$('start');s.style.display='flex';
+function startScreen(lewat){var s=$('start');s.style.display='flex';var md=Q.get('mode');
+ if(!lewat&&md!=='cepat'){if(md==='santai'){santai();return;}
+  s.innerHTML='<div class="lg"><img src="'+IMG+'logo-mm.png" alt="Magister Manajemen UNIKU"></div>'+
+  '<h1>MM Tycoon<span>Bangun Kuningan</span></h1><div class="tl">Kuliah tidak menambah masalah.<br>Kuliah menyelesaikannya.</div>'+
+  '<img class="em" src="'+IMG+'sambut.webp" alt="Kang Emem">'+
+  '<div class="ask">Mau main yang mana?</div><div class="pick">'+
+  '<button class="pk" data-mode="cepat"><span>⚡</span><b>Main cepat · ±5 menit</b><small>Pilih masalahmu, selesaikan dengan Kartu Ilmu, dapat sertifikat.</small></button>'+
+  '<button class="pk" data-mode="santai"><span>🏪</span><b>Main santai · ±6 menit</b><small>Kelola warung Ceu Imas, ikut kuliah, lihat warungnya berubah.</small></button></div>'+
+  '<div class="fic">Kisah dalam game ini fiktif.</div>';
+  on('.pk',function(){var m=this.getAttribute('data-mode');T('mode',{m:m});if(m==='santai')santai();else startScreen(1);});return;}
  s.innerHTML='<div class="lg"><img src="'+IMG+'logo-mm.png" alt="Magister Manajemen UNIKU"></div>'+
  '<h1>MM Tycoon<span>Bangun Kuningan</span></h1><div class="tl">Kuliah tidak menambah masalah.<br>Kuliah menyelesaikannya.</div>'+
  '<img class="em" src="'+IMG+'sambut.webp" alt="Kang Emem">'+
  '<div class="ask">Apa masalahmu sekarang?</div><div class="pick">'+Object.keys(SC).map(function(k){var c=SC[k];return '<button class="pk" data-m="'+k+'"><span>'+c.ic+'</span><b>'+c.pilih+'</b><small>'+c.sub+'</small></button>';}).join('')+'</div>'+
  '<div class="fic">±5 menit · 🎓 Kartu Ilmu dari kelas · 📜 sertifikat di akhir<br>Kisah dalam game ini fiktif.</div>';
  on('.pk',function(){mulai(this.getAttribute('data-m'));});}
+/* Mode santai: dimuat dari folder santai/ (CSS+markup lalu santai.js) */
+function santai(){var S0=R.getAttribute('data-santai')||IMG.replace(/img\/$/,'santai/'),w=$('tyw')||R.parentNode;
+ $('start').innerHTML='<div class="tl">Membuka warung Ceu Imas...</div>';
+ fetch(S0+'santai-wp.html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){w.innerHTML=h.split('__S__').join(S0);
+  var sc=document.createElement('script');sc.src=S0+'santai.js';document.body.appendChild(sc);
+  try{history.replaceState(null,'',location.pathname+'?mode=santai'+location.hash);}catch(e){}}).catch(function(){startScreen(1);});}
 loadF();baru();renderBars();SND.btn();on('#snd',function(){SND.tog();});setBg('warung-sepi');$('emem').src=IMG+'sambut.webp';startScreen();
 })();
